@@ -1,0 +1,28 @@
+# Chat output of /sfe audit. /sfe reload applies edits.
+# Colors: &#RRGGBB, legacy & codes and MiniMessage. {prefix} is the prefix in the main messages.yml.
+# Keep {arg_N} where a runtime value should appear. An empty line hides the message.
+# Entry lines: {arg_0} time, {arg_1} player, {arg_2} amount, {arg_3} item.
+chat:
+  header-block: "\n&#4fc3f7&lSlimeXtra &r&#aebaca› &#ffffff&lBlock history &r&#c0cad8{arg_0} &#aebaca· &#c0cad8{arg_1}"
+  header-lookup: "\n&#4fc3f7&lSlimeXtra &r&#aebaca› &#ffffff&lAudit lookup &r&#c0cad8newest first"
+  header-preview: "\n&#4fc3f7&lSlimeXtra &r&#aebaca› &#ffffff&lPreview &r&#c0cad8nothing has been changed"
+  place: "&#aebaca{arg_0} &#85ebb1+ &#ffffff{arg_1} &#c0cad8placed &#85ebb1{arg_3}"
+  break: "&#aebaca{arg_0} &#ff7885- &#ffffff{arg_1} &#c0cad8broke &#ff7885{arg_3}"
+  open: "&#aebaca{arg_0} &#ffd37a» &#ffffff{arg_1} &#c0cad8opened &#ffd37a{arg_3}"
+  deposit: "&#aebaca{arg_0} &#85ebb1+ &#ffffff{arg_1} &#c0cad8put in &#85ebb1{arg_2}x {arg_3}"
+  withdraw: "&#aebaca{arg_0} &#ff7885- &#ffffff{arg_1} &#c0cad8took out &#ff7885{arg_2}x {arg_3}"
+  pickup: "&#aebaca{arg_0} &#85ebb1+ &#ffffff{arg_1} &#c0cad8picked up &#85ebb1{arg_2}x {arg_3}"
+  drop: "&#aebaca{arg_0} &#ff7885- &#ffffff{arg_1} &#c0cad8dropped &#ff7885{arg_2}x {arg_3}"
+  location: "&#aebaca  ↳ &#c0cad8{arg_0} &#aebaca· &#c0cad8{arg_1}"
+  details: "&#4fc3f7Entry #{arg_0}\n&#c0cad8Time: &#ffffff{arg_1}\n&#c0cad8Item: &#ffffff{arg_2}\n&#c0cad8Location: &#ffffff{arg_3}"
+  details-rolled-back: "&#ffd37aThis change was rolled back."
+  details-click: "&#aebacaClick to prepare a {arg_0}"
+  previous: "&#4fc3f7‹ Previous"
+  next: "&#4fc3f7Next ›"
+  page: "&#c0cad8Page &#ffffff{arg_0}"
+  empty: "&#d0d8e3No Slimefun history found."
+  inspect-on: "{prefix}Inspector &#85ebb1on&#d0d8e3. Click a block to see its history."
+  inspect-off: "{prefix}Inspector &#ffd37aoff&#d0d8e3."
+  info: "{prefix}{arg_0}"
+  error: "{prefix}&#ff7885{arg_0}"
+  help-filters: "&#aebaca  ↳ &#c0cad8Filters: &#ffffffu:&#c0cad8player &#fffffft:&#c0cad830m, 12h, 7d &#ffffffr:&#c0cad8radius &#ffffffa:&#c0cad8action &#ffffffi:&#c0cad8Slimefun ID"

@@ -1,0 +1,579 @@
+# SFAdmin menus. Slots start at 0. Rows must be 1..6.
+# Built-in action permissions always apply in addition to configured permissions.
+# Delete a button or set enabled: false to hide it. Add any number of custom pages.
+# Content slots must not overlap button slots. %sfe_default_lore% expands live default lore.
+# Custom actions: [player], [console], [message], [open], [close].
+# Console commands additionally require slimextra.admin-tools.admin. File admins control commands.
+# See MENUS.md for actions, placeholders and examples. /sfe admin reload applies changes.
+guide-button:
+  material: COMMAND_BLOCK
+  name: '&6Admin Panel'
+  lore:
+  - '&7Monitor Slimefun and help players'
+  permission: slimextra.admin-tools.use
+menus:
+  main:
+    title: '&8Slimefun Admin'
+    rows: 6
+    background:
+      material: GRAY_STAINED_GLASS_PANE
+      name: ' '
+      slots:
+      - 45
+      - 46
+      - 47
+      - 48
+      - 49
+      - 50
+      - 51
+      - 52
+      - 53
+    buttons:
+      admin-mode:
+        slot: 10
+        action: admin-mode
+        states:
+          enabled:
+            material: LIME_DYE
+          disabled:
+            material: GRAY_DYE
+        material: COMMAND_BLOCK
+        name: '%sfe_default_name%'
+        lore:
+        - '%sfe_default_lore%'
+      timings:
+        slot: 12
+        action: timings
+        material: CLOCK
+        name: '%sfe_default_name%'
+        lore:
+        - '%sfe_default_lore%'
+      androids:
+        slot: 14
+        action: androids
+        material: DISPENSER
+        name: '%sfe_default_name%'
+        lore:
+        - '%sfe_default_lore%'
+      players:
+        slot: 16
+        action: players
+        material: COMPASS
+        name: '%sfe_default_name%'
+        lore:
+        - '%sfe_default_lore%'
+      items:
+        slot: 22
+        action: items
+        material: BARRIER
+        name: '%sfe_default_name%'
+        lore:
+        - '%sfe_default_lore%'
+      overview:
+        slot: 30
+        action: overview
+        material: PAPER
+        name: '%sfe_default_name%'
+        lore:
+        - '%sfe_default_lore%'
+      guide-settings:
+        slot: 49
+        action: guide-settings
+        material: BOOK
+        name: '%sfe_default_name%'
+        lore:
+        - '%sfe_default_lore%'
+      custom-tools:
+        slot: 32
+        action: open:tools
+        material: CHEST
+        name: '&bCustom tools'
+        lore:
+        - '&7Add your own pages and buttons in menus.yml'
+  timings:
+    title: '&8Slimefun timings'
+    rows: 6
+    background:
+      material: GRAY_STAINED_GLASS_PANE
+      name: ' '
+      slots:
+      - 45
+      - 46
+      - 47
+      - 48
+      - 49
+      - 50
+      - 51
+      - 52
+      - 53
+    buttons:
+      info:
+        slot: 13
+        action: info
+        material: DEFAULT
+        name: '%sfe_default_name%'
+        lore:
+        - '%sfe_default_lore%'
+      highest:
+        slot: 20
+        action: highest
+        material: DEFAULT
+        name: '%sfe_default_name%'
+        lore:
+        - '%sfe_default_lore%'
+      average:
+        slot: 22
+        action: average
+        material: DEFAULT
+        name: '%sfe_default_name%'
+        lore:
+        - '%sfe_default_lore%'
+      lowest:
+        slot: 24
+        action: lowest
+        material: DEFAULT
+        name: '%sfe_default_name%'
+        lore:
+        - '%sfe_default_lore%'
+      back:
+        slot: 45
+        action: back
+        material: DEFAULT
+        name: '%sfe_default_name%'
+        lore:
+        - '%sfe_default_lore%'
+      refresh:
+        slot: 53
+        action: refresh
+        material: DEFAULT
+        name: '%sfe_default_name%'
+        lore:
+        - '%sfe_default_lore%'
+  androids:
+    title: '&8Androids'
+    rows: 6
+    background:
+      material: GRAY_STAINED_GLASS_PANE
+      name: ' '
+      slots:
+      - 45
+      - 46
+      - 47
+      - 48
+      - 49
+      - 50
+      - 51
+      - 52
+      - 53
+    content-slots:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 17
+    - 18
+    - 19
+    - 20
+    - 21
+    - 22
+    - 23
+    - 24
+    - 25
+    - 26
+    - 27
+    - 28
+    - 29
+    - 30
+    - 31
+    - 32
+    - 33
+    - 34
+    - 35
+    - 36
+    - 37
+    - 38
+    - 39
+    - 40
+    - 41
+    - 42
+    - 43
+    - 44
+    entry:
+      material: DEFAULT
+      name: '%sfe_default_name%'
+      lore:
+      - '%sfe_default_lore%'
+    buttons:
+      back:
+        slot: 45
+        action: back
+        material: DEFAULT
+        name: '%sfe_default_name%'
+        lore:
+        - '%sfe_default_lore%'
+      previous:
+        slot: 48
+        action: previous
+        material: DEFAULT
+        name: '%sfe_default_name%'
+        lore:
+        - '%sfe_default_lore%'
+      page:
+        slot: 49
+        action: page
+        material: DEFAULT
+        name: '%sfe_default_name%'
+        lore:
+        - '%sfe_default_lore%'
+      next:
+        slot: 50
+        action: next
+        material: DEFAULT
+        name: '%sfe_default_name%'
+        lore:
+        - '%sfe_default_lore%'
+      refresh:
+        slot: 53
+        action: refresh
+        material: DEFAULT
+        name: '%sfe_default_name%'
+        lore:
+        - '%sfe_default_lore%'
+      search:
+        slot: 51
+        action: search
+        material: DEFAULT
+        name: '%sfe_default_name%'
+        lore:
+        - '%sfe_default_lore%'
+  players:
+    title: '&8Player support'
+    rows: 6
+    background:
+      material: GRAY_STAINED_GLASS_PANE
+      name: ' '
+      slots:
+      - 45
+      - 46
+      - 47
+      - 48
+      - 49
+      - 50
+      - 51
+      - 52
+      - 53
+    content-slots:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 17
+    - 18
+    - 19
+    - 20
+    - 21
+    - 22
+    - 23
+    - 24
+    - 25
+    - 26
+    - 27
+    - 28
+    - 29
+    - 30
+    - 31
+    - 32
+    - 33
+    - 34
+    - 35
+    - 36
+    - 37
+    - 38
+    - 39
+    - 40
+    - 41
+    - 42
+    - 43
+    - 44
+    entry:
+      material: DEFAULT
+      name: '%sfe_default_name%'
+      lore:
+      - '%sfe_default_lore%'
+    buttons:
+      back:
+        slot: 45
+        action: back
+        material: DEFAULT
+        name: '%sfe_default_name%'
+        lore:
+        - '%sfe_default_lore%'
+      previous:
+        slot: 48
+        action: previous
+        material: DEFAULT
+        name: '%sfe_default_name%'
+        lore:
+        - '%sfe_default_lore%'
+      page:
+        slot: 49
+        action: page
+        material: DEFAULT
+        name: '%sfe_default_name%'
+        lore:
+        - '%sfe_default_lore%'
+      next:
+        slot: 50
+        action: next
+        material: DEFAULT
+        name: '%sfe_default_name%'
+        lore:
+        - '%sfe_default_lore%'
+      refresh:
+        slot: 53
+        action: refresh
+        material: DEFAULT
+        name: '%sfe_default_name%'
+        lore:
+        - '%sfe_default_lore%'
+  items:
+    title: '&8Slimefun item management'
+    rows: 6
+    background:
+      material: GRAY_STAINED_GLASS_PANE
+      name: ' '
+      slots:
+      - 45
+      - 46
+      - 47
+      - 48
+      - 49
+      - 50
+      - 51
+      - 52
+      - 53
+    content-slots:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 17
+    - 18
+    - 19
+    - 20
+    - 21
+    - 22
+    - 23
+    - 24
+    - 25
+    - 26
+    - 27
+    - 28
+    - 29
+    - 30
+    - 31
+    - 32
+    - 33
+    - 34
+    - 35
+    - 36
+    - 37
+    - 38
+    - 39
+    - 40
+    - 41
+    - 42
+    - 43
+    - 44
+    entry:
+      material: DEFAULT
+      name: '%sfe_default_name%'
+      lore:
+      - '%sfe_default_lore%'
+    buttons:
+      back:
+        slot: 45
+        action: back
+        material: DEFAULT
+        name: '%sfe_default_name%'
+        lore:
+        - '%sfe_default_lore%'
+      previous:
+        slot: 48
+        action: previous
+        material: DEFAULT
+        name: '%sfe_default_name%'
+        lore:
+        - '%sfe_default_lore%'
+      page:
+        slot: 49
+        action: page
+        material: DEFAULT
+        name: '%sfe_default_name%'
+        lore:
+        - '%sfe_default_lore%'
+      next:
+        slot: 50
+        action: next
+        material: DEFAULT
+        name: '%sfe_default_name%'
+        lore:
+        - '%sfe_default_lore%'
+      refresh:
+        slot: 53
+        action: refresh
+        material: DEFAULT
+        name: '%sfe_default_name%'
+        lore:
+        - '%sfe_default_lore%'
+      search:
+        slot: 51
+        action: search
+        material: DEFAULT
+        name: '%sfe_default_name%'
+        lore:
+        - '%sfe_default_lore%'
+  android-details:
+    title: '&8Android details'
+    rows: 6
+    background:
+      material: GRAY_STAINED_GLASS_PANE
+      name: ' '
+      slots:
+      - 45
+      - 46
+      - 47
+      - 48
+      - 49
+      - 50
+      - 51
+      - 52
+      - 53
+    buttons:
+      info:
+        slot: 13
+        action: info
+        material: DEFAULT
+        name: '%sfe_default_name%'
+        lore:
+        - '%sfe_default_lore%'
+      teleport:
+        slot: 22
+        action: teleport
+        material: DEFAULT
+        name: '%sfe_default_name%'
+        lore:
+        - '%sfe_default_lore%'
+      back:
+        slot: 45
+        action: back
+        material: DEFAULT
+        name: '%sfe_default_name%'
+        lore:
+        - '%sfe_default_lore%'
+  confirm:
+    title: '&8Confirm item change'
+    rows: 6
+    background:
+      material: GRAY_STAINED_GLASS_PANE
+      name: ' '
+      slots:
+      - 45
+      - 46
+      - 47
+      - 48
+      - 49
+      - 50
+      - 51
+      - 52
+      - 53
+    buttons:
+      info:
+        slot: 13
+        action: info
+        material: DEFAULT
+        name: '%sfe_default_name%'
+        lore:
+        - '%sfe_default_lore%'
+      confirm:
+        slot: 20
+        action: confirm
+        material: DEFAULT
+        name: '%sfe_default_name%'
+        lore:
+        - '%sfe_default_lore%'
+      cancel:
+        slot: 24
+        action: cancel
+        material: DEFAULT
+        name: '%sfe_default_name%'
+        lore:
+        - '%sfe_default_lore%'
+  tools:
+    title: '&8Custom admin tools'
+    rows: 3
+    permission: slimextra.admin-tools.use
+    buttons:
+      example-message:
+        slot: 11
+        action: none
+        material: PAPER
+        name: '&aExample custom button'
+        lore:
+        - '&7Edit this button in menus.yml'
+        actions:
+        - '[message] &aHello %sfe_player%! Add commands or pages to this button.'
+      example-command:
+        slot: 13
+        action: none
+        material: BOOK
+        name: '&eHelp'
+        lore:
+        - '&7Run /help as yourself'
+        actions:
+        - '[player] help'
+      back:
+        slot: 22
+        action: main
+        material: ARROW
+        name: '&eBack to Admin Panel'
+        lore: []

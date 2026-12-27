@@ -1,0 +1,6 @@
+# Server-wide announcement when a TinkerTools item reaches its level cap.
+# Use {player}, {item}, and {level}. PlaceholderAPI uses the player who maxed the item.
+# Supports MiniMessage, legacy & colors, and hex. Use a YAML | block for multiple lines.
+# Apply edits with /tt reload. Set enabled to false or leave message empty to disable it.
+enabled: true
+message: "<gold>{player}</gold> maxed out <aqua>{item}</aqua> at level <gold>{level}</gold>!"

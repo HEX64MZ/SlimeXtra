@@ -1,0 +1,18 @@
+
+# Shared chat templates. Keep {arg_N} where a runtime value should appear.
+chat:
+  sfholo-364: "{prefix}&#ff7885Only players can toggle holograms."
+  sfholo-365: "{prefix}&#ff7885You do not have permission."
+  sfholo-367: "{prefix}Holograms {arg_0}&#d0d8e3."
+  sfholo-370: "Turn holograms on or off"
+  sfholo-372: "{prefix}Removed &#ffffff{arg_0}&#d0d8e3 displays. They return at the next check."
+  sfholo-373: "{prefix}Holograms reloaded."
+  sfholo-380: "{prefix}Height set to &#ffffff{arg_0}&#d0d8e3 blocks above the block."
+  sfholo-381: "{prefix}&#ff7885Enter a height from -2 to 16."
+  sfholo-383: "&#c0cad8Displays: &#ffffff{arg_0} &#aebaca│ &#c0cad8Cached targets: &#ffffff{arg_1}\n&#c0cad8Check: &#ffffff{arg_2} ticks &#aebaca│ &#c0cad8Refresh: &#ffffff{arg_3} ticks"
+  state-on: "&#85ebb1on"
+  state-off: "&#ffd37aoff"
+  help-status: "Displays and timing"
+  help-height: "Height above the block, -2 to 16"
+  help-clear: "Remove all displays for now"
+  help-reload: "Reload hologram settings"

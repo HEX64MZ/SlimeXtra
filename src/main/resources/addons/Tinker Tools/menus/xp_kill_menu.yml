@@ -1,0 +1,58 @@
+size: 54
+title: "{msg:Kill}"
+entry-slots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+entry:
+  material: "%sfe_icon%"
+  name: "%sfe_id% &7: &f%sfe_value%"
+  lore:
+    - "{msg:Usage.XpLeft}"
+    - "{msg:Usage.XpRight}"
+  default-value: 0
+background:
+  material: BLACK_STAINED_GLASS_PANE
+  name: ""
+  lore: []
+buttons:
+  remove:
+    slot: 45
+    material: RED_DYE
+    name: "{msg:RemoveEntry}"
+    lore:
+      - "{msg:Usage.RemoveEntry}"
+  add:
+    slot: 46
+    material: LIME_DYE
+    name: "{msg:AddEntry}"
+    lore:
+      - "{msg:Usage.AddEntry}"
+  previous:
+    slot: 48
+    material: ARROW
+    name: "{msg:Previous}"
+    lore:
+      - "{msg:Usage.Previous}"
+  back:
+    slot: 49
+    material: OAK_DOOR
+    name: "{msg:Back}"
+    lore:
+      - "{msg:Usage.Back}"
+  next:
+    slot: 50
+    material: ARROW
+    name: "{msg:Next}"
+    lore:
+      - "{msg:Usage.Next}"
+  reset:
+    slot: 52
+    material: BARRIER
+    name: "{msg:Reset}"
+    lore:
+      - "{msg:Usage.Reset}"
+  save:
+    slot: 53
+    material: EMERALD
+    name: "{msg:Save}"
+    lore:
+      - "{msg:Usage.Save}"
+decorations: {}

@@ -1,0 +1,232 @@
+# Restart the server to apply this addon switch.
+enabled: true
+#---------------MAIN-PLUGIN-SETTINGS--------------
+chat-prefix: "[TinkerTools]"
+CheckForUpdates: false                 #Checks for updates on startup
+Language: en_US                       #Fallback when Slimefun’s server language has no TinkerTools translation
+LowSpecMode: false                    #Enabling this will have the Plugin break all the blocks other than the player, will break synergies
+
+#--LOGGING--
+logging:
+  standard: false                     #logs important player activities with TinkerTools
+  debug: false                        #even more information
+  metrics: true                       #bStats-Metrics for anonymous statistics about the use of TinkerTools
+  modifiers: false                    #Should Modifier-Interactions be logged in the Console
+
+#--MESSAGES--
+chat-messages: true                   #Will turn off command output
+BroadcastConfigChanges: true          #Broadcast config changes via /tt ec to players with same privileges
+LanguageManagerNotifyOP: true         #Should the LanguageManager notify the server operators if the language settings might be wrong or incomplete
+
+#--COMMANDS--
+NameCommandBlacklist:                 #Which words are not allowed in the name of Tools and Armor (Regex-Expressions allowed)
+  - BlacklistExample
+ExtendedModifierGUI: true             #Should the Extended Modifier GUI be enabled
+
+#---------------EXP-SETTINGS--------------
+# Tool progression is capped at level 80. XP resets to zero after each promotion.
+# Levels 2-10 cost: 20, 60, 140, 280, 500, 800, 1160, 1560, 2000 XP.
+# From level 11: target level * 200 XP (level 80: 16,000).
+ResetAtVarOverflow: true              #Resets Level and Exp at Integer.MAX_VALUE or Long.MAX_VALUE with 1 and 0. false: no more Exp gain
+ExpPerBlockBreak: 1                   #How much XP will the tool get when you break a block
+ExpPerArrowShot: 1                    #Fishing rod XP on hook impact (legacy setting name)
+ExpChanceWhileFlying: 30              #Chance to get Exp while flying in percent
+ExtraExpPerBlock:                     # Bonuses added to ExpPerBlockBreak
+  ApplicableToSilkTouch: false        # Ore/block bonuses disabled for Silk Touch
+  # Ores, ordered from highest to lowest bonus (1-25 XP).
+  ANCIENT_DEBRIS: 25
+  DEEPSLATE_EMERALD_ORE: 24
+  EMERALD_ORE: 22
+  DEEPSLATE_DIAMOND_ORE: 21
+  DIAMOND_ORE: 20
+  DEEPSLATE_GOLD_ORE: 13
+  GOLD_ORE: 12
+  DEEPSLATE_LAPIS_ORE: 11
+  LAPIS_ORE: 10
+  DEEPSLATE_REDSTONE_ORE: 9
+  REDSTONE_ORE: 8
+  DEEPSLATE_IRON_ORE: 7
+  IRON_ORE: 6
+  NETHER_GOLD_ORE: 5
+  NETHER_QUARTZ_ORE: 4
+  DEEPSLATE_COPPER_ORE: 3
+  COPPER_ORE: 2
+  DEEPSLATE_COAL_ORE: 2
+  COAL_ORE: 1
+  # Hard blocks: 9 bonus + 1 base = 10 total XP with the default base setting.
+  OBSIDIAN: 9
+  CRYING_OBSIDIAN: 9
+  REINFORCED_DEEPSLATE: 9
+  RESPAWN_ANCHOR: 9
+  NETHERITE_BLOCK: 9
+  ENDER_CHEST: 9
+  TRIAL_SPAWNER: 9
+  VAULT: 9
+ExtraExpPerEntityDeath:               # Tool XP for kills
+  # Hostile and neutral mobs, ordered from highest to lowest reward.
+  ENDER_DRAGON: 100
+  WITHER: 75
+  WARDEN: 50
+  ELDER_GUARDIAN: 40
+  GIANT: 40
+  RAVAGER: 35
+  CREAKING: 30
+  EVOKER: 25
+  ILLUSIONER: 25
+  IRON_GOLEM: 20
+  PIGLIN_BRUTE: 18
+  SHULKER: 15
+  GHAST: 12
+  VINDICATOR: 12
+  WITHER_SKELETON: 12
+  ZOGLIN: 12
+  BREEZE: 10
+  GUARDIAN: 10
+  HOGLIN: 10
+  POLAR_BEAR: 10
+  WITCH: 10
+  BLAZE: 8
+  ENDERMAN: 8
+  STRAY: 6
+  VEX: 6
+  BOGGED: 5
+  PANDA: 5
+  PHANTOM: 5
+  PIGLIN: 5
+  CAVE_SPIDER: 4
+  CREEPER: 4
+  WOLF: 4
+  DOLPHIN: 3
+  DROWNED: 3
+  HUSK: 3
+  SKELETON: 3
+  ZOMBIE_VILLAGER: 3
+  ZOMBIFIED_PIGLIN: 3
+  GOAT: 2
+  LLAMA: 2
+  SPIDER: 2
+  TRADER_LLAMA: 2
+  ZOMBIE: 2
+  BEE: 1
+  ENDERMITE: 1
+  MAGMA_CUBE: 1
+  PUFFERFISH: 1
+  SILVERFISH: 1
+  SLIME: 1
+BlockExpCooldownInSeconds: 60         #How much cooldown should the placed block have until it gives Exp again
+CombatTagDuration: 5                  #How long should a player be combat tagged (in seconds)
+
+#---------------TOOL-SETTINGS--------------
+AddModifierSlotsPerLevel: 1           #Amount of new free Modifier-Slots for each Level-Up (must be positive or zero)
+StartingModifierSlots: 1
+Upgradeable: true                     #Can you upgrade your tools with an anvil
+Repairable: true                      #Can you repair your tools in your inventory (instead of an anvil) just by dragging the resource on the tool
+Combinable: false                     #Can you combine tools with an anvil to upgrade modifier levels
+ModifiableInInventory: false          #Can you modify tools in the inventory
+UnbreakableTools: true                #Makes sure that tools can not break while using them (will make the tools not usable until repaired)
+Grindstone:
+  Enabled: true                       #Due to problems with grindstone and it's breaking mechanics you can disable it.
+  ChanceToGetSlotsBack: 100           #Percentage; Should the tool get free slots back for every removed Modifier?
+  ChanceToGetModifierItemBack: 100    #Percentage; Should the player get the possible used modification items back?
+AllowEnchanting: false                #When enabled you can enchant the tools with vanilla methods (not recommended!)
+EnchantingCostsSlots: true            #When enchanted through the enchanting table or anvil (the vanilla way) should the tool need free slots
+AllowCrafting: false # Slimefun addon: use the TinkerTools Workstation.
+AllowConverting: false # Slimefun addon: use the TinkerTools Workstation.
+BlockToEnchantModifiers: BOOKSHELF    #Block that needs to be right-clicked
+# Vanilla enchantment visibility is configured by ShowVanillaEnchantments in layout.yml.
+HideAttributes: false                 #Should the attributes be hidden on the tool when applied
+ConvertBookToModifier: false # Slimefun addon: use the TinkerTools Workstation.
+EnableLore: true                      #Should the Item have lore to display all Stats on the Tool (like Modifiers, Exp, Level, etc.)
+ConvertEnchantmentsOnEnchant: false # Slimefun addon: use the TinkerTools Workstation.
+RefundLostEnchantmentsAsItems: true   #If you want to enchant Sharpness 5 on a tool but MT only allows Sharpness 4 it will drop one Sharpness-Modifier (ConvertEnchantmentsOnEnchant needs to be true)
+ConvertEnchantsAndAttributes: true    #Should enchants and Attributes be also converted if tool is converted
+ToolIdentifier: IdentifierTool        #Changing this will break all current tools; Used to identify Tools
+ArmorIdentifier: IdentifierArmor      #Changing this will break all current armors; Used to identify Armor
+ChanceToFailModifierApply: 0          #Chance the Modifier does not get applied and instead removes the modifier item
+ChanceToFailToolUpgrade: 0            #Chance the tool does not get upgraded and instead removes the upgrading items
+
+#---------------ITEMBEHAVIOUR--------------
+ItemBehaviour:
+  ConvertItemsOnUse: false # Slimefun workstation only.
+  TrackStatistics: true               #Should MT track statistics for a item
+  ShowName: true                      #Shows the name of the ItemStack (if has one) when on the ground
+  SetGlowing: true                    #Item glows on the ground
+  SetInvulnerable: true               #Item can not be damaged or destroyed
+  SetPersistent: false                #Item will not despawn
+  ForModItems: true                   #Settings apply also for Modifier-Items
+  DisableDroppingBehaviour: false     #Disables the Itembehaviours for dropping them and drop on death - every option above - for plugin compatibility
+  StopBreakEvent: true                #If the item breaks due to a bug, give the item back to the player with 1 durability
+  AlertPlayerOnBreak: false           #If the item breaks due to a bug, alert the player
+  ApplyOnPlayerDeath: true            #Applies ItemBehaviour on PlayerDeath, set false if another plugin controls keepInventory on deaths
+ModifiersCanBeUsedForCrafting: false  #Enable crafting with Modifier-Items
+
+#---------------MOB-DROPS-------------------
+ConvertLoot:
+  MobDrops: true                      #Should Mobdrops be converted to TinkerTools
+  ChestLoot: true                     #Should Chestloot be converted to TinkerTools
+  Chance: 100                         #Not the real / actual chance as Modifier-Application can fail
+  ApplyModifiers: true
+  MaximumNumberOfModifiers: 1         #Not the real / actual amount as Modifier-Application can fail
+  AppliedModifiersConsiderSlots: true
+  ApplyExp: true
+  MaximumNumberOfExp: 650
+MobDropModifierItems:
+  Enabled: true                       #Should modifier items be dropped from Mobs
+  Chance: 50
+  MaximumAmount: 2                    #Amount of possible different modifiers (Item will have amount of 1)
+  ExcludeModifiers:
+    - Extra-Modifier
+  ConsiderIncludedMobs: true
+  IncludedMobs:
+    - ENDER_DRAGON
+    - WITHER
+
+# Player notices for tool level-up events. Supports legacy colors and MiniMessage.
+# Tokens: %sfe_tool_value% (item name), %sfe_level_value% (new level).
+LevelUpMessages:
+  Chat: "&a%sfe_tool_value% &ahas reached level &e%sfe_level_value%&a!" # Empty disables chat.
+  ActionBarEnabled: true
+  ActionBar: "" # Empty uses the player's Tinker Tools language file.
+
+#---------------LEVELUP-EVENTS--------------
+LevelUpEvents:                        #Events that happen when a MT-Item gets a Level-Up (chance-based)
+  enabled: true                       #disable all events
+  DurabilityRepair:                   #Repairs the tool
+    enabled: true
+    percentage: 50
+  DropLoot:                           #Drops specific loot
+    enabled: true
+    percentage: 25
+    minimumDrop: 1
+    maximumDrop: 5
+    Items:
+      - DIAMOND
+      - IRON_INGOT
+      - GOLD_INGOT
+      - EMERALD
+  DropXP:                             #Drops a certain amount of XP
+    enabled: true
+    percentage: 25
+    amount: 100
+
+#---------------SOUND-SETTINGS--------------
+Sound:
+  OnLevelUp: true
+  OnCrafting: true
+  OnEveryCrafting: false
+  OnModding: true
+  OnFail: true
+  OnEnchanting: true
+  OnUpgrade: true
+  OnBreaking: true
+
+BannedWorlds:                         #Worlds where TinkerTools-Tools can't be used
+  - bannedExample1
+  - bannedExample2
+# Hard caps: vanilla enchantments XII (12), modifiers X (10).
+# The obsolete MinimumEnchantmentModifierMaxLevel option is ignored.
+
+AdminMenu:
+  RemovedEntries:
+    ExtraExpPerBlock: []
+    ExtraExpPerEntityDeath: []

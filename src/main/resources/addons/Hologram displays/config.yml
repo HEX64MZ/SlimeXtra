@@ -1,0 +1,49 @@
+# Restart the server to apply this addon switch.
+enabled: true
+config-version: 2
+# Height above the block's actual shape (including short heads and solar panels).
+height: 0.15
+# Target checks every tick. Unchanged aim reuses its ray result for up to 5 ticks.
+check-interval-ticks: 1
+# Energy/progress refresh. Shared by players looking at the same block.
+refresh-interval-ticks: 10
+# Also limited by each player's actual block interaction range attribute.
+max-distance: 6.0
+text-scale: 1.0
+see-through: false
+show-addon: false
+disabled-worlds: []
+# Slimefun item IDs, including addon IDs.
+excluded-items: []
+# Optional per-item height overrides, measured from block top.
+item-heights: {}
+text:
+  connected: '&aPřipojeno'
+  disconnected: '&cNepřipojeno'
+  category: '&8[ &b%sfe_category_name% &8]'
+  energy: '&7⚡ &a%sfe_energy_charge% &7/ %sfe_energy_capacity% J'
+  working: '&aPracuje &7(%sfe_machine_progress%%)'
+  idle: '&7Nečinný'
+  no-power: '&cNedostatek energie'
+  paused: '&7Pozastaveno'
+  running: '&aPracuje'
+  no-fuel: '&cNedostatek paliva'
+  unknown: '&7Stav není dostupný'
+  addon: '&8%sfe_addon_name%'
+
+# Slimefun Settings toggle. State fields override shared appearance.
+# material also accepts nexo:item_id; nexo takes priority when non-empty.
+# Omit custom-model-data to keep a Nexo item's original model.
+guide-toggle:
+  name: '&e%sfe_holograms_title%'
+  lore:
+    - '%sfe_holograms_state%'
+    - '%sfe_holograms_hint%'
+  # custom-model-data: 1234
+  states:
+    enabled:
+      material: LIME_DYE
+      # nexo: holograms_enabled
+    disabled:
+      material: GRAY_DYE
+      # nexo: holograms_disabled

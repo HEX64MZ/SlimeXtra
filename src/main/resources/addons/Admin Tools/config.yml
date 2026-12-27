@@ -1,0 +1,11 @@
+# Restart the server to apply this addon switch.
+enabled: true
+# Number of android records processed each tick during a requested refresh.
+android-records-per-tick: 100
+# Shared android snapshot cache. Refreshes are requested by opening the browser.
+android-cache-seconds: 10
+# Prevent repeated performance-summary requests from the same player.
+timings-cooldown-seconds: 10
+# Local server cache only; no remote name/skin lookups are performed.
+# Relative paths resolve from the server working directory.
+player-cache-file: usercache.json

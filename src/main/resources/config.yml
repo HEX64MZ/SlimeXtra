@@ -1,0 +1,56 @@
+debug: false
+console:
+  # Set false for a single plain startup line.
+  startup-banner: true
+  startup-logo: true
+cargo-cloner:
+  # Supports MiniMessage, legacy & colors, and hex. Restart to apply changes.
+  name: '<gold>Cargo Cloner</gold>'
+  # Lines with %copied_node% are shown only when the cloner holds a copy.
+  tooltip:
+    - '<gray>Right-click a cargo node to copy its settings.</gray>'
+    - '<gray>Left-click a matching node to apply them.</gray>'
+    - '<gray>Sneak and right-click to clear the copy.</gray>'
+    - '<green>Copied %copied_node%</green>'
+knowledge-flasks:
+  # Supports MiniMessage and legacy colors. Restart to apply changes.
+  grand:
+    name: '<aqua>Grand Flask of Knowledge</aqua>'
+    tooltip:
+      - '<gray>Releases as much XP as %sfe_flask_count% Flasks of Knowledge.</gray>'
+  titanic:
+    name: '<light_purple>Titanic Flask of Knowledge</light_purple>'
+    tooltip:
+      - '<gray>Releases as much XP as %sfe_flask_count% Flasks of Knowledge.</gray>'
+  colossal:
+    name: '<gold>Colossal Flask of Knowledge</gold>'
+    tooltip:
+      - '<gray>Releases as much XP as %sfe_flask_count% Flasks of Knowledge.</gray>'
+storage:
+  # local, h2, mysql, mariadb
+  type: local
+  local:
+    directory: data
+  database:
+    host: localhost
+    port: 3306
+    name: slimextra
+    username: slimextra
+    password: ''
+    # Optional explicit JDBC URL. Otherwise the fields above are used.
+    url: ''
+    h2-file: data/database/slimextra
+    connection-timeout-seconds: 10
+  flush-interval-ticks: 20
+  block-snapshot-interval-ticks: 40
+  block-snapshots-per-tick: 32
+migration:
+  import-legacy: true
+  # Copies missing files only. Original folders and populated destinations are preserved.
+  legacy-folders:
+    admin: [SFAdmin]
+    holograms: [SFHolo]
+    tinkertools: [TinkerTools, MineTinker, TrenSlimefun-Tinker]
+    headlimiter: [HeadLimiter]
+    storage: [Barrels]
+    utools: [SlimefunTools]

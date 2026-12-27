@@ -1,0 +1,17 @@
+
+# Shared chat templates. Keep {arg_N} where a runtime value should appear.
+chat:
+  countcommand-16: "{arg_0}"
+  countcommand-19: "{arg_0}"
+  countcommand-21: "{arg_0}"
+  countcommand-25: "{arg_0}"
+  countcommand-28: "{arg_0}"
+  countcommand-29: "{arg_0}"
+  countcommand-34: "{arg_0}"
+  countcommand-38: "{arg_0}"
+  countcommand-42: "{arg_0}"
+  countcommand-46: "/sfe headlimiter count - Show configured limits in your current chunk"
+  countcommand-47: "/sfe headlimiter reload - Reload limits and messages"
+  blocklistener-25: "{arg_0}"
+  blocklistener-33: "{arg_0}"
+  blocklistener-41: "{arg_0}"

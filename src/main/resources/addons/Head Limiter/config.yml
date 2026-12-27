@@ -1,0 +1,71 @@
+# Restart the server to apply this addon switch.
+enabled: true
+# Limits are per chunk, shared by every player who places blocks there.
+# Items within one group share its combined limit. Overlapping groups all apply.
+# enabled: false disables a group; empty groups are skipped.
+# items-amount: 0 forbids placement; -1 means unlimited.
+# Permission keys are literal (no prefix). The highest matching limit wins;
+# -1 is unlimited. Overrides never lower the default limit.
+# slimextra.headlimiter.bypass bypasses all numeric limits, but NOT wilderness protection.
+# slimextra.headlimiter.wilderness.bypass bypasses only wilderness protection.
+# Towny wilderness restriction remains separate from numeric limits.
+block-wilderness-cargo: false
+
+block-limits:
+  cargo_input:
+    display-name: Input Node
+    items-amount: 64
+    items:
+      - CARGO_NODE_INPUT
+    permission-amount:
+      sfc_input: 64
+  cargo_output:
+    display-name: Output Node
+    items-amount: 64
+    items:
+      - CARGO_NODE_OUTPUT
+    permission-amount:
+      sfc_output: 64
+  cargo_advanced_output:
+    display-name: Advanced Output
+    items-amount: 64
+    items:
+      - CARGO_NODE_OUTPUT_ADVANCED
+    permission-amount:
+      sfc_advanced: 64
+  cargo_connector:
+    display-name: Connector
+    items-amount: 64
+    items:
+      - CARGO_NODE
+    permission-amount:
+      sfc_connector: 64
+  cargo_manager:
+    display-name: Manager
+    items-amount: 1
+    items:
+      - CARGO_MANAGER
+    permission-amount:
+      sfc_manager: 64
+
+# Messages and group display-name support legacy &/§ codes, &#RRGGBB,
+# #RRGGBB, &x&R&R&G&G&B&B, and MiniMessage tags.
+# Quote hex strings in YAML. Existing %sfe_limit_group%, %sfe_chunk_count%, %sfe_chunk_limit% placeholders still work.
+# Examples:
+#   count-header: '<gradient:#55ffff:#aa55ff><bold>Block Limits</bold></gradient>'
+#   count-line: '<gray>%sfe_limit_group%: <#55ffff>%sfe_chunk_count%</#55ffff>/<gold>%sfe_chunk_limit%</gold>'
+#   reloaded: '&#55ff99HeadLimiter configuration reloaded.'
+# MiniMessage reference: https://docs.papermc.io/adventure/minimessage/format/
+messages:
+  limit-reached: "&#ff7885%sfe_limit_group%: this chunk has %sfe_chunk_count%/%sfe_chunk_limit%. You cannot place another block."
+  wilderness: "&#ff7885You cannot place Cargo blocks in unclaimed areas."
+  count-header: "&#ffffff&lBlock limits &r&#c0cad8current chunk"
+  count-line: "&#c0cad8%sfe_limit_group%: &#ffffff%sfe_chunk_count% &#aebaca/ &#ffffff%sfe_chunk_limit%"
+  bypassed: 'Unlimited (bypass)'
+  unlimited: 'Unlimited'
+  no-groups: "&#d0d8e3No block limits are configured."
+  players-only: "&#ff7885Only players can count their current chunk."
+  no-permission: "&#ff7885You do not have permission."
+  reloaded: "&#d0d8e3Block limits reloaded."
+  reload-failed: "&#ff7885Reload failed. Previous settings remain active; check the console."
+  storage-error: "&#ff7885Unable to read chunk storage or protection. Please contact an administrator."

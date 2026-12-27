@@ -1,0 +1,80 @@
+# Chat reports and ranked menu placeholders. /sfe admin reload applies edits.
+timings-report:
+  ranks: 5
+  missing: '&#aebacaNo data'
+  collecting: '&#4fc3f7SlimeXtra &#aebaca› &#d0d8e3Collecting %sfe_mode% timings...'
+  cooldown: '&#4fc3f7SlimeXtra &#aebaca› &#ffd37aWait %sfe_seconds% seconds before requesting timings again.'
+  error: '&#4fc3f7SlimeXtra &#aebaca› &#ff7885Timings failed: %sfe_error%'
+  machine-row: '&#9be7ff%sfe_rank%. &#ffffff%sfe_machine% &#c0cad8x%sfe_count% &#aebaca· &#ffd37a%sfe_cost_ms% ms &#aebaca│ &#c0cad8total %sfe_total_ms% &#aebaca· &#c0cad8avg %sfe_average_ms%'
+  chunk-row: '&#9be7ff› &#c0cad8%sfe_item%: &#ffd37a%sfe_total_ms% ms &#aebaca· &#c0cad8%sfe_count% machines'
+  plugin-row: '&#9be7ff› &#c0cad8%sfe_item%: &#ffd37a%sfe_total_ms% ms &#aebaca· &#c0cad8%sfe_count% machines'
+  titles:
+    highest: '&#4fc3f7&lSlimeXtra &r&#aebaca› &#ffffff&lTimings &r&#c0cad8highest total cost'
+    average: '&#4fc3f7&lSlimeXtra &r&#aebaca› &#ffffff&lTimings &r&#c0cad8average cost per machine'
+    lowest: '&#4fc3f7&lSlimeXtra &r&#aebaca› &#ffffff&lTimings &r&#c0cad8lowest total cost'
+  messages:
+    highest:
+      - '&#c0cad8Tick time: &#ffffff%sfe_timings_total_cost_ms% ms'
+      - '&#c0cad8Interval: &#ffffff%sfe_tick_interval% ticks'
+      - '&#c0cad8Machines: &#ffffff%sfe_timings_total_machines%'
+      - ''
+      - '%sfe_timings_cost_highest_1%'
+      - '%sfe_timings_cost_highest_2%'
+      - '%sfe_timings_cost_highest_3%'
+      - '%sfe_timings_cost_highest_4%'
+      - '%sfe_timings_cost_highest_5%'
+      - ''
+      - '&#4fc3f7Chunks'
+      - '%sfe_chunks%'
+      - '&#4fc3f7Plugins'
+      - '%sfe_plugins%'
+    average:
+      - '&#c0cad8Tick time: &#ffffff%sfe_timings_total_cost_ms% ms'
+      - '&#c0cad8Interval: &#ffffff%sfe_tick_interval% ticks'
+      - '&#c0cad8Machines: &#ffffff%sfe_timings_total_machines%'
+      - ''
+      - '%sfe_timings_cost_average_1%'
+      - '%sfe_timings_cost_average_2%'
+      - '%sfe_timings_cost_average_3%'
+      - '%sfe_timings_cost_average_4%'
+      - '%sfe_timings_cost_average_5%'
+      - ''
+      - '&#4fc3f7Chunks'
+      - '%sfe_chunks%'
+      - '&#4fc3f7Plugins'
+      - '%sfe_plugins%'
+    lowest:
+      - '&#c0cad8Tick time: &#ffffff%sfe_timings_total_cost_ms% ms'
+      - '&#c0cad8Interval: &#ffffff%sfe_tick_interval% ticks'
+      - '&#c0cad8Machines: &#ffffff%sfe_timings_total_machines%'
+      - ''
+      - '%sfe_timings_cost_lowest_1%'
+      - '%sfe_timings_cost_lowest_2%'
+      - '%sfe_timings_cost_lowest_3%'
+      - '%sfe_timings_cost_lowest_4%'
+      - '%sfe_timings_cost_lowest_5%'
+      - ''
+      - '&#4fc3f7Chunks'
+      - '%sfe_chunks%'
+      - '&#4fc3f7Plugins'
+      - '%sfe_plugins%'
+
+chat-prefix: "{prefix}"
+
+# Shared chat templates. Keep {arg_N} where a runtime value should appear.
+chat:
+  panel-60: "&#ff7885You do not have permission."
+  panel-220: "&#ffd37aSelect an item or android first."
+  panel-248: "&#ffd37aHold the same Slimefun guide and reopen the panel."
+  panel-306: "{arg_0}\n&#aebaca  ↳ &#c0cad8Type &#ffffffcancel&#c0cad8 to stop. Your next chat message is private."
+  panel-371: "&#ffd37aThis android was removed; refresh the browser."
+  panel-383: "{arg_0}"
+  panel-403: "&#ffd37aThis item does not support configuration."
+  sfadmin-202: "{arg_0}"
+  sfadmin-206: "{arg_0}"
+  sfadmin-275: "{arg_0}"
+  sfadmin-303: "{arg_0}"
+  sfadmin-416: "{prefix}&#ff7885You do not have permission."
+  sfadmin-422: "{prefix}Admin menus, messages and settings reloaded."
+  sfadmin-423: "{prefix}&#ff7885Reload rejected, the previous menus stay active.\n&#aebaca  ↳ &#c0cad8{arg_0}"
+  sfadmin-426: "{prefix}&#ff7885Open this panel in game."

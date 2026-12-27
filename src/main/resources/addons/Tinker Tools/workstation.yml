@@ -1,0 +1,55 @@
+# Slot numbers start at 0 (top-left). Size: 9, 18, 27, 36, 45 or 54.
+# Empty the workstation before moving storage slots or reducing size; then restart.
+# Layout is intentionally not changed by /tt reload. Invalid/overlapping slots stop startup.
+# inputs are in RECIPE ORDER (top-left through bottom-right), regardless of menu position.
+# Input 1 holds the tool, input 5 the circuit board/modifier. Output must be empty.
+# All controls, icons, names, lore and decorations can be changed here.
+# {lang:Workstation.Name} etc. reads en_US/cs_CZ; literal text and & colors also work.
+size: 45
+title: '{lang:Workstation.Name}'
+inputs: [10, 11, 12, 19, 20, 21, 28, 29, 30]
+output: 25
+background:
+  material: GRAY_STAINED_GLASS_PANE
+  name: ' '
+  lore: []
+buttons:
+  craft:
+    slot: 23
+    material: ANVIL
+    name: '&a{lang:Workstation.Craft}'
+    lore:
+    - '&7{lang:Workstation.Conversion}'
+  apply:
+    slot: 32
+    material: ENCHANTED_BOOK
+    name: '&a{lang:Workstation.Apply}'
+    lore:
+    - '&7{lang:Workstation.ApplyLayout}'
+    - '&7{lang:Workstation.ApplyEmpty}'
+  reclaim:
+    slot: 31
+    material: GRINDSTONE
+    name: '&e{lang:Workstation.Reclaim}'
+    lore:
+    - '&7{lang:Workstation.ReclaimTool}'
+    - '&7{lang:Workstation.RemoveSelect}'
+    - '&7{lang:Workstation.ReclaimEmpty}'
+    - '&7{lang:Workstation.ReclaimSettings}'
+  remove-selection:
+    slot: 34
+    material: BOOK
+    # %sfe_modifier_name% and %sfe_modifier_level% show the selected installed modifier; level 0 means none.
+    name: '&e{lang:Workstation.RemoveSelect}: %sfe_modifier_name% (%sfe_modifier_level%)'
+    lore:
+    - '&7{lang:Workstation.RemoveCycle}'
+    - '&7{lang:Workstation.RemoveSelected}'
+# Add any number of decorative items. Slots cannot overlap inputs, output or buttons.
+decorations: {}
+# Example:
+# decorations:
+#   border:
+#     slots: [0, 1, 2]
+#     material: BLUE_STAINED_GLASS_PANE
+#     name: '&bTinkerTools'
+#     lore: []

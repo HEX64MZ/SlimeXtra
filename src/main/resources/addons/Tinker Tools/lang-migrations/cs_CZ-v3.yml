@@ -1,0 +1,625 @@
+# Čeština používá tykání. ID modifikátorů a zástupné symboly neměň.
+Alert.OnItemBreak: '%RED%Tvůj nástroj se rozbil! Vracím ti ho s 1 bodem odolnosti.'
+Alert.OnItemGrind: '%RED%Na předměty TinkerTools nemůžeš použít brusný kámen.'
+Alert.ToolUpgradeFailure: '%RED%Vylepšení se ti nepovedlo!'
+Alert.InternalError: '%RED%Došlo k interní chybě!'
+Alert.OnCooldown: '%RED%Na tuhle schopnost si ještě musíš počkat!'
+Alert.MinecraftAPI: '%RED%Nepodařilo se připojit k Minecraft API!'
+StartUp.Commands: Příkazy zaregistrovány!
+StartUp.Events: Události zaregistrovány!
+StartUp.GUIs: Načítám nabídky!
+StartUp.StdLogging: Běžné záznamy jsou zapnuté. Můžeš je vypnout v nastavení Logging.Standard.
+StartUp.DebugLogging: Ladicí záznamy jsou zapnuté. Můžeš je vypnout v nastavení Logging.Debug.
+Commands.Info.Line1: TinkerTools (%ver) je plugin od Flo56958.
+Commands.Info.Line2: Inspiruje se různými mody (např. TinkersConstruct).
+Commands.Info.Title: Informace o TinkerTools
+Commands.Info.Contributors: Přispěvatelé
+Commands.Info.ContributorsAction: Klikni sem a zobraz si všechny přispěvatele!
+Commands.Info.Failure: Nepodařilo se získat informace z GitHubu!
+Commands.InvalidArguments: Zadal jsi neplatné argumenty příkazu!
+Commands.InvalidTool: Abys mohl použít tenhle příkaz, musíš v hlavní ruce držet platný nástroj!
+Commands.NoPermission: Na tuhle akci nemáš oprávnění!
+Commands.Reload.Note1: 'POZOR: Po opětovném načtení nemusí plugin fungovat správně. Doporučujeme restart serveru!'
+Commands.Reload.Recipes: Mažu recepty!
+Commands.Reload.Configs: Znovu načítám nastavení!
+Commands.Reload.ModManager: Znovu načítám správce modifikátorů!
+Commands.Reload.GUIs: Znovu načítám nabídky!
+Commands.Reload.Finish: Opětovné načtení dokončeno!
+Commands.ModList: 'Dostupné modifikátory:'
+Commands.CheckUpdate.Start: Hledám aktualizace...
+Commands.CheckUpdate.Disabled: Správce serveru vypnul kontrolu aktualizací!
+Commands.ItemStatistics.Head: Statistiky předmětu %toolname
+Commands.ItemStatistics.Level: '%GOLD%Úroveň: %WHITE%%level'
+Commands.ItemStatistics.Exp: '%GOLD%Zkušenosti: %WHITE%%current / %nextlevel'
+Commands.ItemStatistics.FreeSlots: '%GOLD%Volné sloty pro modifikátory: %WHITE%%slots'
+Commands.ItemStatistics.Modifiers: '%WHITE%Modifikátory:'
+Commands.Failure.Main: 'Příkaz selhal: %cause'
+Commands.Failure.Cause.PlayerNotFound: Hráče %p se nepodařilo najít!
+Commands.Failure.Cause.PlayerMissing: Chybí potřebné informace o hráči!
+Commands.Failure.Cause.InvalidArguments: Neplatné argumenty!
+Commands.Failure.Cause.NumberFormatException: Zadal jsi neplatné číslo!
+Commands.Failure.Cause.PlayerOnlyCommand: Tenhle příkaz můžeš použít jen ve hře!
+Commands.Failure.Cause.UnknownCommand: Neznámý příkaz!
+Commands.Failure.Cause.NoPermission: Nemáš oprávnění!
+Commands.Failure.Cause.InvalidItem: Neplatný předmět!
+Commands.Failure.Cause.NameNotAllowed: Tenhle název nemůžeš použít!
+GUI.ButtonAction.REQUEST_INPUT: Zadej hodnotu pro %data. Tvoji další zprávu v chatu TinkerTools použije jako vstup.
+GUIs.Forward: Vpřed
+GUIs.Back: Zpět
+GUIs.LeftClick: Levý klik
+GUIs.RightClick: Pravý klik
+GUIs.MiddleClick: Prostřední klik
+GUIs.BackOtherMenu: Zpět do předchozí nabídky
+GUIs.Modifiers.Title: Modifikátory TinkerTools, %pageNo
+GUIs.Modifiers.MaxLevel: 'Maximální úroveň: %maxLevel'
+GUIs.Modifiers.WorksOn: 'Použiješ na:'
+GUIs.Modifiers.CanApply: 'Můžeš použít:'
+GUIs.Modifiers.IncompatibleWith: 'Neslučitelné s:'
+GUIs.Modifiers.EnchantCost: 'Cena očarování: %WHITE%%enchantCost'
+GUIs.Modifiers.ClickToRecipe: '%key a zobraz si výrobní recept.'
+GUIs.Modifiers.BlockToEnchant: '%key s %mat na %block a očaruj předmět.'
+GUIs.Modifiers.SlotCost: 'Potřebné volné sloty za úroveň: %WHITE%%amount'
+GUIs.Modifiers.MinimumToolLevel: 'Minimální úroveň nástroje: %WHITE%%level'
+GUIs.Modifiers.FilterButton: Filtr zobrazení
+GUIs.Modifiers.FilterLore: '%amount modifikátorů'
+GUIs.ConfigurationEditor.ReloadPlugin: Znovu načti TinkerTools
+GUIs.ConfigurationEditor.Change: Změnil jsi %key z %old na %new!
+GUIs.ConfigurationEditor.Type: 'Typ: %type'
+GUIs.ConfigurationEditor.Value: 'Hodnota: %GOLD%%value'
+GUIs.ConfigurationEditor.UnsupportedType: Tenhle typ zatím nemůžeš upravovat!
+GUIs.ConfigurationEditor.WrongInput: Zadal jsi neplatnou hodnotu! Očekávám %type, dostal jsem %input!
+GUIs.ConfigurationEditor.Title: Správce nastavení, strana %pageNo
+GUIs.ConfigurationEditor.TitleConfigs: '%config, strana %pageNo'
+GUIs.ConfigurationEditor.IncrementValueClick: '%key a zvyš hodnotu o %amount!'
+GUIs.ConfigurationEditor.DecrementValueClick: '%key a sniž hodnotu o %amount!'
+GUIs.ConfigurationEditor.InsertValue: '%key a zadej novou hodnotu!'
+GUIs.ConfigurationEditor.ToggleValue: '%key a přepni hodnotu!'
+GUIs.Statistics.Title: Statistiky předmětu %tool
+GUIs.Statistics.General.Title: Obecné statistiky
+GUIs.Statistics.General.Creator: 'Vytvořil: %player'
+GUIs.Statistics.General.Created: 'Vytvořeno: %date'
+GUIs.Statistics.Blocks.Title: Statistiky bloků
+GUIs.Statistics.Blocks.TotalAmount: 'Celkem vytěžených bloků: %amount'
+GUIs.Statistics.Blocks.TitlePage: Statistiky bloků pro %tool – %pageNo
+GUIs.Statistics.Blocks.AmountBroken: Vytěženo %amount×
+GUIs.Statistics.Modifiers.TitlePage: Statistiky modifikátorů pro %tool – %pageNo
+GUIs.Statistics.Combat.Title: Bojové statistiky
+GUIs.Statistics.Combat.TitlePage: Bojové statistiky pro %tool – %pageNo
+GUIs.Statistics.Combat.AmountKilled: Zabito %amount×
+GUIs.Statistics.Combat.DamageDealt: 'Způsobené poškození: %amount'
+GUIs.Statistics.Combat.DamageReceived: 'Obdržené poškození: %amount'
+GUIs.Enchantable.Title: 'Vyber si modifikátor k očarování:'
+GUIs.ConfigurationEditor.config.PluginIncompatibility.Check: Zapne hledání neslučitelných pluginů a přizpůsobení
+  nastavení TinkerTools.
+GUIs.ConfigurationEditor.config.PluginIncompatibility.SkippedPlugins: Pluginy v tomhle seznamu se při kontrole neslučitelnosti
+  přeskočí.
+GUIs.ConfigurationEditor.config.CheckForUpdates: Kontroluje aktualizace při spuštění a opětovném načtení.
+GUIs.ConfigurationEditor.config.chat-messages: Zapne zprávy v chatu, například odpovědi na příkazy.
+GUIs.ConfigurationEditor.config.LevelStep: hodnota *(LevelFactor^úroveň nástroje) [EXPONENCIÁLNÍ]; *(LevelFactor*úroveň
+  nástroje) [LINEÁRNÍ]
+GUIs.ConfigurationEditor.config.ProgressionIsLinear: 'false: exponenciální růst, true: lineární růst'
+GUIs.ConfigurationEditor.config.ResetAtVarOverflow: 'Po dosažení Integer.MAX_VALUE nebo Long.MAX_VALUE obnoví úroveň
+  na 1 a zkušenosti na 0. false: další zkušenosti nezískáš.'
+GUIs.ConfigurationEditor.config.logging.standard: Zaznamenává důležité aktivity hráčů v TinkerTools.
+GUIs.ConfigurationEditor.config.logging.debug: Vypisuje do konzole další ladicí informace.
+GUIs.ConfigurationEditor.config.logging.metrics: Odesílá anonymní statistiky používání TinkerTools do bStats.
+ModManager.RegisterModifier: '%GREEN%Modifikátor %mod %GREEN%z pluginu %plugin byl zaregistrován.'
+ModManager.UnregisterModifier: '%GREEN%Registrace modifikátoru %mod %GREEN%z pluginu %plugin byla zrušena.'
+ModManager.IncompatibilityWrongSyntax: Neplatný zápis nebo název modifikátoru v seznamu neslučitelností na řádku
+  '%line'.
+ModifierFailCause.IncompatibleModifiers: Tyhle modifikátory nemůžeš kombinovat!
+ModifierFailCause.InvalidToolType: Na tenhle typ nástroje modifikátor nepoužiješ!
+ModifierFailCause.MaximumSlotsReached: Dosáhl jsi maximálního počtu slotů!
+ModifierFailCause.ModMaxLevel: Modifikátor už má maximální úroveň!
+ModifierFailCause.NoFreeSlots: Na předmětu nemáš dost volných slotů!
+ModifierFailCause.NoPermission: Nemáš oprávnění!
+ModifierFailCause.PlayerFailure: Modifikátor se ti nepodařilo použít!
+ModifierFailCause.ToolLevelToLow: Tvůj nástroj má příliš nízkou úroveň!
+GrindStone.PossibleSlotsAfterGrind: 'Možné volné sloty po obroušení: %amount'
+ActionBar.ExpGain: Získal jsi %amount zkušeností!
+PCO_ActionBar_Messages: Zobrazovat zprávy pluginu nad lištou předmětů
+PCO_ActionBar_ExpGain: Zobrazovat získané zkušenosti nástrojů nad lištou předmětů
+LanguageManager.LoadedLanguage: Jazyk %lang byl úspěšně načten!
+TinkerListener.ToolUpgrade: Vylepšil jsi %tool na %type!
+TinkerListener.ModifierApply: Na %tool máš nyní %mod a zbývá ti %slots volných slotů!
+TinkerListener.ModifierFail: Na %tool se ti nepodařilo použít %mod (%cause)!
+TinkerListener.ToolLevelUp: Tvůj %tool dosáhl úrovně %level!
+Modifier.MaterialEntryNotFound: Chybí materiál! Registrace receptu pro tenhle modifikátor se ruší.
+Modifier.Enchantable.LevelsRequired: Potřebuješ %amount úrovní!
+Modifier.Anti-Arrow-Plating.Name: Ochrana před střelami
+Modifier.Anti-Arrow-Plating.Description: Tvoje zbroj zmírní poškození střelami!
+Modifier.Anti-Arrow-Plating.ModifierItemName: Kov odolný proti průrazu
+Modifier.Anti-Arrow-Plating.DescriptionModifierItem: Předmět pro modifikátor Ochrana před střelami
+Modifier.Anti-Blast-Plating.Name: Ochrana před výbuchy
+Modifier.Anti-Blast-Plating.Description: Tvoje zbroj zmírní poškození výbuchy!
+Modifier.Anti-Blast-Plating.ModifierItemName: Kov odolný proti výbuchům
+Modifier.Anti-Blast-Plating.DescriptionModifierItem: Předmět pro modifikátor Ochrana před výbuchy
+Modifier.Aquaphilic.Name: Vodní živel
+Modifier.Aquaphilic.Description: Plav rychleji, vydrž déle pod vodou a těž pod vodou účinněji!
+Modifier.Aquaphilic.ModifierItemName: Perla oceánu
+Modifier.Aquaphilic.DescriptionModifierItem: Předmět pro modifikátor Vodní živel
+Modifier.Auto-Smelt.Name: Automatické tavení
+Modifier.Auto-Smelt.Description: 'Při těžbě rovnou přetavíš rudy i další bloky! Šance na aktivaci za úroveň: %chance%.'
+Modifier.Auto-Smelt.ModifierItemName: Vylepšená pec
+Modifier.Auto-Smelt.DescriptionModifierItem: Předmět pro modifikátor Automatické tavení
+Modifier.Auto-Smelt.Statistic_Used: 'Počet použití: %amount'
+Modifier.Auto-Smelt.Statistic_Luck: 'Předměty navíc díky %modifier: %amount'
+Modifier.Beheading.Name: Stínání hlav
+Modifier.Beheading.Description: Za každou úroveň máš %chance% šanci získat hlavu zabitého moba.
+Modifier.Beheading.ModifierItemName: Očarovaná lebka wither kostlivce
+Modifier.Beheading.DescriptionModifierItem: Předmět pro modifikátor Stínání hlav
+Modifier.Beheading.Statistic_Used: 'Úspěšná stětí: %amount'
+Modifier.Berserk.Name: Berserk
+Modifier.Berserk.Description: Když ti zdraví klesne pod %percent%, získáš sílu navíc na %duration sekund!
+Modifier.Berserk.ModifierItemName: Krvavý rudit
+Modifier.Berserk.DescriptionModifierItem: Předmět pro modifikátor Berserk
+Modifier.Berserk.Statistic_Used: 'Počet aktivací: %amount'
+Modifier.Building.Name: Stavitel
+Modifier.Building.Description: Klikni pravým na blok a vedle něj položíš stejný blok, pokud ho máš v inventáři!
+Modifier.Building.ModifierItemName: Stavitelův blok
+Modifier.Building.DescriptionModifierItem: Předmět pro modifikátor Stavitel
+Modifier.Building.PCO_solve_player_overlap: Zabránit položení bloku do hráče
+Modifier.Channeling.Name: Přivolání blesku
+Modifier.Channeling.Description: Přivolej blesk se šancí %amount za každou úroveň!
+Modifier.Channeling.Description_OnlyStorms: Tohle můžeš použít jen při bouřce!
+Modifier.Channeling.ModifierItemName: Úlomek nabitý bleskem
+Modifier.Channeling.DescriptionModifierItem: Předmět pro modifikátor Přivolání blesku
+Modifier.Cooldown.PCO_off_cooldown_alert: Přehrát zvuk, když můžeš modifikátor znovu použít
+Modifier.Cooldown.PCO_off_cooldown_note: Tón po obnovení modifikátoru (0 až 24)
+Modifier.Cooldown.PCO_off_cooldown_instrument: Nástroj po obnovení modifikátoru (0 až 24)
+Modifier.Dense.Name: Hutnost
+Modifier.Dense.Description: Čím dál před útokem zblízka spadneš, tím větší poškození způsobíš!
+Modifier.Dense.ModifierItemName: Hutné železo
+Modifier.Dense.DescriptionModifierItem: Předmět pro modifikátor Hutnost
+Modifier.Directing.Name: Sběrač
+Modifier.Directing.Description: Kořist z mobů a vytěžených bloků dostaneš rovnou do inventáře!
+Modifier.Directing.ModifierItemName: Vylepšený kompas
+Modifier.Directing.DescriptionModifierItem: Předmět pro modifikátor Sběrač
+Modifier.Directing.Statistic_Used: 'Celkem přesunutých předmětů: %amount'
+Modifier.Drilling.Name: Vrtání
+Modifier.Drilling.Description: Za každou úroveň vyvrtáš o jeden blok hlouběji!
+Modifier.Drilling.ModifierItemName: Zpevněný vrták
+Modifier.Drilling.DescriptionModifierItem: Předmět pro modifikátor Vrtání
+Modifier.Echoing.Name: Ozvěna
+Modifier.Echoing.Description: Uvidíš okolní entity v dosahu %amount bloků za každou úroveň!
+Modifier.Echoing.ModifierItemName: Vševidoucí oko
+Modifier.Echoing.DescriptionModifierItem: Předmět pro modifikátor Ozvěna
+Modifier.Ender.Name: Ender
+Modifier.Ender.Description: Když se plížíš, teleportuješ se na místo dopadu šípu!
+Modifier.Ender.ModifierItemName: Zvláštní enderové oko
+Modifier.Ender.DescriptionModifierItem: Předmět pro modifikátor Ender
+Modifier.Ender.TeleportationProhibited: S tímhle hráčem si místo vyměnit nemůžeš!
+Modifier.Ender.Statistic_Used: 'Počet napodobení endermana: %amount'
+Modifier.Ender.Statistic_Distance: 'Celkem přeskočená vzdálenost: %amount bloků'
+Modifier.Ender.Statistic_Swapped: 'Počet vyměněných entit: %amount'
+Modifier.Ender.PCO_require_sneaking: Pro teleportaci se musíš plížit
+Modifier.Evasive.Name: Úhyb
+Modifier.Evasive.Description: Máš šanci vyhnout se útoku (%chance za úroveň) – %sneakX při plížení, %sprintX při
+  sprintu, %pvpX v PvP.
+Modifier.Evasive.ModifierItemName: Rychlé pírko
+Modifier.Evasive.DescriptionModifierItem: Předmět pro modifikátor Úhyb
+Modifier.Experienced.Name: Zkušenost
+Modifier.Experienced.Description: Při používání nástroje máš za každou úroveň %chance% šanci získat %amount zkušeností!
+Modifier.Experienced.ModifierItemName: Esence zkušeností
+Modifier.Experienced.DescriptionModifierItem: Předmět pro modifikátor Zkušenost
+Modifier.Experienced.Statistic_Amount: 'Získané zkušenosti: %amount'
+Modifier.Explosive.Name: Výbušnost
+Modifier.Explosive.Description: Tvoje útoky vybuchnou silou %power za každou úroveň!
+Modifier.Explosive.ModifierItemName: Ničivé TNT
+Modifier.Explosive.DescriptionModifierItem: Předmět pro modifikátor Výbušnost
+Modifier.Extra-Modifier.Name: Další sloty
+Modifier.Extra-Modifier.Description: Na nástroj získáš %amount slotů pro modifikátory a %xpamount zkušeností navíc!
+Modifier.Extra-Modifier.ModifierItemName: Zušlechtěná netherová hvězda
+Modifier.Extra-Modifier.DescriptionModifierItem: Předmět pro modifikátor Další sloty
+Modifier.Farming.Name: Farmář
+Modifier.Farming.Description: Při sklizni znovu zasadíš plodiny! Pravým kliknutím urychlíš jejich růst!
+Modifier.Farming.ModifierItemName: Očarovaná pšenice
+Modifier.Farming.DescriptionModifierItem: Předmět pro modifikátor Farmář
+Modifier.Fiery.Name: Oheň
+Modifier.Fiery.Description: Zapal všechny jedním modifikátorem!
+Modifier.Fiery.ModifierItemName: Očarovaná ohnivá tyč
+Modifier.Fiery.DescriptionModifierItem: Předmět pro modifikátor Oheň
+Modifier.Freezing.Name: Mražení
+Modifier.Freezing.Description: Zmraz vodu kolem sebe!
+Modifier.Freezing.ModifierItemName: Ledový krystal
+Modifier.Freezing.DescriptionModifierItem: Předmět pro modifikátor Mražení
+Modifier.Glowing.Name: Záření
+Modifier.Glowing.Description: Označ nepřátele na %durationmin až %durationmax sekund podle úrovně!
+Modifier.Glowing.ModifierItemName: Enderový světlit
+Modifier.Glowing.DescriptionModifierItem: Předmět pro modifikátor Záření
+Modifier.Hardened.Name: Tvrzení
+Modifier.Hardened.Description: Za každou úroveň získáš %aamount bodů zbroje a %tamount bodů pevnosti zbroje!
+Modifier.Hardened.ModifierItemName: Železo zušlechtěné diamantem
+Modifier.Hardened.DescriptionModifierItem: Předmět pro modifikátor Tvrzení
+Modifier.Haste.Name: Spěch
+Modifier.Haste.Description: Těž bloky a střílej z kuše rychleji!
+Modifier.Haste.ModifierItemName: Stlačený ruditový blok
+Modifier.Haste.DescriptionModifierItem: Předmět pro modifikátor Spěch
+Modifier.Homing.Name: Navádění
+Modifier.Homing.Description: Tvoje šípy sledují cíle v dosahu %radius bloků! Vyšší úroveň zlepší přesnost.
+Modifier.Homing.ModifierItemName: Balistický procesor
+Modifier.Homing.DescriptionModifierItem: Předmět pro modifikátor Navádění
+Modifier.Homing.PCO_enabled: Zapnuto
+Modifier.Infinity.Name: Nekonečno
+Modifier.Infinity.Description: Ke střelbě z luku ti stačí jeden šíp a trojzubec se k tobě vrátí!
+Modifier.Infinity.ModifierItemName: Očarovaný šíp
+Modifier.Infinity.DescriptionModifierItem: Předmět pro modifikátor Nekonečno
+Modifier.Insulating.Name: Izolace
+Modifier.Insulating.Description: Tvoje zbroj zmírní poškození žárem!
+Modifier.Insulating.ModifierItemName: Žáruvzdorná slitina
+Modifier.Insulating.DescriptionModifierItem: Předmět pro modifikátor Izolace
+Modifier.KineticPlating.Name: Kinetické plátování
+Modifier.KineticPlating.Description: Při nárazu s krovkami dostaneš o %amount% menší poškození za každou úroveň.
+Modifier.KineticPlating.ModifierItemName: Kinetický plát
+Modifier.KineticPlating.DescriptionModifierItem: Předmět pro modifikátor Kinetické plátování
+Modifier.Knockback.Name: Odražení
+Modifier.Knockback.Description: Každým úderem odhodíš nepřátele dál!
+Modifier.Knockback.ModifierItemName: Očarované TNT
+Modifier.Knockback.DescriptionModifierItem: Předmět pro modifikátor Odražení
+Modifier.Lifesteal.Name: Vysávání života
+Modifier.Lifesteal.Description: 'Vyléčíš si %amount% způsobeného poškození za každou úroveň. Šance na aktivaci:
+  %chance%.'
+Modifier.Lifesteal.ModifierItemName: Netherrack nasáklý krví
+Modifier.Lifesteal.DescriptionModifierItem: Předmět pro modifikátor Vysávání života
+Modifier.Light-Weight.Name: Lehkost
+Modifier.Light-Weight.Description: Padáš lehce jako pírko… tak trochu.
+Modifier.Light-Weight.ModifierItemName: Vylepšené pírko
+Modifier.Light-Weight.DescriptionModifierItem: Předmět pro modifikátor Lehkost
+Modifier.Luck.Name: Štěstí
+Modifier.Luck.Description: Získej víc kořisti z mobů a bloků!
+Modifier.Luck.ModifierItemName: Stlačený lazuritový blok
+Modifier.Luck.DescriptionModifierItem: Předmět pro modifikátor Štěstí
+Modifier.Magical.Name: Magický šíp
+Modifier.Magical.Description: Vystřel magický šíp bez vlivu gravitace rychlostí %amount% běžného šípu! Při zásahu
+  způsobíš o %min% až %max% větší poškození podle úrovně. Výstřel tě stojí %xp zkušeností!
+Modifier.Magical.ModifierItemName: Magický šíp
+Modifier.Magical.DescriptionModifierItem: Předmět pro modifikátor Magický šíp
+Modifier.Magical.NotEnoughXP: Na výstřel nemáš dost zkušeností!
+Modifier.Melting.Name: Žár
+Modifier.Melting.Description: Hořícím nepřátelům způsobíš o %amount% větší poškození a při hoření dostaneš o %amount%
+  menší poškození!
+Modifier.Melting.ModifierItemName: Očarovaný magmatický blok
+Modifier.Melting.DescriptionModifierItem: Předmět pro modifikátor Žár
+Modifier.Multishot.Name: Vícenásobný výstřel
+Modifier.Multishot.Description: Za každou úroveň vystřelíš při každém výstřelu o jeden šíp navíc!
+Modifier.Multishot.ModifierItemName: Vícenásobný šíp
+Modifier.Multishot.DescriptionModifierItem: Předmět pro modifikátor Vícenásobný výstřel
+Modifier.Multijump.Name: Vícenásobný skok
+Modifier.Multijump.Description: Za každou úroveň můžeš ve vzduchu skočit ještě jednou!
+Modifier.Multijump.ModifierItemName: Magická králičí pacička
+Modifier.Multijump.DescriptionModifierItem: Předmět pro modifikátor Vícenásobný skok
+Modifier.Nightseeker.Name: Noční lovec
+Modifier.Nightseeker.Description: Za měsíčního svitu způsobíš větší nebo dostaneš menší poškození (%amountmin% až
+  %amountmax% podle úrovně a polohy měsíce). Ve dne a v Netheru se účinek obrátí, v Endu působí naplno!
+Modifier.Nightseeker.ModifierItemName: Temný senzor denního světla
+Modifier.Nightseeker.DescriptionModifierItem: Předmět pro modifikátor Noční lovec
+Modifier.Phasing.Name: Průchod zdmi
+Modifier.Phasing.Description: Tvoje šípy můžou proletět zdmi!
+Modifier.Phasing.ModifierItemName: Prostupný plod chorusu
+Modifier.Phasing.DescriptionModifierItem: Předmět pro modifikátor Průchod zdmi
+Modifier.Photosynthesis.Name: Fotosyntéza
+Modifier.Photosynthesis.Description: Na slunci si každých %ticks tiků opravíš předmět o %amount bodů odolnosti za
+  každou úroveň. Čím déle, tím rychleji se opravuje (%multiplier%).
+Modifier.Photosynthesis.ModifierItemName: Extrahovaný chlorofyl
+Modifier.Photosynthesis.DescriptionModifierItem: Předmět pro modifikátor Fotosyntéza
+Modifier.Photosynthesis.NotifyWhenActive: Fotosyntéza je aktivní…
+Modifier.Photosynthesis.Statistic_Healed: 'Celkem obnovená odolnost: %amount'
+Modifier.Photosynthesis.PCO_notify_when_active: Oznámit aktivaci modifikátoru nad lištou předmětů
+Modifier.Piercing.Name: Průraznost
+Modifier.Piercing.Description: Tvoje šípy proletí více nepřáteli a útoky zblízka prorazí zbroj!
+Modifier.Piercing.ModifierItemName: Průrazný hrot
+Modifier.Piercing.DescriptionModifierItem: Předmět pro modifikátor Průraznost
+Modifier.Poisonous.Name: Jed
+Modifier.Poisonous.Description: Otrav cíl na %duration tiků * %multiplier za každou úroveň!
+Modifier.Poisonous.ModifierItemName: Očarované shnilé maso
+Modifier.Poisonous.DescriptionModifierItem: Předmět pro modifikátor Jed
+Modifier.Power.Name: Síla
+Modifier.Power.Description: Jedním máchnutím nástroje zničíš víc bloků!
+Modifier.Power.ModifierItemName: Očarovaný smaragd
+Modifier.Power.DescriptionModifierItem: Předmět pro modifikátor Síla
+Modifier.Power.PCO_level_1_vertical: Použít účinek na první úrovni svisle
+Modifier.Power.PCO_clamp_level: Omezit modifikátor na vybranou úroveň
+Modifier.Propelling.Name: Pohon
+Modifier.Propelling.Description: Přikrč se a vyraz vpřed při letu s krovkami, ve vodě s trojzubcem nebo při útoku
+  zblízka shora během pádu!
+Modifier.Propelling.ModifierItemName: Očarovaná ohňostrojová hvězda
+Modifier.Propelling.DescriptionModifierItem: Předmět pro modifikátor Pohon
+Modifier.Propelling.PCO_particle: Zobrazovat částice při použití modifikátoru
+Modifier.Propelling.PCO_sound: Přehrávat zvuk při použití modifikátoru
+Modifier.Protecting.Name: Ochrana
+Modifier.Protecting.Description: Tvoje zbroj tě lépe ochrání před poškozením!
+Modifier.Protecting.ModifierItemName: Obohacený obsidián
+Modifier.Protecting.DescriptionModifierItem: Předmět pro modifikátor Ochrana
+Modifier.Reinforced.Name: Zpevnění
+Modifier.Reinforced.Description: Máš šanci, že při použití nástroje nebo zbroje nespotřebuješ odolnost. Tvoje vybavení
+  vydrží déle!
+Modifier.Reinforced.ModifierItemName: Stlačený obsidián
+Modifier.Reinforced.DescriptionModifierItem: Předmět pro modifikátor Zpevnění
+Modifier.Scotopic.Name: Noční vidění
+Modifier.Scotopic.Description: 'Když světlo klesne pod %light, získáš noční vidění na %amount sekund za každou úroveň!
+  Obnova: %cmax až %cmin sekund podle úrovně.'
+Modifier.Scotopic.ModifierItemName: Noční oko
+Modifier.Scotopic.DescriptionModifierItem: Předmět pro modifikátor Noční vidění
+Modifier.Shadow-Dive.Name: Splynutí se stíny
+Modifier.Shadow-Dive.Description: Při plížení ve tmě úplně zmizíš! (Světlo <= %level + úroveň modifikátoru)
+Modifier.Shadow-Dive.ModifierItemName: Krystal zmizení
+Modifier.Shadow-Dive.DescriptionModifierItem: Předmět pro modifikátor Splynutí se stíny
+Modifier.Shadow-Dive.LightToHigh: Tady je příliš světla!
+Modifier.Shadow-Dive.InCombat: Jsi v boji!
+Modifier.Shadow-Dive.Active: Jsi neviditelný…
+Modifier.Self-Repair.Name: Samooprava
+Modifier.Self-Repair.Description: Při používání nástroje nebo zbroje máš %chance% šanci za každou úroveň opravit
+  %amount bodů odolnosti!
+Modifier.Self-Repair.ModifierItemName: Očarované mechové kamení
+Modifier.Self-Repair.DescriptionModifierItem: Předmět pro modifikátor Samooprava
+Modifier.Sharpness.Name: Ostrost
+Modifier.Sharpness.Description: Se zbraní způsobíš všem větší poškození!
+Modifier.Sharpness.ModifierItemName: Stlačený křemenný blok
+Modifier.Sharpness.DescriptionModifierItem: Předmět pro modifikátor Ostrost
+Modifier.Shrouded.Name: Kouřová clona
+Modifier.Shrouded.Description: Na místě dopadu šípu vytvoříš oblak, který oslepí na %durationmin až %durationmax
+  sekund! Můžeš ho kombinovat s dalšími modifikátory lektvarových účinků.
+Modifier.Shrouded.ModifierItemName: Láhev kouře
+Modifier.Shrouded.DescriptionModifierItem: Předmět pro modifikátor Kouřová clona
+Modifier.Shulking.Name: Shulker
+Modifier.Shulking.Description: Zvedni nepřátele do vzduchu a znehybni je na %duration tiků! Každá úroveň účinek
+  zesílí.
+Modifier.Shulking.ModifierItemName: Vylepšená shulkerová skořápka
+Modifier.Shulking.DescriptionModifierItem: Předmět pro modifikátor Shulker
+Modifier.Silk-Touch.Name: Něžný dotek
+Modifier.Silk-Touch.Description: Získáš očarování Něžný dotek!
+Modifier.Silk-Touch.ModifierItemName: Vylepšená pavučina
+Modifier.Silk-Touch.DescriptionModifierItem: Předmět pro modifikátor Něžný dotek
+Modifier.Smite.Name: Zhouba nemrtvých
+Modifier.Smite.Description: Se zbraní způsobíš nemrtvým větší poškození!
+Modifier.Smite.ModifierItemName: Svatá kost
+Modifier.Smite.DescriptionModifierItem: Předmět pro modifikátor Zhouba nemrtvých
+Modifier.Soul-Speed.Name: Rychlost duší
+Modifier.Soul-Speed.Description: Pohybuj se rychleji po písku duší!
+Modifier.Soul-Speed.ModifierItemName: Prastarý písek duší
+Modifier.Soul-Speed.DescriptionModifierItem: Předmět pro modifikátor Rychlost duší
+Modifier.Soulbound.Name: Pouto duše
+Modifier.Soulbound.Description: Při smrti o svoje předměty nepřijdeš.
+Modifier.Soulbound.ModifierItemName: Maják nabitý silou
+Modifier.Soulbound.DescriptionModifierItem: Předmět pro modifikátor Pouto duše
+Modifier.Speedy.Name: Rychlost
+Modifier.Speedy.Description: Choď a sprintuj o %amount% rychleji za každou úroveň!
+Modifier.Speedy.ModifierItemName: Vylepšená králičí kůže
+Modifier.Speedy.DescriptionModifierItem: Předmět pro modifikátor Rychlost
+Modifier.Spiders-Bane.Name: Zhouba pavouků
+Modifier.Spiders-Bane.Description: Se zbraní způsobíš pavoukům větší poškození!
+Modifier.Spiders-Bane.ModifierItemName: Očištěné pavoučí oko
+Modifier.Spiders-Bane.DescriptionModifierItem: Předmět pro modifikátor Zhouba pavouků
+Modifier.Sunblazer.Name: Sluneční bojovník
+Modifier.Sunblazer.Description: Za slunečního svitu způsobíš větší nebo dostaneš menší poškození (%amountmin% až
+  %amountmax% podle úrovně a polohy slunce). V noci a v Endu se účinek obrátí, v Netheru působí naplno!
+Modifier.Sunblazer.ModifierItemName: Zlatý senzor denního světla
+Modifier.Sunblazer.DescriptionModifierItem: Předmět pro modifikátor Sluneční bojovník
+Modifier.Sweeping.Name: Ostří máchnutí
+Modifier.Sweeping.Description: Způsob větší poškození na větší ploše!
+Modifier.Sweeping.ModifierItemName: Očarovaný železný ingot
+Modifier.Sweeping.DescriptionModifierItem: Předmět pro modifikátor Ostří máchnutí
+Modifier.Swift-Sneaking.Name: Rychlé plížení
+Modifier.Swift-Sneaking.Description: Pohybuj se při plížení rychleji!
+Modifier.Swift-Sneaking.ModifierItemName: Pírko hbitosti
+Modifier.Swift-Sneaking.DescriptionModifierItem: Předmět pro modifikátor Rychlé plížení
+Modifier.Tanky.Name: Výdrž
+Modifier.Tanky.Description: Za každou úroveň získáš %amount srdcí navíc!
+Modifier.Tanky.ModifierItemName: Obsidián nasáklý krví
+Modifier.Tanky.DescriptionModifierItem: Předmět pro modifikátor Výdrž
+Modifier.Thorned.Name: Trny
+Modifier.Thorned.Description: Tvoje zbroj zraní každého, kdo ti ublíží!
+Modifier.Thorned.ModifierItemName: Trnité plátování
+Modifier.Thorned.DescriptionModifierItem: Předmět pro modifikátor Trny
+Modifier.Timber.Name: Dřevorubec
+Modifier.Timber.Description: Pokácej celý strom najednou!
+Modifier.Timber.ModifierItemName: Dřevěný smaragd
+Modifier.Timber.DescriptionModifierItem: Předmět pro modifikátor Dřevorubec
+Modifier.Timber.Statistic_Used: 'Pokácené stromy: %amount'
+Modifier.Timber.PCO_plant_sapling: Po pokácení stromu zasadit sazenici
+Modifier.Mutating.Name: Mutace
+Modifier.Mutating.Description: Za každou úroveň zvýšíš o %chance% šanci, že při postupu nástroje získáš %amount
+  náhodných modifikátorů!
+Modifier.Mutating.Description_Level0: Základní šance platí i tehdy, když tenhle modifikátor na nástroji nemáš!
+Modifier.Mutating.ModifierItemName: '%ITALIC%Nestabilní jádro'
+Modifier.Mutating.DescriptionModifierItem: Předmět pro modifikátor Mutace
+Modifier.Undead.Name: Nemrtvý
+Modifier.Undead.Description: Příšery si tě nebudou všímat, ale ani ty nemůžeš na nikoho útočit!
+Modifier.Undead.ModifierItemName: Zombie sérum
+Modifier.Undead.DescriptionModifierItem: Předmět pro modifikátor Nemrtvý
+Modifier.Vigilant.Name: Ostražitost
+Modifier.Vigilant.Description: Pokud nemáš absorpční srdce, získáš dočasný štít odpovídající %amount obdrženého
+  poškození za každou úroveň.
+Modifier.Vigilant.ModifierItemName: Zakázané jablko
+Modifier.Vigilant.DescriptionModifierItem: Předmět pro modifikátor Ostražitost
+Modifier.Void-Netting.Name: Záchrana z prázdnoty
+Modifier.Void-Netting.Description: 'Při pádu do prázdnoty se teleportuješ na bezpečné místo v dosahu %radius bloků
+  za každou úroveň. Obnova: %cmax až %cmin sekund podle úrovně.'
+Modifier.Void-Netting.ModifierItemName: Síť prázdnoty
+Modifier.Void-Netting.DescriptionModifierItem: Předmět pro modifikátor Záchrana z prázdnoty
+Modifier.Void-Netting.CouldNotFindBlock: Nepodařilo se najít bezpečné místo pro teleportaci!
+Modifier.Webbed.Name: Zapletení
+Modifier.Webbed.Description: Při zásahu nepřítele nebo jeho útoku na tebe ho zpomalíš na %duration tiků * %multiplier
+  za každou úroveň!
+Modifier.Webbed.ModifierItemName: Stlačená pavučina
+Modifier.Webbed.DescriptionModifierItem: Předmět pro modifikátor Zapletení
+Modifier.Wild-Hunt.Name: Divoký lov
+Modifier.Wild-Hunt.Description: 'Získej lepší kořist ze zabitých mobů! Šance na aktivaci za úroveň: %chance%.'
+Modifier.Wild-Hunt.ModifierItemName: Vylepšená kost
+Modifier.Wild-Hunt.DescriptionModifierItem: Předmět pro modifikátor Divoký lov
+Modifier.Wild-Hunt.Statistic_Used: 'Vylepšená kořist: %amount'
+Modifier.Withered.Name: Chřadnutí
+Modifier.Withered.Description: Způsob cíli chřadnutí na %duration tiků * %multiplier za každou úroveň!
+Modifier.Withered.ModifierItemName: Chřadnoucí lebka wither kostlivce
+Modifier.Withered.DescriptionModifierItem: Předmět pro modifikátor Chřadnutí
+Modifier.Zealous.Name: Zápal
+Modifier.Zealous.Description: Za každou sekundu boje způsobíš o %percent% větší poškození za každou úroveň! Účinek
+  se sčítá bez omezení a mimo boj se obnoví.
+Modifier.Zealous.ModifierItemName: Pekelný zápal
+Modifier.Zealous.DescriptionModifierItem: Předmět pro modifikátor Zápal
+Modifier.Zealous.Statistic_Damage: 'Poškození navíc: %amount'
+Modifier.Zealous.Statistic_Time: 'Nejdelší boj: %amount sekund'
+DataType.Boolean: Logická hodnota (true/false)
+DataType.String: Text
+DataType.List: Seznam
+DataType.Integer: Celé číslo
+DataType.Double: Desetinné číslo
+ToolType.ALL: Vše
+ToolType.ARMOR: Zbroj
+ToolType.TOOLS: Nástroje
+ToolType.AXE: Sekery
+ToolType.BOOTS: Boty
+ToolType.BOW: Luky
+ToolType.CHESTPLATE: Kyrysy
+ToolType.CROSSBOW: Kuše
+ToolType.ELYTRA: Krovky
+ToolType.FISHINGROD: Rybářské pruty
+ToolType.HELMET: Helmy
+ToolType.HOE: Motyky
+ToolType.INVALID: Neplatné
+ToolType.MACE: Palcáty
+ToolType.LEGGINGS: Kalhoty
+ToolType.OTHER: Ostatní
+ToolType.PICKAXE: Krumpáče
+ToolType.SHEARS: Nůžky
+ToolType.SHIELD: Štíty
+ToolType.SHOVEL: Lopaty
+ToolType.SWORD: Meče
+ToolType.TRIDENT: Trojzubce
+Enchantment.power: Síla
+Enchantment.flame: Plamen
+Enchantment.infinity: Nekonečno
+Enchantment.punch: Úder
+Enchantment.binding_curse: Kletba spoutání
+Enchantment.channeling: Přivolání blesku
+Enchantment.sharpness: Ostrost
+Enchantment.bane_of_arthropods: Zhouba členovců
+Enchantment.smite: Zhouba nemrtvých
+Enchantment.depth_strider: Vodní chodec
+Enchantment.efficiency: Účinnost
+Enchantment.unbreaking: Nerozbitnost
+Enchantment.fire_aspect: Ohnivý aspekt
+Enchantment.frost_walker: Ledový chodec
+Enchantment.impaling: Probodnutí
+Enchantment.knockback: Odražení
+Enchantment.fortune: Štěstí
+Enchantment.looting: Kořist
+Enchantment.loyalty: Věrnost
+Enchantment.luck_of_the_sea: Mořské štěstí
+Enchantment.lure: Návnada
+Enchantment.mending: Oprava
+Enchantment.multishot: Vícenásobný výstřel
+Enchantment.respiration: Dýchání
+Enchantment.piercing: Průraznost
+Enchantment.protection: Ochrana
+Enchantment.blast_protection: Ochrana před výbuchy
+Enchantment.feather_falling: Lehkost pádu
+Enchantment.fire_protection: Ochrana před ohněm
+Enchantment.projectile_protection: Ochrana před střelami
+Enchantment.quick_charge: Rychlé nabíjení
+Enchantment.riptide: Vodní vír
+Enchantment.silk_touch: Něžný dotek
+Enchantment.sweeping: Ostří máchnutí
+Enchantment.thorns: Trny
+Enchantment.vanishing_curse: Kletba zmizení
+Enchantment.aqua_affinity: Vodní příbuznost
+Enchantment.soul_speed: Rychlost duší
+Enchantment.swift_sneak: Rychlé plížení
+Enchantment.density: Hustota
+Enchantment.wind_burst: Větrný výboj
+Enchantment.breach: Průlom
+Updater.Unable: Nepodařilo se zkontrolovat aktualizace!
+Updater.UpdateAvailable: Na spigotmc.org najdeš novou aktualizaci!
+Updater.YourVersion: 'Tvoje verze: %ver'
+Updater.OnlineVersion: 'Dostupná verze: %ver'
+Updater.UpToDate: Máš nainstalovanou nejnovější verzi TinkerTools!
+
+# Slimefun addon interface
+Slimefun.Groups.Modifiers: TinkerTools Modifiers
+Slimefun.Groups.Tools: TinkerTools
+Slimefun.Groups.Category: 'Modifikátory: %tools'
+Slimefun.Tooltip.Modifier: 'Modifikátor: %modifier'
+Slimefun.Tooltip.WorksOn: 'Použiješ na: %tools'
+Slimefun.Tooltip.ToolLevel: 'Potřebná úroveň nástroje: %level'
+Slimefun.Tooltip.Slots: 'Sloty za vylepšení: %slots'
+Slimefun.Tooltip.MaxLevel: 'Maximum modifikátoru: %level'
+Slimefun.Tooltip.Apply: Použij ve vylepšeném pracovním stole
+Slimefun.Tooltip.ToolSlot: Tinker nástroj dej vlevo nahoru.
+Slimefun.Tooltip.ModifierSlot: Tenhle modifikátor dej doprostřed.
+Slimefun.Tooltip.EmptySlots: Ostatní sloty nech prázdné a pak
+Slimefun.Tooltip.RightClick: klikni pravým na pracovní stůl.
+Slimefun.Guide.BackPrevious: '&fLevý klik: &7Vrať se na předchozí stránku'
+Slimefun.Guide.BackMain: '&fShift + levý klik: &7Vrať se do příručky'
+Slimefun.Messages.Layout: Dej jeden nástroj vlevo nahoru a surovinu doprostřed. Ostatní sloty nech prázdné.
+Slimefun.Messages.CannotApply: Tenhle modifikátor nemůžeš použít. Zkontroluj typ a úroveň nástroje, volné sloty
+  a ostatní modifikátory.
+Slimefun.Messages.Ambiguous: Tyhle suroviny odpovídají více modifikátorům. Vyber si jeden v pracovní stanici TinkerTools.
+Slimefun.Messages.NoPermission: Na otevření téhle příručky nemáš oprávnění.
+Slimefun.Messages.PlayerOnly: Příručku modifikátorů si otevři tímhle příkazem ve hře.
+Slimefun.Messages.Usage: 'Použij:'
+Slimefun.Messages.ProfileLoading: Tvůj Slimefun profil se načítá. Zkus to za chvilku znovu.
+Slimefun.Messages.SelectedRecipe: Použij recept vybraného modifikátoru ze Slimefun příručky.
+Slimefun.Messages.ClearOutput: Nejdřív vyprázdni výstupní slot.
+Slimefun.Workstation.Name: Pracovní stanice TinkerTools
+Slimefun.Workstation.Select: Šipkami si vyber modifikátor.
+Slimefun.Workstation.Arrange: Poskládej recept a klikni na Vyrobit.
+Slimefun.Workstation.Tools: Nástroj dej vlevo nahoru a základní obvod doprostřed.
+Slimefun.Workstation.Apply: Použít modifikátor
+Slimefun.Workstation.ApplyLayout: Nástroj vlevo nahoře, modifikátor uprostřed.
+Slimefun.Workstation.ApplyEmpty: Ostatní vstupy i výstup nech prázdné.
+Slimefun.Workstation.RemoveSelect: Vyber modifikátor k odebrání
+Slimefun.Workstation.RemoveCycle: Kliknutím přepínej modifikátory nástroje vlevo nahoře.
+Slimefun.Workstation.RemoveSelected: Vrácení odebere všechny úrovně jen tohoto modifikátoru.
+Slimefun.Workstation.RemoveNone: Žádné modifikátory; vlož nástroj a klikni znovu.
+Slimefun.Workstation.Reclaim: Získej modifikátory zpět
+Slimefun.Workstation.ReclaimTool: Dej jeden TinkerTools předmět vlevo nahoru.
+Slimefun.Workstation.ReclaimEmpty: Ostatní vstupy i výstup nech prázdné.
+Slimefun.Workstation.ReclaimSettings: Platí nastavení vracení z brusného kamene.
+Slimefun.Workstation.Previous: Předchozí modifikátor
+Slimefun.Workstation.Next: Další modifikátor
+Slimefun.Workstation.Craft: Vyrobit / Převést
+Slimefun.Workstation.Conversion: 'Převod: nástroj vlevo nahoře, základní obvod uprostřed.'
+Slimefun.Workstation.Modifiers: Modifikátor vyber dole a použij recept z příručky.
+Slimefun.Workstation.NoRecipes: Nemáš dostupný žádný recept modifikátoru
+Slimefun.Messages.UseReclaim: Modifikátory si vrať přes volbu Získej modifikátory zpět v pracovní stanici TinkerTools.
+
+# Reorder, add or remove tooltip lines here; empty strings add blank lines.
+# Override one modifier with Modifier.<ID>.Tooltip. Set WrapWidth to 0 to disable wrapping.
+Slimefun.Tooltip.Layout:
+- '&6%header%'
+- '&7%description%'
+- ''
+- '&7%works_on%'
+- '&7%tool_level_line%'
+- '&7%slots_line%'
+- '&7%max_level_line%'
+- ''
+- '&e%Apply%'
+- '&7%ToolSlot%'
+- '&7%ModifierSlot%'
+- '&8%EmptySlots%'
+- '&8%RightClick%'
+Slimefun.Tooltip.WrapWidth: 38
+Slimefun.Messages.DispenserFull: Nejdřív udělej v dávkovači místo na výsledek. Žádné suroviny se nespotřebovaly.
+
+# One instruction item in the main Modifiers menu.
+Slimefun.Guide.ApplyInfo.Name: '&eJak použít modifikátor'
+Slimefun.Guide.ApplyInfo.Lore:
+- '&7Použij vylepšený pracovní stůl'
+- '&7(pracovní stůl nad dávkovačem).'
+- ''
+- '&f1. Otevři dávkovač.'
+- '&f2. Dej jeden Tinker nástroj vlevo nahoru.'
+- '&f3. Dej modifikátor doprostřed.'
+- '&f4. Ostatní sloty nech prázdné.'
+- '&f5. Klikni pravým na pracovní stůl.'
+- ''
+- '&aUpravený nástroj ti zůstane v dávkovači.'
+- '&7Každou výrobou přidáš jedno vylepšení.'
+- '&7Zkontroluj úroveň, sloty a kompatibilitu.'
+Slimefun.Guide.ApplyInfo.ToolExample: 'Příklad: použij libovolný kompatibilní Tinker
+  nástroj.'
+Slimefun.Guide.ApplyInfo.ResultExample: 'Příklad výsledku: stejný krumpáč s Haste
+  I.'
+Slimefun.Guide.ApplyInfo.ResultLocation: Vylepšený nástroj si vyzvedni z dávkovače.
+Slimefun.Guide.ApplyInfo.OpenRecipe: '&eKlikni a zobraz si příklad receptu.'

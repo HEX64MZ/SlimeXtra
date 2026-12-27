@@ -1,0 +1,107 @@
+package cz.hxteascral.slimextra.addons.tinkertools.commands.subs;
+
+import cz.hxteascral.slimextra.addons.tinkertools.api.SubCommand;
+import cz.hxteascral.slimextra.addons.tinkertools.commands.ArgumentType;
+import cz.hxteascral.slimextra.addons.tinkertools.commands.CommandManager;
+import cz.hxteascral.slimextra.addons.tinkertools.utils.LanguageManager;
+import org.bukkit.Bukkit;
+import org.bukkit.block.BlockState;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.*;
+
+/**
+ * Syntax of /tt convert:
+ * /tt convert {Player}
+ * <p>
+ * Legend:
+ * { }: not necessary
+ * [ ]: necessary
+ */
+public class ConvertCommand implements SubCommand {
+
+	@Override
+	public boolean onCommand(@NotNull CommandSender sender, @NotNull String[] args) {
+		Player player = null;
+
+		if (args.length == 1) {
+			if (sender instanceof Player) {
+				player = (Player) sender;
+			} else {
+				CommandManager.sendError(sender,
+						LanguageManager.getString("Commands.Failure.Cause.PlayerMissing", sender));
+				return true;
+			}
+		} else if (args.length > 2) {
+			player = Bukkit.getPlayer(args[1]);
+
+			if (player == null) {
+				CommandManager.sendError(sender,
+						LanguageManager.getString("Commands.Failure.Cause.PlayerNotFound", sender)
+								.replaceAll("%p", args[1]));
+				return true;
+			}
+		}
+
+		if (player == null) {
+			CommandManager.sendError(sender,
+					LanguageManager.getString("Commands.Failure.Cause.PlayerMissing", sender));
+			return true;
+		}
+
+		ItemStack item = player.getInventory().getItemInMainHand();
+
+		modManager.convertItemStack(item, player);
+		return true;
+	}
+
+	@Override
+	public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull String[] args) {
+		final List<String> result = new ArrayList<>();
+		if (args.length == 2) {
+			for (final Player player : Bukkit.getOnlinePlayers())
+				result.add(player.getName());
+
+			if (sender instanceof Entity || sender instanceof BlockState)
+				result.add("@p");
+		}
+		return result;
+	}
+
+
+	@Override
+	public @NotNull String getName() {
+		return "convert";
+	}
+
+	@Override
+	public @NotNull List<String> getAliases(boolean withName) {
+		final ArrayList<String> aliases = new ArrayList<>();
+		if (withName) aliases.add(getName());
+		aliases.add("c");
+		aliases.add("con");
+		return aliases;
+	}
+
+	@Override
+	public @NotNull String getPermission() {
+		return "slimextra.tinkertools.admin";
+	}
+
+	@Override
+	public @NotNull Map<Integer, List<ArgumentType>> getArgumentsToParse() {
+		final Map<Integer, List<ArgumentType>> argumentsToParse = new HashMap<>();
+		argumentsToParse.put(1, Collections.singletonList(ArgumentType.PLAYER));
+		return argumentsToParse;
+	}
+
+	@Override
+	public @NotNull String syntax() {
+		return "/tt convert {Player}";
+	}
+}

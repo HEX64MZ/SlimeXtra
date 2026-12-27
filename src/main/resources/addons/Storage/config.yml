@@ -1,0 +1,13 @@
+# Restart the server to apply this addon switch.
+enabled: true
+options:
+  displayItem: true
+  plastic-recipe: true
+  item-format: '&9<storedAmount>x &8(&e<storedPercentage>%&8)'
+  front-name-format: '&f<storedItem>'
+  # Spawn displays within this many blocks of a player (0 disables proximity filtering; max 128).
+  display-distance: 16
+  # Minimum render range multiplier. Does not control whether entities spawn.
+  display-view-range: 0.5
+  # Includes reserve, buffers and modules. 0 disables the burst limit.
+  max-break-drop-stacks: 4096

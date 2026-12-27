@@ -1,0 +1,114 @@
+name: SlimeXtra
+version: 1.0.25-barrel-protection
+main: cz.hxteascral.slimextra.SlimeXtra
+api-version: 1.21.8
+authors:
+- hxteascral
+- John000708
+- Flo56958
+- Vicarious
+- J3fftw1
+depend:
+- Slimefun
+softdepend:
+- HeadDatabase
+- EconomyShopGUI
+- EconomyShopGUI-Premium
+- Nexo
+- Towny
+- Residence
+- ProtocolLib
+- PlaceholderAPI
+libraries:
+- com.h2database:h2:2.4.240
+- com.mysql:mysql-connector-j:9.6.0
+- org.mariadb.jdbc:mariadb-java-client:3.5.6
+commands:
+  sfe:
+    description: SlimeXtra addons and administration
+    usage: /sfe [admin|holograms|headlimiter|storage|utools|audit|reload|status]
+  tt:
+    aliases:
+    - tinkertools
+    description: TinkerTools commands and guide
+    usage: /tt [tool category|subcommand]
+permissions:
+  slimextra.admin:
+    description: Full SlimeXtra administration, barrel ownership bypass and numeric/wilderness limit bypasses
+    default: false
+    children:
+      slimextra.admin-tools.admin: true
+      slimextra.holograms.admin: true
+      slimextra.headlimiter.admin: true
+      slimextra.headlimiter.bypass: true
+      slimextra.headlimiter.wilderness.bypass: true
+      slimextra.storage.admin: true
+      slimextra.utools.admin: true
+      slimextra.audit.rollback: true
+      slimextra.tinkertools.admin: true
+  slimextra.admin-tools.use:
+    description: Open the Admin Tools panel without granting administrative actions
+    default: false
+  slimextra.admin-tools.admin:
+    description: All Admin Tools actions, reload, configured console actions, native
+      cheat items and timings
+    default: false
+    children:
+      slimextra.admin-tools.use: true
+      slimefun.cheat.items: true
+      slimefun.command.timings: true
+  slimextra.holograms.use:
+    description: View and toggle your hologram displays
+    default: true
+  slimextra.holograms.admin:
+    description: Manage hologram displays and reload settings
+    default: false
+    children:
+      slimextra.holograms.use: true
+  slimextra.headlimiter.use:
+    description: View current chunk block counts and limits
+    default: true
+  slimextra.headlimiter.admin:
+    description: Reload Head Limiter settings; does not bypass limits
+    default: false
+    children:
+      slimextra.headlimiter.use: true
+  slimextra.headlimiter.bypass:
+    description: Bypass numeric block limits; does not bypass wilderness protection
+    default: false
+  slimextra.headlimiter.wilderness.bypass:
+    description: Bypass only the Towny wilderness cargo restriction
+    default: false
+  slimextra.utools.admin:
+    description: Reload utools settings
+    default: false
+  slimextra.storage.use:
+    description: Use the storage information command
+    default: true
+  slimextra.storage.admin:
+    description: Reload storage settings
+    default: false
+    children:
+      slimextra.storage.use: true
+  slimextra.tinkertools.use:
+    description: Tinker gameplay, modifier crafting/application/effects, guide and
+      regular player commands
+    default: true
+  slimextra.tinkertools.admin:
+    description: All Tinker administration, tool grants, XP/level edits, configuration
+      and other-player statistics
+    default: false
+    children:
+      slimextra.tinkertools.use: true
+  slimextra.tinkertools.prevent-ender-teleport:
+    description: Prevent Ender modifiers from teleporting this entity
+    default: false
+
+  slimextra.audit.lookup:
+    description: Inspect and search Slimefun action history
+    default: false
+  slimextra.audit.rollback:
+    description: Roll back and restore supported Slimefun block changes
+    default: false
+    children:
+      slimextra.audit.lookup: true

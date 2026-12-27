@@ -1,0 +1,250 @@
+Alert.OnItemBreak: "%RED%Vypadá to že se ti rozbil nástroj! Vracím ti jej s 1 durabilitou."
+Alert.OnItemGrind: "%RED%Nemůžeš použít brusný kotouč na věci z MineTinker."
+Alert.ToolUpgradeFailure: "%RED%Upgrade se nepovedl!"
+Alert.InternalError: "%RED%Objevila se interní chyba!"
+Alert.OnCooldown: "%RED%Tato schopnost je stále na cooldownu!"
+Alert.MinecraftAPI: "%RED%Nelze se připojit k Minecraft API!"
+
+StartUp.Commands: "Registrované příkazy!"
+StartUp.Events: "Registrované eventy!"
+StartUp.GUIs: "Načítání GUI!"
+StartUp.StdLogging: "Standardní protokolování je povoleno. Můžete jej deaktivovat v konfiguraci v části Protokolování. Standard!"
+StartUp.DebugLogging: "Protokolování ladění je povoleno. Měli byste to zakázat v konfiguraci v části Logging.Protokolování!"
+
+Commands.Info.Line1: "MineTinker (%ver) je plugin vytvořen od Flo56958"
+Commands.Info.Line2: "inspirováno modem (e.g. TinkersConstruct)"
+Commands.InvalidArguments: "vadný zadaný příkaz"
+Commands.InvalidTool: "musíš držet hůlku v ruce abys mohl použít tento příkaz"
+Commands.NoPermission: "Nemáš povolení na použití této akce"
+Commands.Reload.Note1: "POZNÁMKA: Je možné že tento plugin nebude po reloadu správně fungovat: Restartování serveru je doporučeno"
+Commands.Reload.Recipes: "Čištění receptů!"
+Commands.Reload.Configs: "Reloadování nastavení!"
+Commands.Reload.ModManager: "Reloadování ModManageru!"
+Commands.Reload.GUIs: "Reloadování GUIček!"
+Commands.Reload.Finish: "Reloadování dokončeno!"
+Commands.ModList: "Možné modifikace:"
+Commands.CheckUpdate.Start: "Zjišťuji aktualizace...."
+Commands.CheckUpdate.Disabled: "Zjišťování aktualizací je vyplí server adminem!"
+Commands.ItemStatistics.Head: "Item-Statistiky pro %toolname"
+Commands.ItemStatistics.Level: "%GOLD%Úroveň: %WHITE%%level"
+Commands.ItemStatistics.Exp: "%GOLD%Zkušenosti: %WHITE%%current / %nextlevel"
+Commands.ItemStatistics.FreeSlots: "%GOLD%Zdarma modifikační sloty: %WHITE%%slots"
+Commands.ItemStatistics.Modifiers: "%WHITE%Modifikace:"
+Commands.Failure.Main: "Command se nepovedl: %cause"
+Commands.Failure.Cause.PlayerNotFound: "Hráč %p nebyl nalezen!"
+Commands.Failure.Cause.PlayerMissing: "Chybí potřebné informace o hráči!"
+Commands.Failure.Cause.InvalidArguments: "Neplatné Argumenty!"
+Commands.Failure.Cause.NumberFormatException: "ČíselnýFormátVyjímka!"
+Commands.Failure.Cause.PlayerOnlyCommand: "Command pouze pro hráče!"
+Commands.Failure.Cause.UnknownCommand: "Neznámý Command!"
+Commands.Failure.Cause.NoPermission: "Nemáš Permisse!"
+Commands.Failure.Cause.InvalidItem: "Neplatný Item!"
+Commands.Failure.Cause.NameNotAllowed: "Jméno Nepovoleno!"
+
+GUI.ButtonAction.REQUEST_INPUT: "Vaše zadání je potřebné pro %data. Další zpráva, kterou odešlete, bude zachycena MineTinkerem a bude vaším zadáním."
+
+GUIs.Forward: "Vpřed"
+GUIs.Back: "Zpět"
+GUIs.LeftClick: "Levý-Klik"
+GUIs.RightClick: "Pravý-Klik"
+GUIs.MiddleClick: "Prostřední-Klik"
+GUIs.BackOtherMenu: "Zpět to jiného Menu"
+GUIs.Modifiers.Title: "MineTinker-Modifikace, %pageNo"
+GUIs.Modifiers.MaxLevel: "Maximální Úroveň: %maxLevel"
+GUIs.Modifiers.WorksOn: "Pracuje na:"
+GUIs.Modifiers.CanApply: "Může aplikovat:"
+GUIs.Modifiers.IncompatibleWith: "Nekompatibilní s:"
+GUIs.Modifiers.EnchantCost: "Enchant Stojí: %WHITE%%enchantCost"
+GUIs.Modifiers.ClickToRecipe: "%key pro zobrazení crafting receptu."
+GUIs.Modifiers.BlockToEnchant: "%key s %mat na %bloku pro enchantování itemu"
+GUIs.Modifiers.SlotCost: "Zdarma sloty potřebné za level: %WHITE%%amount"
+GUIs.Modifiers.MinimumToolLevel: "Minimální nástrojová úroveň: %WHITE%%level"
+GUIs.ConfigurationEditor.ReloadPlugin: "Znovu načtěte MineTinker"
+GUIs.ConfigurationEditor.Change: "Změněn %key z %old na %new!"
+GUIs.ConfigurationEditor.Type: "Typ: %type"
+GUIs.ConfigurationEditor.Value: "Hodnota: %GOLD%%value"
+GUIs.ConfigurationEditor.UnsupportedType: "Tento typ momentálně není podporován a nelze jej upravovat!"
+GUIs.ConfigurationEditor.WrongInput: "Vaše zadání nebylo správné! Očekáváno %type, mám %vstup!"
+GUIs.ConfigurationEditor.Title: "Configurační Manažer, Stránka %pageNo"
+GUIs.ConfigurationEditor.TitleConfigs: "%config, Stránka %pageNo"
+GUIs.ConfigurationEditor.IncrementValueClick: "%key pro zvýšení o %amount!"
+GUIs.ConfigurationEditor.DecrementValueClick: "%key pro snížení o %amount!"
+GUIs.ConfigurationEditor.InsertValue: "%key pro vložení nové hodnoty!"
+GUIs.ConfigurationEditor.ToggleValue: "%key pro přepnutí hodnoty!"
+GUIs.Statistics.Title: "Statistiky předmětu pro %tool"
+GUIs.Statistics.General.Title: "Obecné statistiky"
+GUIs.Statistics.General.Creator: "Tvůrce: %player"
+GUIs.Statistics.General.Created: "Vytvořeno: %date"
+GUIs.Statistics.Blocks.Title: "Blokovat Statistiky"
+GUIs.Statistics.Blocks.TotalAmount: "Celkem zničeno blocků: %amount"
+GUIs.Statistics.Blocks.AmountBroken: "%amount krát zničen"
+GUIs.Statistics.Combat.Title: "Bojové statistiky"
+GUIs.Statistics.Combat.TitlePage: "Bojové statistiky pro %tool - %pageNo"
+GUIs.Statistics.Combat.AmountKilled: "%amount krát zabit"
+GUIs.Statistics.Combat.DamageDealt: "%amount poškození uděleno"
+GUIs.Statistics.Combat.DamageReceived: "dostal jsi %amount damage"
+
+GUIs.ConfigurationEditor.config.PluginIncompatibility.Check: "Povolí vyhledávání pro nekompatibilní pluginy a MineTinker se podle toho pokusí reagovat (např. změní konfiguraci)"
+GUIs.ConfigurationEditor.config.PluginIncompatibility.SkippedPlugins: "Zakáže vyhledávání specifikovaných pluginů v tomto seznamu"
+GUIs.ConfigurationEditor.config.CheckForUpdates: "Kontrola aktualizací při spuštění a opětovném načtení"
+GUIs.ConfigurationEditor.config.chat-messages: "Povol Chatové Zprávy (jako Konec Commandu)"
+GUIs.ConfigurationEditor.config.logging.standard: "logs important player activities with MineTinker"
+GUIs.ConfigurationEditor.config.logging.debug: "více informací najdete v konzoli"
+GUIs.ConfigurationEditor.config.logging.metrics: "bStats-Metrics pro anonymní statistky o použití MineTinkeru"
+
+ModManager.RegisterModifier: "%GREEN%Registrována %mod %GREEN%modifikace z %plugin."
+ModManager.UnregisterModifier: "%GREEN%Zrušení registrace %mod %GREEN%modifikátoru z %plugin."
+
+ModifierFailCause.IncompatibleModifiers: "Nekompatibilní modifikátory!"
+ModifierFailCause.InvalidToolType: "Neplatný typ nástroje!"
+ModifierFailCause.MaximumSlotsReached: "maximální počet slotů dosažen!"
+ModifierFailCause.ModMaxLevel: "Modifikátor je již na maximální úrovni"
+ModifierFailCause.NoFreeSlots: "nemáš dostatek volných slotů na tento item!"
+ModifierFailCause.NoPermission: "Nemáš Permisse!"
+ModifierFailCause.PlayerFailure: "Hráč neuspěl při použití modifikace!"
+ModifierFailCause.ToolLevelToLow: "nástroj není dostatečně vylevlovaný"
+
+GrindStone.PossibleSlotsAfterGrind: "možné volné sloty po grindu: %amount"
+
+ActionBar.ExpGain: "získal jsi %amount expů"
+
+LanguageManager.LoadedLanguage: "Správce jazyků úspěšně načetl %lang !"
+
+TinkerListener.ToolUpgrade: "%tool byl vylepšen na %type!"
+TinkerListener.ModifierApply: "%tool má nyní %mod and %slots slotů zbývá volných!"
+TinkerListener.ModifierFail: "Nepodařilo se použít %mod na %tool (%cause)!"
+TinkerListener.ToolLevelUp: "%tool byl vylepšen a nyní je na úrovni %level!"
+
+Modifier:
+  Enchantable:
+    LevelsRequired: "%amount levelů získáno!"
+  Aquaphilic:
+    Description: "Plavej rychleji, potápěj se déle a nič pod vodou rychleji"
+    ModifierItemName: "Pearl of the ocean"
+  Auto-Smelt:
+    Description: "Vypaluje rudy a jiné bloky během těžení! %chance% šance na aktivování za úroveň."
+  Beheading:
+    Description: "%chance% šance na získání hlavy ze zabitého moba za úroveň."
+  Berserk:
+    ModifierItemName: "krvavý redstone"
+  Channeling:
+    Description: "Přivolání blesku s šancí %amount za úroveň!"
+  Directing:
+    Description: "Věci ze zabitých mobů nebo zničených bloků jdou přímo do tvého inventáře!"
+  Echoing:
+    Name: "Echoing"
+    ModifierItemName: "vševidoucí oko"
+  Ender:
+    Name: "Ender"
+    Description: "Při plížení tě teleportuje na místo dopadu šípů!"
+    TeleportationProhibited: "S tímto hráčem si nemůžeš prohodit pozice!"
+    Statistic_Distance: "Celková přeskočená vzdálenost: %amount bloků"
+    Statistic_Swapped: "bylo smazáno %amount entit "
+  Evasive:
+    Description: "Šance se vyhnout příchozím útokům (%chance za level) - %sneakX při plížení, %sprintX při sprintování, %pvpX při PvP"
+  Explosive:
+    Name: "Výbušný"
+    Description: "Tvůj útok vybouchne se silou %power za úrověň."
+    DescriptionModifierItem: "Modifikační předmět pro výbušný modifikátor"
+  Glowing:
+    Name: "svícení "
+    Description: "Nepřátelé budou svítit od %durationmin do %durationmax sekund! (záleží na úrovni)"
+  Haste:
+    Name: "Haste"
+    Description: "Nič bloky a střílej z kuše rychleji!"
+  Infinity:
+    Description: "K vystřelení z luku stačí jeden šíp a trojzubec se vám vrátí!"
+  KineticPlating:
+    Description: "Snižuje poškození získané nárazem s Elytrou o %amount% za úroveň."
+  Lifesteal:
+    Description: "Uzdraví tě o %amount% za úroveň uděleného poškození. %chance% šance na aktivaci."
+  Light-Weight:
+    Name: "Light-Weight"
+    Description: "Padáš jako pírko - tak nějak ..."
+  Luck:
+    Name: "štěstí"
+    Description: "Získej více kořisti z mobů a bloků!"
+  Multishot:
+    Name: "Multishot"
+    Description: "Vystřelte o jeden šíp na úroveň více najednou!"
+  Nightseeker:
+    Name: "Nightseeker"
+    Description: "dává více nebo méně damage (%amountmin% do %amountmax%) když svítí měsíc (záleží na levelu a pozici měsíce) tento efekt se obrátí když svítí slunce nebo když jsi v netheru ale má plnou sílu když jsi v endu!"
+  Phasing:
+    Description: "Šípy mohou procházet zdmi!"
+    DescriptionModifierItem: "Modifikační předmět pro modifikátor fázování"
+  Photosynthesis:
+    Name: "Photosynthesis"
+    Description: "oprav svůj item s %amount durabilitou za level %ticks ticků když svítí Slunce. Čím dýl tím víc to opravuje. (%multiplier%)"
+    ModifierItemName: "extraktovaný chlorofyl "
+  Power:
+    Name: "síla"
+  Protecting:
+    Name: "Protecting"
+    Description: "tvoje zbroj tě brání lépe proti damage!"
+  Scotopic:
+    Name: "Scotopic"
+    Description: "zaručí %amount sekund night visionu za jeden level pokud light level spadne pod %light! Cooldown: %cmax do %cmin sekund (záleží na levelu)"
+  Shadow-Dive:
+    Name: "Shadow Dive"
+    ModifierItemName: "Vanishing Crystal"
+    DescriptionModifierItem: "Modifier-Item for the Shadow-Dive-Modifier"
+    LightToHigh: "The lightlevel is to high!"
+    InCombat: "jsi v boji!"
+  Sharpness:
+    Name: "Ostrost"
+    Description: "Zbraň dává přídavný damage všem!"
+    ModifierItemName: "Stlačený Mramor"
+  Shrouded:
+    Name: "Shrouded"
+    Description: "Spawns a particle cloud that blinds for %durationmin to %durationmax seconds were the arrow lands! Synergizes with other potion effect modifier."
+    ModifierItemName: "lahvička kouře"
+  Shulking:
+    Name: "Shulking"
+    Description: "dává nepřátelům levitaci a nemožnost se hýbat na %duration Ticků! efekt se stává silnějším s každým levlem "
+  Undead:
+    Name: "nemrtví"
+  Void-Netting:
+    CouldNotFindBlock: "nemožné najít bezpečné místo kam se můžeš teleportovat!"
+  Wild-Hunt:
+    Name: "Divoký Lov"
+    Description: "Vylepšená kořist z mobů! %chance% šance pro aktivaci za level."
+    ModifierItemName: "Vylepšená Kost"
+    DescriptionModifierItem: "Modifikační předmět pro modifikátor Divokého Lovu"
+    Statistic_Used: "Kořist vylepšena: %amount"
+
+DataType.Boolean: "Boolean (true/false)"
+DataType.String: "String"
+DataType.List: "List"
+DataType.Integer: "Integer"
+DataType.Double: "Floating point number (Double)"
+
+ToolType.ALL: "Vše"
+ToolType.AXE: "Sekery"
+ToolType.BOOTS: "Boty"
+ToolType.BOW: "Luky"
+ToolType.CHESTPLATE: "Tuniky"
+ToolType.CROSSBOW: "Kuše"
+ToolType.ELYTRA: "Elytry"
+ToolType.FISHINGROD: "Rybářské pruty"
+ToolType.HELMET: "Helmy"
+ToolType.HOE: "Motyky"
+ToolType.INVALID: "Neplatné"
+ToolType.LEGGINGS: "Nohavice"
+ToolType.OTHER: "Jiné"
+ToolType.PICKAXE: "Krumpáče"
+ToolType.SHEARS: "Nůžky"
+ToolType.SHIELD: "Štíty"
+ToolType.SHOVEL: "Lopaty"
+ToolType.SWORD: "Meče"
+ToolType.TRIDENT: "Trojzubce"
+
+Enchantment:
+  power: "síla "
+  sharpness: "Ostrost"
+
+
+Updater.Unable: "Nebylo možné zkontrolovat dostupné aktualizace!"
+Updater.UpdateAvailable: "Je dostupná nová aktualizace na spigotmc.org!"
+Updater.YourVersion: "tvoje verze: %ver"
+Updater.UpToDate: "Máš nainstalovanou nejnovější verzi MineTinkeru!"

@@ -1,0 +1,32 @@
+size: 36
+title: "{msg:Title}"
+background:
+  material: BLACK_STAINED_GLASS_PANE
+  name: ""
+  lore: []
+buttons:
+  kill:
+    slot: 11
+    material: IRON_SWORD
+    name: "{msg:Kill}"
+    lore:
+      - "{msg:Usage.Kill}"
+  mine:
+    slot: 13
+    material: DIAMOND_PICKAXE
+    name: "{msg:Mine}"
+    lore:
+      - "{msg:Usage.Mine}"
+  modifiers:
+    slot: 15
+    material: LEVER
+    name: "{msg:Modifiers}"
+    lore:
+      - "{msg:Usage.Modifiers}"
+  reload:
+    slot: 22
+    material: REDSTONE
+    name: "{msg:Reload}"
+    lore:
+      - "{msg:Usage.Reload}"
+decorations: {}

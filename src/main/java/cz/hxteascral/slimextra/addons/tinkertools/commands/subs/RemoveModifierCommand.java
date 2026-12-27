@@ -1,0 +1,114 @@
+package cz.hxteascral.slimextra.addons.tinkertools.commands.subs;
+
+import cz.hxteascral.slimextra.addons.tinkertools.api.SubCommand;
+import cz.hxteascral.slimextra.addons.tinkertools.commands.ArgumentType;
+import cz.hxteascral.slimextra.addons.tinkertools.commands.CommandManager;
+import cz.hxteascral.slimextra.addons.tinkertools.modifiers.Modifier;
+import cz.hxteascral.slimextra.addons.tinkertools.utils.LanguageManager;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.*;
+
+/**
+ * Syntax of /tt removemodifier:
+ * /tt removemodifier [Modifier] {Amount}
+ * <p>
+ * Legend:
+ * { }: not necessary
+ * [ ]: necessary
+ */
+public class RemoveModifierCommand implements SubCommand {
+	@Override
+	public boolean onCommand(@NotNull CommandSender sender, @NotNull String[] args) {
+		if (!(sender instanceof Player player)) {
+			CommandManager.sendError(sender, LanguageManager.getString("Commands.Failure.Cause.PlayerOnlyCommand", sender));
+			return true;
+		}
+		if (args.length >= 2) {
+			for (final Modifier m : modManager.getAllowedMods()) {
+				if (m.getName().equalsIgnoreCase(args[1].replaceAll("_", " "))) {
+					ItemStack tool = player.getInventory().getItemInMainHand();
+
+					if (modManager.isToolViable(tool) || modManager.isArmorViable(tool)) {
+						int toAdd = 0;
+						if (args.length >= 3) {
+							try {
+								final int a = Integer.parseInt(args[2]);
+								toAdd = modManager.getModLevel(tool, m) - a;
+							} catch (NumberFormatException ignored) {
+								CommandManager.sendError(sender,
+										LanguageManager.getString("Commands.Failure.Cause.NumberFormatException", sender));
+								return true;
+							}
+						}
+						modManager.removeMod(tool, m);
+						for (int i = 0; i < toAdd; i++) {
+							if (!modManager.addMod(player, tool, m, true, false, true, false))
+								break;
+						}
+					} else
+						CommandManager.sendError(sender,
+								LanguageManager.getString("Commands.Failure.Cause.InvalidItem", sender));
+					return true;
+				}
+			}
+			CommandManager.sendError(sender,
+					LanguageManager.getString("Commands.Failure.Cause.InvalidArguments", sender));
+		}
+		return true;
+	}
+
+	@Override
+	public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull String[] args) {
+		List<String> result = new ArrayList<>();
+		if (sender instanceof Player) {
+			ItemStack item = ((Player) sender).getInventory().getItemInMainHand();
+			if (args.length == 2) {
+				for (Modifier mod : modManager.getAllowedMods()) {
+					if (modManager.hasMod(item, mod))
+						result.add(mod.getName().replaceAll(" ", "_"));
+				}
+			} else if (args.length == 3) {
+				for (int i = 0; i < 10; i++) {
+					result.add(String.valueOf(i));
+				}
+			}
+		}
+		return result;
+	}
+
+	@Override
+	public @NotNull String getName() {
+		return "removemodifier";
+	}
+
+	@Override
+	public @NotNull List<String> getAliases(boolean withName) {
+		ArrayList<String> aliases = new ArrayList<>();
+		if (withName) aliases.add(getName());
+		aliases.add("rm");
+		aliases.add("rmod");
+		return aliases;
+	}
+
+	@Override
+	public @NotNull String getPermission() {
+		return "slimextra.tinkertools.admin";
+	}
+
+	@Override
+	public @NotNull Map<Integer, List<ArgumentType>> getArgumentsToParse() {
+		Map<Integer, List<ArgumentType>> argumentsToParse = new HashMap<>();
+		argumentsToParse.put(2, Collections.singletonList(ArgumentType.RANDOM_NUMBER));
+		return argumentsToParse;
+	}
+
+	@Override
+	public @NotNull String syntax() {
+		return "/tt removemodifier [Modifier] {Amount}";
+	}
+}

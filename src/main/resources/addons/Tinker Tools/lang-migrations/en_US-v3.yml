@@ -1,0 +1,692 @@
+Alert.OnItemBreak: "%RED%Looks like your tool broke! Giving it back with 1 durability."
+Alert.OnItemGrind: "%RED%You can't use Grindstone for TinkerTools's items."
+Alert.ToolUpgradeFailure: "%RED%You have failed upgrading!"
+Alert.InternalError: "%RED%An internal error occurred!"
+Alert.OnCooldown: "%RED%This ability is still on cooldown!"
+Alert.MinecraftAPI: "%RED%Unable to connect to Minecrafts API!"
+
+StartUp.Commands: "Registered commands!"
+StartUp.Events: "Registered Events!"
+StartUp.GUIs: "Loading GUIs!"
+StartUp.StdLogging: "Standard Logging is enabled. You can disable it in the config under Logging.Standard!"
+StartUp.DebugLogging: "Debug Logging is enabled. You should disable it in the config under Logging.Debug!"
+
+Commands.Info.Line1: "TinkerTools (%ver) is a Plugin made by Flo56958."
+Commands.Info.Line2: "It is inspired by different mods (e.g. TinkersConstruct)"
+Commands.Info.Title: "TinkerTools-Information"
+Commands.Info.Contributors: "Contributors"
+Commands.Info.ContributorsAction: "Click here to see all contributors!"
+Commands.Info.Failure: "Cannot retrieve Information from Github!"
+Commands.InvalidArguments: "You have entered invalid command arguments!"
+Commands.InvalidTool: "You need to hold a valid tool in your main hand in order to perform this command!"
+Commands.NoPermission: "You do not have the permission to perform that action!"
+Commands.Reload.Note1: "NOTE: It is possible that the plugin will not work correctly after reload! Restarting the server is recommended!"
+Commands.Reload.Recipes: "Clearing Recipes!"
+Commands.Reload.Configs: "Reloading Configurations!"
+Commands.Reload.ModManager: "Reloading ModManager!"
+Commands.Reload.GUIs: "Reloading GUIs!"
+Commands.Reload.Finish: "Done reloading!"
+Commands.ModList: "Possible Modifiers:"
+Commands.CheckUpdate.Start: "Checking for Updates..."
+Commands.CheckUpdate.Disabled: "Checking for updates is disabled by the server admin!"
+Commands.ItemStatistics.Head: "Item-Statistics for %toolname"
+Commands.ItemStatistics.Level: "%GOLD%Level: %WHITE%%level"
+Commands.ItemStatistics.Exp: "%GOLD%Exp: %WHITE%%current / %nextlevel"
+Commands.ItemStatistics.FreeSlots: "%GOLD%Free Modifier Slots: %WHITE%%slots"
+Commands.ItemStatistics.Modifiers: "%WHITE%Modifiers:"
+Commands.Failure.Main: "Command failed: %cause"
+Commands.Failure.Cause.PlayerNotFound: "Player %p not found!"
+Commands.Failure.Cause.PlayerMissing: "Needed Player Information missing!"
+Commands.Failure.Cause.InvalidArguments: "Invalid Arguments!"
+Commands.Failure.Cause.NumberFormatException: "NumberFormatException!"
+Commands.Failure.Cause.PlayerOnlyCommand: "Player only Command!"
+Commands.Failure.Cause.UnknownCommand: "Unknown Command!"
+Commands.Failure.Cause.NoPermission: "No Permission!"
+Commands.Failure.Cause.InvalidItem: "Invalid Item!"
+Commands.Failure.Cause.NameNotAllowed: "Name not allowed!"
+
+GUI.ButtonAction.REQUEST_INPUT: "Your Input is needed for %data. The next chat message you send will be caught by TinkerTools and will be your input."
+
+GUIs.Forward: "Forward"
+GUIs.Back: "Back"
+GUIs.LeftClick: "Left-click"
+GUIs.RightClick: "Right-click"
+GUIs.MiddleClick: "Middle-click"
+GUIs.BackOtherMenu: "Back to other Menu"
+GUIs.Modifiers.Title: "TinkerTools-Modifiers, %pageNo"
+GUIs.Modifiers.MaxLevel: "Maximum Level: %maxLevel"
+GUIs.Modifiers.WorksOn: "Works on:"
+GUIs.Modifiers.CanApply: "Can apply:"
+GUIs.Modifiers.IncompatibleWith: "Incompatible with:"
+GUIs.Modifiers.EnchantCost: "Enchant Cost: %WHITE%%enchantCost"
+GUIs.Modifiers.ClickToRecipe: "%key to show crafting recipe."
+GUIs.Modifiers.BlockToEnchant: "%key with %mat on %block to enchant item."
+GUIs.Modifiers.SlotCost: "Free slots needed per level: %WHITE%%amount"
+GUIs.Modifiers.MinimumToolLevel: "Minimum Tool Level: %WHITE%%level"
+GUIs.Modifiers.FilterButton: "Filter View"
+GUIs.Modifiers.FilterLore: "%amount Modifiers"
+GUIs.ConfigurationEditor.ReloadPlugin: "Reload TinkerTools"
+GUIs.ConfigurationEditor.Change: "Changed %key from %old to %new!"
+GUIs.ConfigurationEditor.Type: "Type: %type"
+GUIs.ConfigurationEditor.Value: "Value: %GOLD%%value"
+GUIs.ConfigurationEditor.UnsupportedType: "This type is currently unsupported and can not be edited!"
+GUIs.ConfigurationEditor.WrongInput: "Your input was not correct! Expected %type, got %input!"
+GUIs.ConfigurationEditor.Title: "Configuration Manager, Page %pageNo"
+GUIs.ConfigurationEditor.TitleConfigs: "%config, Page %pageNo"
+GUIs.ConfigurationEditor.IncrementValueClick: "%key to increment by %amount!"
+GUIs.ConfigurationEditor.DecrementValueClick: "%key to decrement by %amount!"
+GUIs.ConfigurationEditor.InsertValue: "%key to insert new value!"
+GUIs.ConfigurationEditor.ToggleValue: "%key to toggle value!"
+GUIs.Statistics.Title: "Item-Statistics for %tool"
+GUIs.Statistics.General.Title: "General Statistics"
+GUIs.Statistics.General.Creator: "Creator: %player"
+GUIs.Statistics.General.Created: "Created: %date"
+GUIs.Statistics.Blocks.Title: "Block Statistics"
+GUIs.Statistics.Blocks.TotalAmount: "Total blocks broken: %amount"
+GUIs.Statistics.Blocks.TitlePage: "Block Statistics for %tool - %pageNo"
+GUIs.Statistics.Blocks.AmountBroken: "%amount times broken"
+GUIs.Statistics.Modifiers.TitlePage: "Modifier Statistics for %tool - %pageNo"
+GUIs.Statistics.Combat.Title: "Combat Statistics"
+GUIs.Statistics.Combat.TitlePage: "Combat Statistics for %tool - %pageNo"
+GUIs.Statistics.Combat.AmountKilled: "%amount times killed"
+GUIs.Statistics.Combat.DamageDealt: "%amount damage dealt"
+GUIs.Statistics.Combat.DamageReceived: "%amount damage received"
+GUIs.Enchantable.Title: "Choose the Modifier to enchant:"
+
+GUIs.ConfigurationEditor.config.PluginIncompatibility.Check: "Enables the search for incompatible plugins and TinkerTools tries to react accordingly (e.g. change config settings)"
+GUIs.ConfigurationEditor.config.PluginIncompatibility.SkippedPlugins: "Disables searching for specified Plugins in this List"
+GUIs.ConfigurationEditor.config.CheckForUpdates: "Checks for updates on startup and reload"
+GUIs.ConfigurationEditor.config.chat-messages: "Enable ChatMessages (like Command Output)"
+GUIs.ConfigurationEditor.config.LevelStep: "value *(LevelFactor^LevelOfTool) [EXPONENTIAL]; *(LevelFactor*LevelOfTool) [LINEAR]"
+GUIs.ConfigurationEditor.config.ProgressionIsLinear: "false: exponential, true: linear"
+GUIs.ConfigurationEditor.config.ResetAtVarOverflow: "Resets Level and Exp at Integer.MAX_VALUE or Long.MAX_VALUE with 1 and 0. false: no more Exp gain"
+GUIs.ConfigurationEditor.config.logging.standard: "logs important player activities with TinkerTools"
+GUIs.ConfigurationEditor.config.logging.debug: "even more information is printed in the console"
+GUIs.ConfigurationEditor.config.logging.metrics: "bStats-Metrics for anonymous statistics about the use of TinkerTools"
+
+ModManager.RegisterModifier: "%GREEN%Registered the %mod %GREEN%modifier from %plugin."
+ModManager.UnregisterModifier: "%GREEN%Unregistered the %mod %GREEN%modifier from %plugin."
+ModManager.IncompatibilityWrongSyntax: "Wrong line syntax or wrong Modifier name found in the Modifier Incompatibilities in line '%line'."
+
+ModifierFailCause.IncompatibleModifiers: "Incompatible Modifiers!"
+ModifierFailCause.InvalidToolType: "Invalid ToolType!"
+ModifierFailCause.MaximumSlotsReached: "Maximum Amount of Slots reached!"
+ModifierFailCause.ModMaxLevel: "Modifier is already max Level!"
+ModifierFailCause.NoFreeSlots: "Not enough free Slots on Item!"
+ModifierFailCause.NoPermission: "No Permission!"
+ModifierFailCause.PlayerFailure: "Player has failed applying the Modification!"
+ModifierFailCause.ToolLevelToLow: "Tool not enough leveled!"
+
+GrindStone.PossibleSlotsAfterGrind: "Possible free Slots after grind: %amount"
+
+ActionBar.ExpGain: "%amount exp gained!"
+PCO_ActionBar_Messages: "Allow actionbar messages from the plugin"
+PCO_ActionBar_ExpGain: "Show experience gain of items in the actionbar"
+
+LanguageManager.LoadedLanguage: "LanguageManager loaded %lang successfully!"
+
+TinkerListener.ToolUpgrade: "%tool has been upgraded to %type!"
+TinkerListener.ModifierApply: "%tool has now %mod and %slots free slots remaining!"
+TinkerListener.ModifierFail: "Failed to apply %mod on %tool (%cause)!"
+TinkerListener.ToolLevelUp: "%tool has leveled up and is now Level %level!"
+
+Modifier.MaterialEntryNotFound: "Material entry not found! Aborting recipe registration for this modifier."
+Modifier:
+  Enchantable:
+    LevelsRequired: "%amount Levels required!"
+  Anti-Arrow-Plating:
+    Name: "Anti-Arrow-Plating"
+    Description: "Armor mitigates projectile damage!"
+    ModifierItemName: "Pierce Resistant Metal"
+    DescriptionModifierItem: "Modifier-Item for the Anti-Arrow-Plating-Modifier"
+  Anti-Blast-Plating:
+    Name: "Anti-Blast-Plating"
+    Description: "Armor mitigates explosion damage!"
+    ModifierItemName: "Blast Resistant Metal"
+    DescriptionModifierItem: "Modifier-Item for the Anti-Blast-Plating-Modifier"
+  Aquaphilic:
+    Name: "Aquaphilic"
+    Description: "Swim faster, dive longer and break under water more efficient"
+    ModifierItemName: "Pearl of the ocean"
+    DescriptionModifierItem: "Modifier-Item for the Aquaphilic-Modifier"
+  Auto-Smelt:
+    Name: "Auto-Smelt"
+    Description: "Smelt ores and other blocks while mining! %chance% chance to activate per level."
+    ModifierItemName: "Enhanced Furnace"
+    DescriptionModifierItem: "Modifier-Item for the Auto-Smelt-Modifier"
+    Statistic_Used: "Times Used: %amount"
+    Statistic_Luck: "Extra Resources due to %modifier: %amount"
+  Beheading:
+    Name: "Beheading"
+    Description: "%chance% chance to drop the head of the killed mob per level."
+    ModifierItemName: "Enchanted Wither-Skull"
+    DescriptionModifierItem: "Modifier-Item for the Beheading-Modifier"
+    Statistic_Used: "Successful beheadings: %amount"
+  Berserk:
+    Name: "Berserk"
+    Description: "Gain an extra strength boost for %duration seconds when your health drops below %percent%!"
+    ModifierItemName: "Bloody Redstone"
+    DescriptionModifierItem: "Modifier-Item for the Berserk-Modifier"
+    Statistic_Used: "Times activated: %amount"
+  Building:
+    Name: "Building"
+    Description: "Right-clicking a block places the same block next to it if you have it in your inventory!"
+    ModifierItemName: "Builder's Block"
+    DescriptionModifierItem: "Modifier-Item for the Building-Modifier"
+    PCO_solve_player_overlap: "Solve for player overlap when placing blocks"
+  Channeling:
+    Name: "Channeling"
+    Description: "Summon lightning with a chance of %amount per level!"
+    Description_OnlyStorms: "This only works during thunderstorms!"
+    ModifierItemName: "Lightning Infused Shard"
+    DescriptionModifierItem: "Modifier-Item for the Channeling-Modifier"
+  Cooldown:
+    PCO_off_cooldown_alert: "Send a sound alert when the modifier is off cooldown"
+    PCO_off_cooldown_note: "The note to play when the modifier is off cooldown (from 0 to 24)"
+    PCO_off_cooldown_instrument: "The instrument to play when the modifier is off cooldown (from 0 to 24)"
+  Dense:
+    Name: "Dense"
+    Description: "Increases damage dealt per block fallen before the melee attack!"
+    ModifierItemName: "Dense Iron"
+    DescriptionModifierItem: "Modifier-Item for the Dense-Modifier"
+  Directing:
+    Name: "Directing"
+    Description: "Loot from killed mobs or broken Blocks goes directly into your Inventory!"
+    ModifierItemName: "Enhanced Compass"
+    DescriptionModifierItem: "Modifier-Item for the Directing-Modifier"
+    Statistic_Used: "Total Items redirected: %amount"
+  Drilling:
+    Name: "Drilling"
+    Description: "Drill one block deeper into the earth per level!"
+    ModifierItemName: "Reinforced Drill"
+    DescriptionModifierItem: "Modifier-Item for the Drilling-Modifier"
+  Echoing:
+    Name: "Echoing"
+    Description: "See nearby entities with a range of %amount blocks per level!"
+    ModifierItemName: "All-seeing Eye"
+    DescriptionModifierItem: "Modifier-Item for the Echoing-Modifier"
+  Ender:
+    Name: "Ender"
+    Description: "Teleports you while sneaking to the arrows landing location!"
+    ModifierItemName: "Special Endereye"
+    DescriptionModifierItem: "Modifier-Item for the Ender-Modifier"
+    TeleportationProhibited: "You can't swap places with this Player!"
+    Statistic_Used: "Endermen impersonated: %amount"
+    Statistic_Distance: "Total Distance skipped: %amount Blocks"
+    Statistic_Swapped: "Amount of Entities swapped: %amount"
+    PCO_require_sneaking: "Require sneaking to teleport"
+  Evasive:
+    Name: "Evasive"
+    Description: "Chance to dodge incoming attacks (%chance per Level) - %sneakX when sneaking, %sprintX when sprinting, %pvpX when in PvP"
+    ModifierItemName: "Quick Feather"
+    DescriptionModifierItem: "Modifier-Item for the Evasive-Modifier"
+  Experienced:
+    Name: "Experienced"
+    Description: "Your tool has a %chance% chance per level to drop %amount XP while using it!"
+    ModifierItemName: "Essence of Experience"
+    DescriptionModifierItem: "Modifier-Item for the Experienced-Modifier"
+    Statistic_Amount: "Exp-Amount dropped: %amount"
+  Explosive:
+    Name: "Explosive"
+    Description: "Your attack explode with %power Power per level!"
+    ModifierItemName: "MoaB-TNT"
+    DescriptionModifierItem: "Modifier-Item for the Explosive-Modifier"
+  Extra-Modifier:
+    Name: "Extra-Modifier"
+    Description: "Adds %amount additional Modifier-Slots and %xpamount experience to the tool!"
+    ModifierItemName: "Refined Netherstar"
+    DescriptionModifierItem: "Modifier-Item for the Extra-Modifier"
+  Farming:
+    Name: "Farming"
+    Description: "Replant crops when harvesting! Right-clicking crops makes them grow faster!"
+    ModifierItemName: "Enchanted Wheat"
+    DescriptionModifierItem: "Modifier-Item for the Farming-Modifier"
+  Fiery:
+    Name: "Fiery"
+    Description: "One modifier to burn them all!"
+    ModifierItemName: "Enchanted Blaze-Rod"
+    DescriptionModifierItem: "Modifier-Item for the Fiery-Modifier"
+  Freezing:
+    Name: "Freezing"
+    Description: "Freeze the water around you!"
+    ModifierItemName: "Icy Crystal"
+    DescriptionModifierItem: "Modifier-Item for the Freezing-Modifier"
+  Glowing:
+    Name: "Glowing"
+    Description: "Make enemies glow for %durationmin to %durationmax seconds! (dependent on level)"
+    ModifierItemName: "Ender-Glowstone"
+    DescriptionModifierItem: "Modifier-Item for the Glowing-Modifier"
+  Hardened:
+    Name: "Hardened"
+    Description: "Harden your armor by %aamount and toughness by %tamount points per level!"
+    ModifierItemName: "Diamond refined Iron"
+    DescriptionModifierItem: "Modifier-Item for the Hardened-Modifier"
+  Haste:
+    Name: "Haste"
+    Description: "Destroy blocks and shoot crossbows faster!"
+    ModifierItemName: "Compressed Redstoneblock"
+    DescriptionModifierItem: "Modifier-Item for the Haste-Modifier"
+  Homing:
+    Name: "Homing"
+    Description: "Arrows home to targets in a %radius Block Radius! Higher Levels increase accuracy."
+    ModifierItemName: "Ballistics Processor"
+    DescriptionModifierItem: "Modifier-Item for the Homing-Modifier"
+    PCO_enabled: "Enabled"
+  Infinity:
+    Name: "Infinity"
+    Description: "You only need one arrow to shoot a bow and the trident comes back to you!"
+    ModifierItemName: "Enchanted Arrow"
+    DescriptionModifierItem: "Modifier-Item for the Infinity-Modifier"
+  Insulating:
+    Name: "Insulating"
+    Description: "Armor mitigates heat damage!"
+    ModifierItemName: "Heat Resistant Alloy"
+    DescriptionModifierItem: "Modifier-Item for the Insulating-Modifier"
+  KineticPlating:
+    Name: "Kinetic Plating"
+    Description: "Reduces the damage taken by crashing with an Elytra by %amount% per Level."
+    ModifierItemName: "Kinetic Plate"
+    DescriptionModifierItem: "Modifier-Item for the Kinetic-Plating-Modifier"
+  Knockback:
+    Name: "Knockback"
+    Description: "Knock back enemies further with every punch!"
+    ModifierItemName: "Enchanted TNT"
+    DescriptionModifierItem: "Modifier-Item for the Knockback-Modifier"
+  Lifesteal:
+    Name: "Lifesteal"
+    Description: "Heals you %amount% per level of the dealt damage. %chance% to trigger."
+    ModifierItemName: "Bloodinfused Netherrack"
+    DescriptionModifierItem: "Modifier-Item for the Lifesteal-Modifier"
+  Light-Weight:
+    Name: "Light-Weight"
+    Description: "You fall like a feather - sort of..."
+    ModifierItemName: "Enhanced Feather"
+    DescriptionModifierItem: "Modifier-Item for the Light-Weight-Modifier"
+  Luck:
+    Name: "Luck"
+    Description: "Get more loot from mobs and blocks!"
+    ModifierItemName: "Compressed Lapis-Block"
+    DescriptionModifierItem: "Modifier-Item for the Luck-Modifier"
+  Magical:
+    Name: "Magical"
+    Description: "Shoot a magic arrow that is not affected by gravity and flies %amount% of the normal speed! If the arrow hits a target it does %min% to %max% more damage (depending on level)! Costs %xp XP to shoot!"
+    ModifierItemName: "Magic Arrow"
+    DescriptionModifierItem: "Modifier-Item for the Magical-Modifier"
+    NotEnoughXP: "Not enough XP to shoot!"
+  Melting:
+    Name: "Melting"
+    Description: "%amount% extra damage against burning enemies and %amount% less damage taken while on fire!"
+    ModifierItemName: "Enchanted Magma Block"
+    DescriptionModifierItem: "Modifier-Item for the Melting-Modifier"
+  Multishot:
+    Name: "Multishot"
+    Description: "Shoot one more arrow per Level per shot!"
+    ModifierItemName: "Multi-Arrow"
+    DescriptionModifierItem: "Modifier-Item for the Multishot-Modifier"
+  Multijump:
+    Name: "Multijump"
+    Description: "Jump one extra time per Level!"
+    ModifierItemName: "Magic Rabbit Foot"
+    DescriptionModifierItem: "Modifier-Item for the Multijump-Modifier"
+  Nightseeker:
+    Name: "Nightseeker"
+    Description: "Deal more or receive less damage (%amountmin% to %amountmax%) when the moon is shining (depends on level and moon position). This effect gets inverted at daytime and in the Nether but has the full strength in the End!"
+    ModifierItemName: "Dark Daylight Detector"
+    DescriptionModifierItem: "Modifier-Item for the Nightseeker-Modifier"
+  Phasing:
+    Name: "Phasing"
+    Description: "Arrows can pass through walls!"
+    ModifierItemName: "Phasing chorus fruit"
+    DescriptionModifierItem: "Modifier-Item for the Phasing-Modifier"
+  Photosynthesis:
+    Name: "Photosynthesis"
+    Description: "Repair your item with %amount durability per level every %ticks Ticks while the sun shines. The longer the faster it repairs. (%multiplier%)"
+    ModifierItemName: "Extracted Chlorophyll"
+    DescriptionModifierItem: "Modifier-Item for the Photosynthesis-Modifier"
+    NotifyWhenActive: "Photosynthesis active..."
+    Statistic_Healed: "Total Durability Restored: %amount"
+    PCO_notify_when_active: "Notify when the modifier is active in the actionbar"
+  Piercing:
+    Name: "Piercing"
+    Description: "Arrows pass through multiple enemies and melee hit penetrate armor!"
+    ModifierItemName: "Bodkin Point"
+    DescriptionModifierItem: "Modifier-Item for the Piercing-Modifier"
+  Poisonous:
+    Name: "Poisonous"
+    Description: "Poisons the target for %duration Ticks * %multiplier per level!"
+    ModifierItemName: "Enchanted Rotten Flesh"
+    DescriptionModifierItem: "Modifier-Item for the Poisonous-Modifier"
+  Power:
+    Name: "Power"
+    Description: "Destroy more blocks per swing with your tool!"
+    ModifierItemName: "Enchanted Emerald"
+    DescriptionModifierItem: "Modifier-Item for the Power-Modifier"
+    PCO_level_1_vertical: "Apply the effect vertically on level 1"
+    PCO_clamp_level: "Clamp the modifier to a certain level"
+  Propelling:
+    Name: "Propelling"
+    Description: "Propel yourself through the air with sneaking while gliding with the elytra, standing in water with the trident or attacking from above while falling with a melee weapon!"
+    ModifierItemName: "Enchanted Fireworkstar"
+    DescriptionModifierItem: "Modifier-Item for the Propelling-Modifier"
+    PCO_particle: "Show particles when using the modifier"
+    PCO_sound: "Play a sound when using the modifier"
+  Protecting:
+    Name: "Protecting"
+    Description: "Your armor protects you better against damage!"
+    ModifierItemName: "Enriched Obsidian"
+    DescriptionModifierItem: "Modifier-Item for the Protecting-Modifier"
+  Reinforced:
+    Name: "Reinforced"
+    Description: "Chance to not use durability when using the tool/armor! Makes the tool more durable!"
+    ModifierItemName: "Compressed Obsidian"
+    DescriptionModifierItem: "Modifier-Item for the Reinforced-Modifier"
+  Scotopic:
+    Name: "Scotopic"
+    Description: "Grants %amount seconds of Night-Vision per level if the light level drops below %light! Cooldown: %cmax to %cmin seconds (depends on level)"
+    ModifierItemName: "Nightly Eye"
+    DescriptionModifierItem: "Modifier-Item for the Scotopic-Modifier"
+  Shadow-Dive:
+    Name: "Shadow Dive"
+    Description: "Vanish completely from sight when sneaking in dark places! (Lightlevel <= %level + modifier level)"
+    ModifierItemName: "Vanishing Crystal"
+    DescriptionModifierItem: "Modifier-Item for the Shadow-Dive-Modifier"
+    LightToHigh: "The lightlevel is to high!"
+    InCombat: "You are in combat!"
+    Active: "Invisible..."
+  Self-Repair:
+    Name: "Self-Repair"
+    Description: "%chance% chance per level to repair the tool / armor with %amount durability while using it!"
+    ModifierItemName: "Enchanted mossy Cobblestone"
+    DescriptionModifierItem: "Modifier-Item for the Self-Repair-Modifier"
+  Sharpness:
+    Name: "Sharpness"
+    Description: "Weapon does additional damage to everyone!"
+    ModifierItemName: "Compressed Quartzblock"
+    DescriptionModifierItem: "Modifier-Item for the Sharpness-Modifier"
+  Shrouded:
+    Name: "Shrouded"
+    Description: "Spawns a particle cloud that blinds for %durationmin to %durationmax seconds were the arrow lands! Synergizes with other potion effect modifier."
+    ModifierItemName: "Bottle of Smoke"
+    DescriptionModifierItem: "Modifier-Item for the Shrouded-Modifier"
+  Shulking:
+    Name: "Shulking"
+    Description: "Make enemies levitate and immovable for %duration Ticks! The effect gets stronger with each level."
+    ModifierItemName: "Enhanced Shulkershell"
+    DescriptionModifierItem: "Modifier-Item for the Shulking-Modifier"
+  Silk-Touch:
+    Name: "Silk-Touch"
+    Description: "Applies Silk-Touch!"
+    ModifierItemName: "Enhanced Cobweb"
+    DescriptionModifierItem: "Modifier-Item for the Silk-Touch-Modifier"
+  Smite:
+    Name: "Smite"
+    Description: "Your weapon does additional damage towards the undead!"
+    ModifierItemName: "Holy Bone"
+    DescriptionModifierItem: "Modifier-Item for the Smite-Modifier"
+  Soul-Speed:
+    Name: "Soul Speed"
+    Description: "Walk faster on soul sand!"
+    ModifierItemName: "Ancient Soul Sand"
+    DescriptionModifierItem: "Modifier-Item for the Soul-Speed-Modifier"
+  Soulbound:
+    Name: "Soulbound"
+    Description: "Do not lose your items when dying."
+    ModifierItemName: "Powerinfused Beacon"
+    DescriptionModifierItem: "Modifier-Item for the Soulbound-Modifier"
+  Speedy:
+    Name: "Speedy"
+    Description: "Gotta go fast! Makes you walk and sprint %amount% faster per level!"
+    ModifierItemName: "Enhanced Rabbithide"
+    DescriptionModifierItem: "Modifier-Item for the Speedy-Modifier"
+  Spiders-Bane:
+    Name: "Spider's Bane"
+    Description: "Weapon does additional damage to spiders!"
+    ModifierItemName: "Cleansed Spider Eye"
+    DescriptionModifierItem: "Modifier-Item for the Spider's-Bane-Modifier"
+  Sunblazer:
+    Name: "Sunblazer"
+    Description: "Deal more or receive less damage (%amountmin% to %amountmax%) when the sun is shining (depends on level and sun position). This effect gets inverted at nighttime and in the End but has the full strength in the Nether!"
+    ModifierItemName: "Golden Daylight Detector"
+    DescriptionModifierItem: "Modifier-Item for the Sunblazer-Modifier"
+  Sweeping:
+    Name: "Sweeping"
+    Description: "Deal more damage over a greater area!"
+    ModifierItemName: "Enchanted Iron Ingot"
+    DescriptionModifierItem: "Modifier-Item for the Sweeping-Modifier"
+  Swift-Sneaking:
+    Name: "Swift Sneaking"
+    Description: "Move faster while sneaking!"
+    ModifierItemName: "Feather of Swiftness"
+    DescriptionModifierItem: "Modifier-Item for the Swift-Sneaking-Modifier"
+  Tanky:
+    Name: "Tanky"
+    Description: "Make yourself extra tanky with %amount extra hearts per level!"
+    ModifierItemName: "Bloodinfused Obsidian"
+    DescriptionModifierItem: "Modifier-Item for the Tanky-Modifier"
+  Thorned:
+    Name: "Thorned"
+    Description: "Your armor harms others when they damage you!"
+    ModifierItemName: "Spiked Plating"
+    DescriptionModifierItem: "Modifier-Item for the Thorned-Modifier"
+  Timber:
+    Name: "Timber"
+    Description: "Chop down trees in an instant!"
+    ModifierItemName: "Wooden Emerald"
+    DescriptionModifierItem: "Modifier-Item for the Timber-Modifier"
+    Statistic_Used: "Trees chopped: %amount"
+    PCO_plant_sapling: "Plant a sapling after chopping a tree"
+  Mutating:
+    Name: "Mutating"
+    Description: "Increases the chance by %chance% per level to get %amount random modifier on an item level up!"
+    Description_Level0: "This effect also works with a base chance when the tool does not have this modifier!"
+    ModifierItemName: "%ITALIC%Un%UNDERLINE%st%MAGIC%ab%RESET%%DARK_GRAY%%ITALIC%le C%MAGIC%o%STRIKE%re"
+    DescriptionModifierItem: "Modifier-Item for the Mutating-Modifier"
+  Undead:
+    Name: "Undead"
+    Description: "Monster will not target you anymore but you also can not attack anyone!"
+    ModifierItemName: "Zombie Serum"
+    DescriptionModifierItem: "Modifier-Item for the Undead-Modifier"
+  Vigilant:
+    Name: "Vigilant"
+    Description: "If you do not have absorption hearts gain a temporary shield equal to %amount damage received per level."
+    ModifierItemName: "Forbidden Apple"
+    DescriptionModifierItem: "Modifier-Item for the Vigilant-Modifier"
+  Void-Netting:
+    Name: "Void Netting"
+    Description: "Teleports you to a safe place in a radius of %radius blocks per level when you fall into the void. Cooldown: %cmax to %cmin seconds (depends on level)"
+    ModifierItemName: "Net of the Void"
+    DescriptionModifierItem: "Modifier-Item for the Void-Netting-Modifier"
+    CouldNotFindBlock: "Could not find a safe place to teleport to!"
+  Webbed:
+    Name: "Webbed"
+    Description: "Slow down enemies when you hit them or they hit you for %duration Ticks * %multiplier per level!"
+    ModifierItemName: "Compressed Cobweb"
+    DescriptionModifierItem: "Modifier-Item for the Webbed-Modifier"
+  Wild-Hunt:
+    Name: "Wild Hunt"
+    Description: "Improve drops from killed mobs! %chance% chance to activate per level."
+    ModifierItemName: "Enhanced Bone"
+    DescriptionModifierItem: "Modifier-Item for the Wild-Hunt-Modifier"
+    Statistic_Used: "Drops upgraded: %amount"
+  Withered:
+    Name: "Withered"
+    Description: "Withers the target for %duration Ticks * %multiplier per level!"
+    ModifierItemName: "Withered Wither Skeleton Skull"
+    DescriptionModifierItem: "Modifier-Item for the Withered-Modifier"
+  Zealous:
+    Name: "Zealous"
+    Description: "Deal %percent% more damage each second you are in combat per level! This effect stacks infinitely and resets out of combat."
+    ModifierItemName: "Infernal Zeal"
+    DescriptionModifierItem: "Modifier-Item for the Zealous-Modifier"
+    Statistic_Damage: "Additional Damage dealt: %amount"
+    Statistic_Time: "Longest Combat: %amount seconds"
+
+DataType.Boolean: "Boolean (true/false)"
+DataType.String: "String"
+DataType.List: "List"
+DataType.Integer: "Integer"
+DataType.Double: "Floating point number (Double)"
+
+ToolType.ALL: "All"
+ToolType.ARMOR: "Armor"
+ToolType.TOOLS: "Tools"
+ToolType.AXE: "Axes"
+ToolType.BOOTS: "Boots"
+ToolType.BOW: "Bows"
+ToolType.CHESTPLATE: "Chestplates"
+ToolType.CROSSBOW: "Crossbows"
+ToolType.ELYTRA: "Elytras"
+ToolType.FISHINGROD: "Fishing Rods"
+ToolType.HELMET: "Helmets"
+ToolType.HOE: "Hoes"
+ToolType.INVALID: "Invalid"
+ToolType.MACE: "Maces"
+ToolType.LEGGINGS: "Leggings"
+ToolType.OTHER: "Other"
+ToolType.PICKAXE: "Pickaxes"
+ToolType.SHEARS: "Shears"
+ToolType.SHIELD: "Shields"
+ToolType.SHOVEL: "Shovels"
+ToolType.SWORD: "Swords"
+ToolType.TRIDENT: "Tridents"
+
+Enchantment:
+  power: "Power"
+  flame: "Flame"
+  infinity: "Infinity"
+  punch: "Punch"
+  binding_curse: "Curse of Binding"
+  channeling: "Channeling"
+  sharpness: "Sharpness"
+  bane_of_arthropods: "Bane of Arthropods"
+  smite: "Smite"
+  depth_strider: "Depth Strider"
+  efficiency: "Efficiency"
+  unbreaking: "Unbreaking"
+  fire_aspect: "Fire Aspect"
+  frost_walker: "Frost Walker"
+  impaling: "Impaling"
+  knockback: "Knockback"
+  fortune: "Fortune"
+  looting: "Looting"
+  loyalty: "Loyalty"
+  luck_of_the_sea: "Luck of the Sea"
+  lure: "Lure"
+  mending: "Mending"
+  multishot: "Multishot"
+  respiration: "Respiration"
+  piercing: "Piercing"
+  protection: "Protection"
+  blast_protection: "Blast Protection"
+  feather_falling: "Feather Falling"
+  fire_protection: "Fire Protection"
+  projectile_protection: "Projectile Protection"
+  quick_charge: "Quick Charge"
+  riptide: "Riptide"
+  silk_touch: "Silk Touch"
+  sweeping: "Sweeping Edge"
+  thorns: "Thorns"
+  vanishing_curse: "Curse of Vanishing"
+  aqua_affinity: "Aqua Affinity"
+  soul_speed: "Soul Speed"
+  swift_sneak: "Swift Sneak"
+  density: "Density"
+  wind_burst: "Wind Burst"
+  breach: "Breach"
+
+Updater.Unable: "Unable to check for updates!"
+Updater.UpdateAvailable: "There is an update available on spigotmc.org!"
+Updater.YourVersion: "Your Version: %ver"
+Updater.OnlineVersion: "Online Version: %ver"
+Updater.UpToDate: "You have the newest version of TinkerTools installed!"
+
+# Slimefun addon interface
+Slimefun.Groups.Modifiers: TinkerTools Modifiers
+Slimefun.Groups.Tools: TinkerTools
+Slimefun.Groups.Category: '%tools Modifiers'
+Slimefun.Tooltip.Modifier: '%modifier Modifier'
+Slimefun.Tooltip.WorksOn: 'Works on: %tools'
+Slimefun.Tooltip.ToolLevel: 'Required tool level: %level'
+Slimefun.Tooltip.Slots: 'Slots per upgrade: %slots'
+Slimefun.Tooltip.MaxLevel: 'Maximum modifier level: %level'
+Slimefun.Tooltip.Apply: Apply in the Enhanced Crafting Table
+Slimefun.Tooltip.ToolSlot: 'Tinker tool: top-left slot'
+Slimefun.Tooltip.ModifierSlot: 'This modifier: centre slot'
+Slimefun.Tooltip.EmptySlots: Leave the other slots empty, then
+Slimefun.Tooltip.RightClick: right-click the crafting table.
+Slimefun.Guide.BackPrevious: '&fLeft click: &7Go back to the previous page'
+Slimefun.Guide.BackMain: '&fShift + left click: &7Go back to the guide'
+Slimefun.Messages.Layout: Put one tool in the top-left slot and the ingredient in the centre. Leave other slots
+  empty.
+Slimefun.Messages.CannotApply: You cannot apply this modifier. Check compatible tools, tool level, free slots and
+  existing modifiers.
+Slimefun.Messages.Ambiguous: These ingredients match several modifiers. Use the TinkerTools Workstation to select
+  one.
+Slimefun.Messages.NoPermission: You do not have permission to open this guide.
+Slimefun.Messages.PlayerOnly: Run this command in-game to open the modifier guide.
+Slimefun.Messages.Usage: 'Usage:'
+Slimefun.Messages.ProfileLoading: Your Slimefun profile is loading. Please try again shortly.
+Slimefun.Messages.SelectedRecipe: Use the selected modifier's recipe from the Slimefun guide.
+Slimefun.Messages.ClearOutput: Clear the output slot first.
+Slimefun.Workstation.Name: TinkerTools Workstation
+Slimefun.Workstation.Select: Select a modifier with the arrow buttons.
+Slimefun.Workstation.Arrange: Arrange its recipe and click Craft.
+Slimefun.Workstation.Tools: 'Tools: top-left tool + centre Basic Circuit Board.'
+Slimefun.Workstation.Apply: Apply modifier
+Slimefun.Workstation.ApplyLayout: Tool in top-left; modifier item in centre.
+Slimefun.Workstation.ApplyEmpty: Leave other inputs and output empty.
+Slimefun.Workstation.RemoveSelect: Select modifier to remove
+Slimefun.Workstation.RemoveCycle: Click to cycle modifiers on the top-left tool.
+Slimefun.Workstation.RemoveSelected: Reclaim removes all levels of this modifier only.
+Slimefun.Workstation.RemoveNone: No modifiers found; insert a tool, then click again.
+Slimefun.Workstation.Reclaim: Reclaim modifiers
+Slimefun.Workstation.ReclaimTool: Put one TinkerTools item in the top-left slot.
+Slimefun.Workstation.ReclaimEmpty: Other inputs and output must be empty.
+Slimefun.Workstation.ReclaimSettings: Uses your existing grindstone recovery settings.
+Slimefun.Workstation.Previous: Previous modifier
+Slimefun.Workstation.Next: Next modifier
+Slimefun.Workstation.Craft: Craft / Convert
+Slimefun.Workstation.Conversion: 'Conversion: tool in top-left, Basic Circuit Board in centre.'
+Slimefun.Workstation.Modifiers: 'Modifiers: select below; follow the guide recipe.'
+Slimefun.Workstation.NoRecipes: No enabled modifier recipes
+Slimefun.Messages.UseReclaim: Use Reclaim in the TinkerTools Workstation to recover modifiers.
+
+# Reorder, add or remove tooltip lines here; empty strings add blank lines.
+# Override one modifier with Modifier.<ID>.Tooltip. Set WrapWidth to 0 to disable wrapping.
+Slimefun.Tooltip.Layout:
+- '&6%header%'
+- '&7%description%'
+- ''
+- '&7%works_on%'
+- '&7%tool_level_line%'
+- '&7%slots_line%'
+- '&7%max_level_line%'
+- ''
+- '&e%Apply%'
+- '&7%ToolSlot%'
+- '&7%ModifierSlot%'
+- '&8%EmptySlots%'
+- '&8%RightClick%'
+Slimefun.Tooltip.WrapWidth: 38
+Slimefun.Messages.DispenserFull: Make room in the dispenser for the result first. Nothing was consumed.
+
+# One instruction item in the main Modifiers menu.
+Slimefun.Guide.ApplyInfo.Name: '&eHow to apply a modifier'
+Slimefun.Guide.ApplyInfo.Lore:
+- '&7Use the Enhanced Crafting Table'
+- '&7(crafting table on top of a dispenser).'
+- ''
+- '&f1. Open the dispenser.'
+- '&f2. Put one Tinker tool in the top-left slot.'
+- '&f3. Put the modifier in the centre slot.'
+- '&f4. Leave every other slot empty.'
+- '&f5. Right-click the crafting table.'
+- ''
+- '&aYour modified tool stays in the dispenser.'
+- '&7Each craft applies one modifier upgrade.'
+- '&7Check the tool level, slots and compatibility.'
+Slimefun.Guide.ApplyInfo.ToolExample: 'Example: any compatible Tinker tool.'
+Slimefun.Guide.ApplyInfo.ResultExample: 'Example result: the same pickaxe with Haste
+  I.'
+Slimefun.Guide.ApplyInfo.ResultLocation: Take your upgraded tool from the dispenser.
+Slimefun.Guide.ApplyInfo.OpenRecipe: '&eClick to see an example recipe.'

@@ -1,0 +1,15 @@
+# SlimeXtra root command messages. Empty strings suppress messages.
+chat:
+  root-1: "SlimeXtra is still initializing."
+  root-2: "TinkerTools is disabled."
+  root-3: "TinkerTools command is not ready."
+  root-4: "<gold>SlimeXtra</gold>"
+  root-5: "<gray>/sfe {arg_0}</gray>"
+  root-6: "<gray>/tt</gray>"
+  root-7: "<red>You do not have permission.</red>"
+  root-8: "SlimeXtra configuration reloaded. Apply addon enable switches or database changes with a server restart. Use each addon's reload action for its live menus/settings."
+  root-9: "SlimeXtra: {arg_0}; records={arg_1}; persistence={arg_2}"
+  root-10: "<red>Unknown command or missing permission.</red>"
+  root-11: "This addon is disabled. Enable it in its config and restart."
+  root-12: "Storage settings reloaded."
+  root-13: "Storage provides Small, Medium and Big barrels in the Slimefun guide."

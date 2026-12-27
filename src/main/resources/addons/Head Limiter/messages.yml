@@ -1,0 +1,17 @@
+
+# Shared chat templates. Keep {arg_N} where a runtime value should appear.
+chat:
+  countcommand-16: "{prefix}{arg_0}"
+  countcommand-19: "{prefix}{arg_0}"
+  countcommand-21: "{prefix}{arg_0}"
+  countcommand-25: "{prefix}{arg_0}"
+  countcommand-28: "\n{prefix}{arg_0}"
+  countcommand-29: "{prefix}{arg_0}"
+  countcommand-34: "\n{prefix}{arg_0}"
+  countcommand-38: "&#9be7ff› {arg_0}"
+  countcommand-42: "{prefix}{arg_0}"
+  countcommand-46: "Show the block limits in your chunk"
+  countcommand-47: "Reload limits and messages"
+  blocklistener-25: "{prefix}{arg_0}"
+  blocklistener-33: "{prefix}{arg_0}"
+  blocklistener-41: "{prefix}{arg_0}"

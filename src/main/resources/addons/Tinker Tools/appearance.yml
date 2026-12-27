@@ -1,0 +1,67 @@
+# Cosmetic overrides for the legacy /tt menus. Existing admin and workstation menus have their own files.
+# Each slots.<original-slot> supports slot, hidden, material, nexo-item, custom-model-data, item-model, name and lore.
+# Cosmetic items never replace the real tool granted by a button. Duplicate/out-of-range slots retain the original layout.
+menus:
+  guis-1:
+    title: "%sfe_default_title%"
+    slots: {}
+  guis-2:
+    title: "%sfe_default_title%"
+    slots: {}
+  guis-3:
+    title: "%sfe_default_title%"
+    slots: {}
+  guis-4:
+    title: "%sfe_default_title%"
+    slots: {}
+  guis-5:
+    title: "%sfe_default_title%"
+    slots: {}
+  guis-6:
+    title: "%sfe_default_title%"
+    slots: {}
+  guis-7:
+    title: "%sfe_default_title%"
+    slots: {}
+  guis-8:
+    title: "%sfe_default_title%"
+    slots: {}
+  blocklistener-1:
+    title: "%sfe_default_title%"
+    slots: {}
+  itemstatisticshandler-1:
+    title: "%sfe_default_title%"
+    slots: {}
+  itemstatisticshandler-2:
+    title: "%sfe_default_title%"
+    slots: {}
+  itemstatisticshandler-3:
+    title: "%sfe_default_title%"
+    slots: {}
+  itemstatisticshandler-4:
+    title: "%sfe_default_title%"
+    slots: {}
+  itemstatisticshandler-5:
+    title: "%sfe_default_title%"
+    slots: {}
+  itemstatisticshandler-6:
+    title: "%sfe_default_title%"
+    slots: {}
+  itemstatisticshandler-7:
+    title: "%sfe_default_title%"
+    slots: {}
+  playerconfigurationmanager-1:
+    title: "%sfe_default_title%"
+    slots: {}
+  infocommand-1:
+    title: "%sfe_default_title%"
+    slots: {}
+  infocommand-2:
+    title: "%sfe_default_title%"
+    slots: {}
+  infocommand-3:
+    title: "%sfe_default_title%"
+    slots: {}
+  itemstatisticscommand-1:
+    title: "%sfe_default_title%"
+    slots: {}

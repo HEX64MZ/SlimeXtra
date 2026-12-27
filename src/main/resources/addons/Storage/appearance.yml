@@ -1,0 +1,58 @@
+# All menu and display icon sections support material, nexo-item, custom-model-data, item-model, name and lore.
+# Names and lore under items apply to the registered Slimefun items on restart.
+guide:
+  category:
+    name: '&aStorage'
+    lore: ['%sfe_default_lore%']
+items:
+  BARREL_SMALL:
+    name: '%sfe_default_name%'
+    lore: ['%sfe_default_lore%']
+  BARREL_MEDIUM:
+    name: '%sfe_default_name%'
+    lore: ['%sfe_default_lore%']
+  BARREL_BIG:
+    name: '%sfe_default_name%'
+    lore: ['%sfe_default_lore%']
+  BARREL_LARGE:
+    name: '%sfe_default_name%'
+    lore: ['%sfe_default_lore%']
+  BARREL_GIGANTIC:
+    name: '%sfe_default_name%'
+    lore: ['%sfe_default_lore%']
+  STRUCT_UPGRADE_1:
+    name: '%sfe_default_name%'
+    lore: ['%sfe_default_lore%']
+  STRUCT_UPGRADE_2:
+    name: '%sfe_default_name%'
+    lore: ['%sfe_default_lore%']
+  STRUCT_UPGRADE_3:
+    name: '%sfe_default_name%'
+    lore: ['%sfe_default_lore%']
+  BIO_PROTECTION:
+    name: '%sfe_default_name%'
+    lore: ['%sfe_default_lore%']
+menu:
+  title: '%sfe_default_title%'
+  input-border:
+    name: ' '
+    lore: []
+  output-border:
+    name: ' '
+    lore: []
+  background:
+    name: ' '
+    lore: []
+  syphon:
+    name: '&9Syphon'
+    lore:
+      - '&7Right click to deposit matching items'
+      - '&7Left click to withdraw into your inventory'
+  status:
+    # Also accepts %sfe_barrel_stored%, %sfe_barrel_capacity% and %sfe_barrel_percent%.
+    name: '%sfe_default_name%'
+    lore: ['%sfe_default_lore%']
+display:
+  empty:
+    name: '&cEmpty'
+    lore: []

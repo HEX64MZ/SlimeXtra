@@ -1,0 +1,17 @@
+
+# Shared chat templates. Keep {arg_N} where a runtime value should appear.
+chat:
+  barrel-78: "&cOnly Small, Medium and Big barrels are available."
+  barrel-114: "&cWithdraw some items before breaking this barrel: too many stacks would drop at once."
+  barrelinventorylistener-84: "&cOnly Small, Medium and Big barrels are available."
+  barrelmodules-20: "&cThe Large barrel upgrade is no longer available."
+  barrelmodules-28: "&cOnly the barrel owner can apply modules."
+  barrelmodules-51: "&aModule successfully applied!"
+  break-denied: "&cYou cannot break this barrel."
+  syphon-empty: "&7The barrel is empty."
+  syphon-inconsistent: "&cThe barrel output contains a different item. Take it out first."
+  syphon-full: "&cThe barrel is full."
+  syphon-no-match: "&7You have no matching items."
+  syphon-inventory-full: "&cYour inventory has no room for this item."
+  syphon-deposit: "&aDeposited {arg_0} items."
+  syphon-withdraw: "&aWithdrew {arg_0} items."

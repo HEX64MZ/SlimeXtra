@@ -1,0 +1,13 @@
+
+# Shared chat templates. Keep {arg_N} where a runtime value should appear.
+chat:
+  sfholo-364: "Only players can toggle holograms."
+  sfholo-365: "Missing permission: slimextra.holograms.use"
+  sfholo-367: "Holograms {arg_0}"
+  sfholo-370: "/sfe holograms toggle"
+  sfholo-372: "Removed {arg_0} SFHolo displays. Targeted blocks will show again at the next check."
+  sfholo-373: "SFHolo reloaded."
+  sfholo-380: "Height set to {arg_0} blocks above the block’s visible top."
+  sfholo-381: "Usage: /sfe holograms height <-2 to 16>"
+  sfholo-383: "SFHolo: {arg_0} displays, {arg_1} cached targets; check {arg_2} ticks, refresh {arg_3} ticks."
+  sfholo-384: "/sfe holograms toggle | clear | reload | height <offset> | status"

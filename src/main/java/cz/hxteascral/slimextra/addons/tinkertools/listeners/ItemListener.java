@@ -1,0 +1,136 @@
+package cz.hxteascral.slimextra.addons.tinkertools.listeners;
+
+import cz.hxteascral.slimextra.addons.tinkertools.MineTinker;
+import cz.hxteascral.slimextra.addons.tinkertools.data.Lists;
+import cz.hxteascral.slimextra.addons.tinkertools.modifiers.ModManager;
+import cz.hxteascral.slimextra.addons.tinkertools.utils.LanguageManager;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Item;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.entity.ItemDespawnEvent;
+import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.player.PlayerDropItemEvent;
+import org.bukkit.event.player.PlayerItemBreakEvent;
+import org.bukkit.event.player.PlayerItemDamageEvent;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.Damageable;
+import org.bukkit.inventory.meta.ItemMeta;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.ArrayList;
+
+public class ItemListener implements Listener {
+
+	private final ModManager modManager = ModManager.instance();
+
+	@EventHandler(ignoreCancelled = true)
+	public void onDespawn(@NotNull final ItemDespawnEvent event) {
+		final Item item = event.getEntity();
+		final ItemStack is = item.getItemStack();
+
+		if (!((modManager.isArmorViable(is) || modManager.isToolViable(is))
+				|| (MineTinker.getPlugin().getConfig().getBoolean("ItemBehaviour.ForModItems")
+				&& modManager.isModifierItem(is)))) {
+			return;
+		}
+
+		if (MineTinker.getPlugin().getConfig().getBoolean("ItemBehaviour.SetPersistent")) {
+			event.setCancelled(true);
+			item.setTicksLived(1);
+		}
+	}
+
+	@EventHandler(ignoreCancelled = true)
+	public void onItemDrop(@NotNull final PlayerDropItemEvent event) {
+		if (MineTinker.getPlugin().getConfig().getBoolean("ItemBehaviour.DisableDroppingBehaviour")) return;
+
+		final Item item = event.getItemDrop();
+		final ItemStack is = item.getItemStack();
+
+		boolean isMineTinker = modManager.isArmorViable(is) || modManager.isToolViable(is);
+
+		if (MineTinker.getPlugin().getConfig().getBoolean("ItemBehaviour.ForModItems"))
+			isMineTinker |= modManager.isModifierItem(is);
+
+		if (!isMineTinker) return;
+
+		if (MineTinker.getPlugin().getConfig().getBoolean("ItemBehaviour.ShowName") && is.getItemMeta() != null) {
+			item.setCustomName(is.getItemMeta().getDisplayName());
+			item.setCustomNameVisible(true);
+		}
+
+		if (MineTinker.getPlugin().getConfig().getBoolean("ItemBehaviour.SetGlowing"))
+			item.setGlowing(true);
+
+		if (MineTinker.getPlugin().getConfig().getBoolean("ItemBehaviour.SetInvulnerable"))
+			item.setInvulnerable(true);
+	}
+
+	@EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+	public void onPlayerDeath(@NotNull final PlayerDeathEvent event) {
+		if (event.getKeepInventory()) {
+			return;
+		}
+
+		final Player player = event.getEntity();
+
+		if (!MineTinker.getPlugin().getConfig().getBoolean("ItemBehaviour.ApplyOnPlayerDeath", true))
+			//For DeadSouls and other Grave-Plugins
+			// TODO: Try to find better handling of this Event or with these Plugins
+			return;
+
+		if (MineTinker.getPlugin().getConfig().getBoolean("ItemBehaviour.DisableDroppingBehaviour")) return;
+
+
+		for (ItemStack itemStack : new ArrayList<>(event.getDrops())) {
+			if (itemStack == null) continue;
+
+			boolean isMineTinker = modManager.isArmorViable(itemStack) || modManager.isToolViable(itemStack);
+
+			if (MineTinker.getPlugin().getConfig().getBoolean("ItemBehaviour.ForModItems")) //Modifieritems
+				isMineTinker |= modManager.isModifierItem(itemStack);
+
+			if (!isMineTinker) continue;
+
+			Bukkit.getPluginManager().callEvent(
+					new PlayerDropItemEvent(player, player.getWorld().dropItem(
+							player.getLocation(), itemStack))); //To trigger item behaviour
+			event.getDrops().remove(itemStack);
+		}
+	}
+
+	@EventHandler(ignoreCancelled = true)
+	public void onItemBreak(@NotNull final PlayerItemBreakEvent event) {
+		final Player player = event.getPlayer();
+		final ItemStack item = event.getBrokenItem();
+		if (!MineTinker.getPlugin().getConfig().getBoolean("UnbreakableTools", true)) return;
+		if (Lists.WORLDS.contains(player.getWorld().getName())) return;
+
+		if (!modManager.isToolViable(item) && !modManager.isArmorViable(item)) return;
+
+		if (!MineTinker.getPlugin().getConfig().getBoolean("ItemBehaviour.StopBreakEvent", true)) return;
+		if (MineTinker.getPlugin().getConfig().getBoolean("ItemBehaviour.AlertPlayerOnBreak", true))
+			cz.hxteascral.slimextra.presentation.Presentation.chat(player,"tinkertools","chat.itemlistener-116","{arg_0}",LanguageManager.getString("Alert.OnItemBreak", player));
+
+		final ItemMeta meta = item.getItemMeta();
+
+		if (meta instanceof Damageable)
+			((Damageable) meta).setDamage(item.getType().getMaxDurability() - 1);
+
+
+		item.setItemMeta(meta);
+
+		if (!player.getInventory().addItem(item).isEmpty()) { //adds items to (full) inventory
+			if (!MineTinker.getPlugin().getConfig().getBoolean("ItemBehaviour.DisableDroppingBehaviour"))
+				Bukkit.getPluginManager().callEvent(
+						new PlayerDropItemEvent(player, player.getWorld().dropItem(
+								player.getLocation(), item))); //To trigger item behaviour
+			else
+				player.getWorld().dropItem(player.getLocation(), item);
+		} // no else as it gets added in if-clause
+	}
+
+}

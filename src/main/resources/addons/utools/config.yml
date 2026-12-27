@@ -1,0 +1,221 @@
+enabled: true
+
+# ---------------------------------------------------------------
+#  SlimefunTools - Slimefun addon
+#  Color codes use '&' (e.g. &6 = gold, &7 = gray, &l = bold).
+#  Apply changes with /sfe utools reload.
+# ---------------------------------------------------------------
+
+# Should removed blocks drop items while the player is in creative mode?
+# true  = drop the items in creative too
+# false = no drops in creative (same as normal creative breaking)
+drop-in-creative: false
+
+# Name of the tools' category. All tools are hidden from the Slimefun guide,
+# so this category never shows there.
+group-name: '&6Slimefun Tools'
+
+skull-remover:
+  # How many heads one tool can remove before it breaks.
+  max-uses: 1000
+  # Minimum time between two uses for the same player, in ticks (20 ticks = 1 second).
+  # 0 = as fast as holding right-click allows (about 5 per second).
+  cooldown-ticks: 0
+  item:
+    # The item the tool is made of (any item material, e.g. BLAZE_ROD). Applies to newly given tools after /sfe utools reload.
+    material: STONE_AXE
+    name: '&6Skull Remover'
+    # Placeholders: %sfe_utools_uses% = remaining uses, %sfe_max_value%% = max-uses
+    lore:
+      - '&7Hold right-click on heads to remove them.'
+      - ''
+      - '&eUsage: &f%sfe_utools_uses%'
+  allowed:
+    # Player heads, including HeadDatabase and other custom-texture heads
+    player-heads: true
+    # Zombie, skeleton, creeper, dragon, piglin, wither skeleton heads
+    mob-heads: true
+    # Slimefun blocks that are heads (cargo nodes, machines, ...)
+    slimefun-heads: true
+
+glass-remover:
+  max-uses: 1000
+  cooldown-ticks: 0
+  item:
+    material: GOLDEN_HOE
+    name: '&bGlass Remover'
+    lore:
+      - '&7Hold right-click on glass to remove it.'
+      - ''
+      - '&eUsage: &f%sfe_utools_uses%'
+  allowed:
+    # Glass and all stained glass
+    glass-blocks: true
+    # Glass panes and all stained glass panes
+    glass-panes: true
+    tinted-glass: true
+    # Every Slimefun block made of glass or glass panes:
+    # Hardened / Wither-Proof / Rainbow glass, and machines like the Freezer or Carbon Press
+    # (machines drop as the machine plus their contents)
+    slimefun-glass: true
+
+builders-tool:
+  # How many clicks one tool lasts. One click costs one use, no matter how many blocks it places.
+  max-uses: 500
+  # Holding right-click keeps placing rows. Minimum time between two rows, in ticks.
+  # 0 = as fast as holding right-click allows (about 5 per second).
+  cooldown-ticks: 0
+  # How many blocks one click places, starting next to the clicked block and going
+  # out of the clicked side: top = upward, a side = outward from that side, bottom = downward.
+  # Spots that already hold a block are skipped (e.g. block on spot 3 -> places on 1, 2, 4, 5).
+  blocks-per-click: 5
+  # Can Slimefun blocks (machines, Hardened Glass, ...) be copied?
+  # true  = yes, the Slimefun item is taken from the inventory and placed as a real Slimefun block
+  # false = clicking a Slimefun block shows the "cannot-copy" message
+  allow-slimefun-blocks: false
+  item:
+    material: IRON_AXE
+    name: '&eBuilder''s Tool'
+    lore:
+      - '&7Right-click a side of a block to place'
+      - '&7a row of it out of that side.'
+      - ''
+      - '&eUsage: &f%sfe_utools_uses%'
+
+farmers-tool:
+  # Right-click a crop: every ripe crop of that type in the square around it (same height)
+  # is harvested into the inventory and replanted with seeds from the inventory.
+  # Shift + right-click toggles auto-sell (stored on the tool, needs EconomyShopGUI). While it's on,
+  # the harvest that wasn't needed for replanting is sold. Shift + right-click only toggles, even on a crop.
+  # One harvest per click; holding right-click doesn't repeat it.
+  # Placeholders in name/lore: %sfe_utools_uses%, %sfe_max_value%%, %sfe_utools_size%, %sfe_utools_autosell%
+  # What %sfe_utools_autosell% shows in the tool's name/lore. Any text and colors (& codes or &#RRGGBB).
+  autosell-on-text: '&aON'
+  autosell-off-text: '&cOFF'
+  levels:
+    1:
+      # Side length of the square; odd so the clicked crop is the center (an even number is rounded up).
+      size: 3
+      max-uses: 500
+      item:
+        material: DIAMOND_HOE
+        name: '&aFarmer''s Tool &7(Level 1)'
+        lore:
+          - '&7Right-click a ripe crop to harvest and replant'
+          - '&7every ripe crop of that type in a %sfe_utools_size%sfe_x%sfe_utools_size% area.'
+          - '&7Shift + right-click to toggle auto-sell.'
+          - ''
+          - '&7Auto-sell: %sfe_utools_autosell%'
+          - '&eUsage: &f%sfe_utools_uses%'
+    2:
+      size: 5
+      max-uses: 500
+      item:
+        material: DIAMOND_HOE
+        name: '&aFarmer''s Tool &7(Level 2)'
+        lore:
+          - '&7Right-click a ripe crop to harvest and replant'
+          - '&7every ripe crop of that type in a %sfe_utools_size%sfe_x%sfe_utools_size% area.'
+          - '&7Shift + right-click to toggle auto-sell.'
+          - ''
+          - '&7Auto-sell: %sfe_utools_autosell%'
+          - '&eUsage: &f%sfe_utools_uses%'
+    3:
+      size: 9
+      max-uses: 500
+      item:
+        material: DIAMOND_HOE
+        name: '&aFarmer''s Tool &7(Level 3)'
+        lore:
+          - '&7Right-click a ripe crop to harvest and replant'
+          - '&7every ripe crop of that type in a %sfe_utools_size%sfe_x%sfe_utools_size% area.'
+          - '&7Shift + right-click to toggle auto-sell.'
+          - ''
+          - '&7Auto-sell: %sfe_utools_autosell%'
+          - '&eUsage: &f%sfe_utools_uses%'
+
+sell-tool:
+  # Right-click a chest, barrel or shulker box to sell its contents through EconomyShopGUI.
+  # Only stacks EconomyShopGUI would buy from the player are sold (shop prices, permissions,
+  # requirements and sell limits apply); everything else stays in the container.
+  # A use is only consumed when something was sold. The rod can't be used for fishing.
+  # Placeholders in name/lore: %sfe_utools_uses%, %sfe_max_value%%, %sfe_multiplier_value%%
+  tiers:
+    1:
+      max-uses: 50
+      # The money from the shop is multiplied by this.
+      multiplier: 1.0
+      item:
+        material: FISHING_ROD
+        name: '&6Sell Tool &7(Tier I)'
+        lore:
+          - '&7Right-click a chest, barrel or shulker box'
+          - '&7to sell its contents.'
+          - ''
+          - '&7Multiplier: &f%sfe_multiplier_value%%x'
+          - '&eUsage: &f%sfe_utools_uses%'
+    2:
+      max-uses: 50
+      multiplier: 1.55
+      item:
+        material: FISHING_ROD
+        name: '&6Sell Tool &7(Tier II)'
+        lore:
+          - '&7Right-click a chest, barrel or shulker box'
+          - '&7to sell its contents.'
+          - ''
+          - '&7Multiplier: &f%sfe_multiplier_value%%x'
+          - '&eUsage: &f%sfe_utools_uses%'
+
+# Admin versions of the tools: unlimited uses, otherwise the same as the normal tool
+# (they use the normal tool's settings above). Only their name and lore are set here.
+admin-tools:
+  # Shown instead of the number for %sfe_utools_uses%
+  unlimited-text: 'Unlimited'
+  skull-remover:
+    item:
+      material: STONE_AXE
+      name: '&cAdmin Skull Remover'
+      lore:
+        - '&7Hold right-click on heads to remove them.'
+        - ''
+        - '&eUsage: &f%sfe_utools_uses%'
+  glass-remover:
+    item:
+      material: GOLDEN_HOE
+      name: '&cAdmin Glass Remover'
+      lore:
+        - '&7Hold right-click on glass to remove it.'
+        - ''
+        - '&eUsage: &f%sfe_utools_uses%'
+  builders-tool:
+    item:
+      material: IRON_AXE
+      name: '&cAdmin Builder''s Tool'
+      lore:
+        - '&7Right-click a side of a block to place'
+        - '&7a row of it out of that side.'
+        - ''
+        - '&eUsage: &f%sfe_utools_uses%'
+
+# Messages use '&' color codes; hex colors can be written as &#RRGGBB.
+messages:
+  not-allowed: '&cThis block cannot be removed with this tool.'
+  cannot-copy: '&cThis block cannot be copied with the Builder''s Tool.'
+  # %sfe_amount_value%% = blocks needed per spot (2 for a double slab), %sfe_block_value%% = the block's item name
+  no-blocks: '&c&l[!] &cMusíš mít alespoň &ex%sfe_amount_value%% &7%sfe_block_value%% &cv inventáři pro postavení sloupu či řádku.'
+  tool-broke: '&cYour tool broke!'
+  no-permission: '&cYou do not have permission to do that.'
+  reloaded: "&#d0d8e3Utility tools reloaded."
+  usage: '&eUsage: /sfe utools reload'
+  # %sfe_amount_value%% = number of items sold, %sfe_utools_money% = money earned (formatted by EconomyShopGUI)
+  # Farmer's Tool auto-sell
+  autosell-on: '&aAuto-sell enabled.'
+  autosell-off: '&cAuto-sell disabled.'
+  # %sfe_amount_value%% = items sold, %sfe_utools_money% = money earned (formatted by EconomyShopGUI)
+  autosell-result: '&aAuto-sold &f%sfe_amount_value%% &aitems for &f%sfe_utools_money%&a.'
+  # Sell Tool. %sfe_utools_money% = money earned (formatted by EconomyShopGUI), %sfe_amount_value%% = items sold, %sfe_multiplier_value%% = tier multiplier
+  sell-result: '&a&l[!] &aObsah truhly byl prodán za &#A6E310%sfe_utools_money%'
+  nothing-to-sell: '&c&l[!] &cV truhle se nenachází žádné předměty, které by šlo prodat'
+  not-a-container: '&c&l[!] &cLze prodat jen předměty uvnitř truhly.'
+  shop-unavailable: '&c&l[!] &cSelling is not available (EconomyShopGUI is not installed).'
