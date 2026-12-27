@@ -102,7 +102,7 @@ farmers-tool:
         name: '&aFarmer''s Tool &7(Level 1)'
         lore:
           - '&7Right-click a ripe crop to harvest and replant'
-          - '&7every ripe crop of that type in a %sfe_utools_size%sfe_x%sfe_utools_size% area.'
+          - '&7every ripe crop of that type in a %sfe_utools_size%x%sfe_utools_size% area.'
           - '&7Shift + right-click to toggle auto-sell.'
           - ''
           - '&7Auto-sell: %sfe_utools_autosell%'
@@ -115,7 +115,7 @@ farmers-tool:
         name: '&aFarmer''s Tool &7(Level 2)'
         lore:
           - '&7Right-click a ripe crop to harvest and replant'
-          - '&7every ripe crop of that type in a %sfe_utools_size%sfe_x%sfe_utools_size% area.'
+          - '&7every ripe crop of that type in a %sfe_utools_size%x%sfe_utools_size% area.'
           - '&7Shift + right-click to toggle auto-sell.'
           - ''
           - '&7Auto-sell: %sfe_utools_autosell%'
@@ -128,7 +128,7 @@ farmers-tool:
         name: '&aFarmer''s Tool &7(Level 3)'
         lore:
           - '&7Right-click a ripe crop to harvest and replant'
-          - '&7every ripe crop of that type in a %sfe_utools_size%sfe_x%sfe_utools_size% area.'
+          - '&7every ripe crop of that type in a %sfe_utools_size%x%sfe_utools_size% area.'
           - '&7Shift + right-click to toggle auto-sell.'
           - ''
           - '&7Auto-sell: %sfe_utools_autosell%'

@@ -16,6 +16,9 @@ public final class CustomizationTokens {
     private static final Map<String, String> LEGACY;
     private static final Pattern OLD_NAMES;
     private static final Pattern NEW_NAMES;
+    // Older configs saved the "x" between two sizes as if it were the %x% token.
+    private static final String BROKEN_SIZE = "%sfe_utools_size%sfe_x%sfe_utools_size%";
+    private static final String SIZE = "%sfe_utools_size%x%sfe_utools_size%";
 
     static {
         Properties properties = new Properties();
@@ -51,7 +54,7 @@ public final class CustomizationTokens {
     /** Internal renderers keep their old keys; both old and new saved templates remain usable. */
     public static String legacy(String text) {
         if (text == null || !text.contains("%sfe_")) return text;
-        return replace(text.replace("%sfe_timings_", "%sfadmin_timings_"), NEW_NAMES, LEGACY);
+        return replace(text.replace("%sfe_timings_", "%sfadmin_timings_").replace(BROKEN_SIZE, SIZE), NEW_NAMES, LEGACY);
     }
 
     /** Write public names on save, without changing identifiers, keys, player records or item data. */
