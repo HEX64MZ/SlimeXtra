@@ -2,6 +2,7 @@ package cz.hxteascral.slimextra.addons.cargo;
 
 import com.xzavier0722.mc.plugin.slimefun4.storage.util.StorageCacheUtils;
 import cz.hxteascral.slimextra.SlimeXtra;
+import cz.hxteascral.slimextra.core.ItemTooltips;
 import cz.hxteascral.slimextra.presentation.Presentation;
 import io.github.thebusybiscuit.slimefun4.api.items.ItemGroup;
 import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItem;
@@ -216,6 +217,7 @@ public final class CargoCloner extends SimpleSlimefunItem<ItemUseHandler> implem
         float charge = ChargeUtils.getCharge(meta);
         meta.lore(renderTooltip(tooltip, copiedName));
         ChargeUtils.setCharge(meta, charge, CAPACITY);
+        ItemTooltips.arrange(getId(), meta);
         tool.setItemMeta(meta);
     }
 

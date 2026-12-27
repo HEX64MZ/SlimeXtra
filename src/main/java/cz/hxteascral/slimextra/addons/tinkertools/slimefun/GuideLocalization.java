@@ -75,6 +75,7 @@ final class GuideLocalization implements Listener {
                 stationMeta.setLore(List.of("§7" + ModifierText.text("Workstation.Select", player),
                     "§7" + ModifierText.text("Workstation.Arrange", player),
                     "§7" + ModifierText.text("Workstation.Tools", player)));
+                cz.hxteascral.slimextra.core.ItemTooltips.arrange(sfItem.getId(), stationMeta);
                 translated.setItemMeta(stationMeta);
                 inventory.setItem(slot, translated);
                 continue;

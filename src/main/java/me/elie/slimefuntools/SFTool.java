@@ -175,6 +175,7 @@ abstract class SFTool extends SlimefunItem implements Listener {
         HashMap<String, String> tokens = new HashMap<>(this.extraPlaceholders(itemMeta));
         tokens.put("uses", this.unlimited ? this.plugin.settings().unlimitedText : String.valueOf(remaining));
         this.settings().applyMeta(itemMeta, tokens);
+        cz.hxteascral.slimextra.core.ItemTooltips.arrange(getId(), itemMeta);
     }
 
     private int getRemainingUses(ItemMeta itemMeta) {
