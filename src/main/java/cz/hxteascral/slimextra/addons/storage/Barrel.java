@@ -24,6 +24,7 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.persistence.PersistentDataType;
 import me.mrCookieSlime.CSCoreLibPlugin.general.Inventory.ChestMenu.AdvancedMenuClickHandler;
 import me.mrCookieSlime.CSCoreLibPlugin.general.Inventory.ClickAction;
+import cz.hxteascral.slimextra.core.ItemTooltips;
 import cz.hxteascral.slimextra.presentation.Presentation;
 import org.bukkit.GameMode;
 import org.bukkit.block.Block;
@@ -53,6 +54,7 @@ public final class Barrel extends SlimefunItem implements WitherProof {
     private static final NamespacedKey TEMPLATE_DATA = new NamespacedKey("slimextra", "barrel_template");
     private static final NamespacedKey CAPACITY_ICON = new NamespacedKey("slimextra", "barrel_capacity");
     private static final java.util.Map<BlockMenu, ItemStack> templates = new java.util.WeakHashMap<>();
+    private static final java.util.Map<BlockMenu, ItemStack> refreshedTemplates = new java.util.WeakHashMap<>();
     private static final int[] INPUT_BORDER = {0, 1, 9, 18, 19};
     private static final int[] OUTPUT_BORDER = {2, 3, 12, 20, 21};
     private static final int[] CONTROLS = {4, 5, 6, 7, 8, 13, 15, 17, 23, 24, 25, 26};
@@ -281,6 +283,27 @@ public final class Barrel extends SlimefunItem implements WitherProof {
             data(b, TEMPLATE_FORMAT, PLAIN_TEMPLATE);
         }
     }
+    /** Items stored before a tooltip changed must keep matching new ones. */
+    private void refreshTooltips(BlockMenu menu) {
+        ItemStack template = template(menu);
+        boolean newTemplate = !empty(template) && refreshedTemplates.get(menu) != template;
+        if (newTemplate) {
+            ItemStack updated = template.clone();
+            if (ItemTooltips.refresh(updated)) storeTemplate(menu, updated);
+            refreshedTemplates.put(menu, template(menu));
+        }
+        // An idle barrel has nothing to compare, so it skips the metadata lookups.
+        if (newTemplate || !empty(menu.getItemInSlot(INPUT))) {
+            refreshSlot(menu, INPUT);
+            refreshSlot(menu, OUTPUT);
+        }
+    }
+    private static void refreshSlot(BlockMenu menu, int slot) {
+        ItemStack item = menu.getItemInSlot(slot);
+        if (empty(item)) return;
+        ItemStack updated = item.clone();
+        if (ItemTooltips.refresh(updated)) replace(menu, slot, updated);
+    }
     private static void replace(BlockMenu menu, int slot, ItemStack item) {
         menu.replaceExistingItem(slot, item, false);
     }
@@ -293,6 +316,7 @@ public final class Barrel extends SlimefunItem implements WitherProof {
         int capacity = getCapacity(b);
         if (stored(b) > 0 && empty(template(menu))) throw new IllegalStateException("Missing stored item template at " + b.getLocation());
         migrateTemplate(b, menu);
+        refreshTooltips(menu);
         int count = stored(b);
         ItemStack template = template(menu);
         ItemStack input = menu.getItemInSlot(INPUT);
@@ -519,6 +543,7 @@ public final class Barrel extends SlimefunItem implements WitherProof {
         if (empty(pending) && empty(reference)) return !hasReserve;
 
         ItemStack candidate = transportStack(item);
+        if (candidate != item) ItemTooltips.refresh(candidate);
         if (!empty(pending) && (!candidate.isSimilar(pending) || pending.getAmount() >= pending.getMaxStackSize())) {
             return false;
         }
