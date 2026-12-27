@@ -66,7 +66,7 @@ SlimeXtra builds on the work of these projects and their contributors:
   [SlimeTinker](https://github.com/Sefiraat/SlimeTinker) by [Sefiraat](https://github.com/Sefiraat)
 - **Cargo Cloner**: adapted from [LiteXpansion](https://github.com/Slimefun-Addon-Community/LiteXpansion) by the Slimefun
   Addon Community
-- **InfinityLib**: bundled library by [Mooy1](https://github.com/Mooy1)
+- **[InfinityLib](https://github.com/Riley31415/InfinityLib)**: bundled library by Mooy1
 - **Slimefun**: [TheBusyBiscuit](https://github.com/Slimefun/Slimefun4),
   [Slimefun Gugu Project](https://github.com/SlimefunGuguProject/Slimefun4) and
   [Slimefun United](https://github.com/Slimefun-United/Slimefun-United)
