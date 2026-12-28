@@ -721,9 +721,14 @@ Slimefun.Messages.UseReclaim: Use Reclaim in the TinkerTools Workstation to reco
 # Reorder, add or remove tooltip lines here; empty strings add blank lines.
 # Override one modifier with Modifier.<ID>.Tooltip. Set WrapWidth to 0 to disable wrapping.
 Slimefun.Tooltip.Layout:
-- '&7%sfe_short_description%'
-- '&8%sfe_tools%'
-- '&eLv %sfe_required_tool_level% | Slots %sfe_slots% | Max %sfe_max_level%'
+- '&7(Modifiers)'
+- ''
+- '&a&l| &f%sfe_short_description%'
+- ''
+- '&8⇨ &7Works on: &b%sfe_tools%'
+- '&8⇨ &7Tool level: &b%sfe_required_tool_level%'
+- '&8⇨ &7Slots: &b%sfe_slots%'
+- '&8⇨ &7Max level: &b%sfe_max_level%'
 Slimefun.Tooltip.WrapWidth: 46
 Slimefun.Messages.DispenserFull: Make room in the dispenser for the result first. Nothing was consumed.
 

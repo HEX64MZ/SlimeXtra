@@ -18,8 +18,10 @@ addons/Tinker Tools/lang-migrations/cs_CZ-v2.yml
 addons/Tinker Tools/lang-migrations/cs_CZ-v3.yml
 addons/Tinker Tools/lang-migrations/cs_CZ-v4.yml
 addons/Tinker Tools/lang-migrations/cs_CZ-v5.yml
+addons/Tinker Tools/lang-migrations/cs_CZ-v6.yml
 addons/Tinker Tools/lang-migrations/en_US-v3.yml
 addons/Tinker Tools/lang-migrations/en_US-v5.yml
+addons/Tinker Tools/lang-migrations/en_US-v6.yml
 addons/Tinker Tools/lang/cs_CZ.yml
 addons/Tinker Tools/lang/en_US.yml
 addons/Tinker Tools/menus/main_menu.yml

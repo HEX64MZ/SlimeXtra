@@ -88,20 +88,25 @@ public class ModManager {
 				"The original %GOLD% style placeholders also work. This layout is always used."));
 		layout.addDefault("UsePatternMatcher", false); //for plugin compatibility
 
-		final ArrayList<String> loreLayout = new ArrayList<>();
-		loreLayout.add("%ENCHANTMENTS%");
-		loreLayout.add("&dTinker Tool");
-		loreLayout.add("");
-		loreLayout.add("&7Skill Level: %SKILL_TIER% &7(%LEVEL%)");
-		loreLayout.add("%GOLD%Exp: %WHITE%%EXP% / %NEXT_LEVEL_EXP%");
-		loreLayout.add("%WHITE%Free Modifier Slots: %FREE_SLOTS%");
-		loreLayout.add("%WHITE%Modifiers:");
-		loreLayout.add("%MODIFIERS%");
+		final List<String> loreLayout = List.of("%ENCHANTMENTS%", "&7(Tinker Tool)", "",
+				"&8⇨ &7Skill Level: %SKILL_TIER% &7(%LEVEL%)",
+				"&8⇨ &7Exp: &b%EXP% / %NEXT_LEVEL_EXP%",
+				"&8⇨ &7Free Modifier Slots: &b%FREE_SLOTS%", "",
+				"&a&l| &fModifiers:", "%MODIFIERS%");
+		// Replace the former default once; edited layouts stay as they are.
+		if (List.of("%ENCHANTMENTS%", "&dTinker Tool", "", "&7Skill Level: %SKILL_TIER% &7(%LEVEL%)",
+				"%GOLD%Exp: %WHITE%%EXP% / %NEXT_LEVEL_EXP%", "%WHITE%Free Modifier Slots: %FREE_SLOTS%",
+				"%WHITE%Modifiers:", "%MODIFIERS%").equals(layout.getStringList("LoreLayout"))) {
+			layout.set("LoreLayout", loreLayout);
+		}
 
 		layout.addDefault("LoreLayout", loreLayout);
 
 		layout.addDefault("ModifierLayout", "%MODIFIER% %WHITE%%MODLEVEL%");
-		layout.addDefault("MaxLevelExpLayout", "&7Exp: &b&lMAXED &7by &f%MAXED_BY%");
+		if ("&7Exp: &b&lMAXED &7by &f%MAXED_BY%".equals(layout.getString("MaxLevelExpLayout"))) {
+			layout.set("MaxLevelExpLayout", "&8⇨ &7Exp: &b&lMAXED &7by &f%MAXED_BY%");
+		}
+		layout.addDefault("MaxLevelExpLayout", "&8⇨ &7Exp: &b&lMAXED &7by &f%MAXED_BY%");
 		layout.addDefault("UnknownMaxedBy", "Unknown");
 		layout.setComments("MaxLevelExpLayout", List.of("Replaces LoreLayout rows containing %EXP% or %NEXT_LEVEL_EXP% at max level.",
 				"%MAXED_BY% is the player who reached the cap. Older maxed items without recorded credit use UnknownMaxedBy."));
@@ -936,7 +941,7 @@ public class ModManager {
 		final int freeSlots = getFreeSlots(is);
 		final String maxedBy = DataHandler.getTagOrDefault(is, "maxed_by_name", PersistentDataType.STRING,
 				layout.getString("UnknownMaxedBy", "Unknown"));
-		ToolDisplay.showMaxedBy(lore, level, layout.getString("MaxLevelExpLayout", "&7Exp: &b&lMAXED &7by &f%MAXED_BY%"), maxedBy);
+		ToolDisplay.showMaxedBy(lore, level, layout.getString("MaxLevelExpLayout", "&8⇨ &7Exp: &b&lMAXED &7by &f%MAXED_BY%"), maxedBy);
 
 		final String exp_ = layout.getBoolean("UseRomans.Exp")
 				? ChatWriter.toRomanNumerals((int) exp) : String.valueOf(exp);
@@ -1020,7 +1025,7 @@ public class ModManager {
 			final String mod = "\\Q" + ChatWriter.addColors(this.modifierLayout) + "\\E";
 			final String enchantPattern = "\\Q" + ChatWriter.addColors(layout.getString("EnchantmentLayout", "&7%ENCHANTMENT% &f%ENCHANTLEVEL%"))
 					.replace("%ENCHANTMENT%", "\\E.+?\\Q").replace("%ENCHANTLEVEL%", "\\E[0-9IVXLCDM]+\\Q") + "\\E";
-			final String maxedPattern = "\\Q" + ChatWriter.addColors(layout.getString("MaxLevelExpLayout", "&7Exp: &b&lMAXED &7by &f%MAXED_BY%"))
+			final String maxedPattern = "\\Q" + ChatWriter.addColors(layout.getString("MaxLevelExpLayout", "&8⇨ &7Exp: &b&lMAXED &7by &f%MAXED_BY%"))
 					.replace("%MAXED_BY%", "\\E.+?\\Q") + "\\E";
 			for (final String s : oldLore) {
 				if (s.matches(enchantPattern) || s.matches(maxedPattern)) {

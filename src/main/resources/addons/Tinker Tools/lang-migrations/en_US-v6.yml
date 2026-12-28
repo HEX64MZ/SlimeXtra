@@ -1,0 +1,4 @@
+Slimefun.Tooltip.Layout:
+- '&7%sfe_short_description%'
+- '&8%sfe_tools%'
+- '&eLv %sfe_required_tool_level% | Slots %sfe_slots% | Max %sfe_max_level%'
