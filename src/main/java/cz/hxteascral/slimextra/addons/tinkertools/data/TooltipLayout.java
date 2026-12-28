@@ -20,13 +20,16 @@ public final class TooltipLayout {
                     result.add(paragraph);
                     continue;
                 }
+                // Continued text lines up with the text above it, as in Slimefun's own tooltips.
+                String plain = ChatColor.stripColor(paragraph);
+                String indent = plain.startsWith("| ") ? "  " : plain.startsWith("⇨ ") ? "   " : "";
                 String line = "";
                 String color = "";
                 for (String word : paragraph.split(" ")) {
                     if (!line.isEmpty() && ChatColor.stripColor(line + " " + word).length() > width) {
                         result.add(line);
                         color = ChatColor.getLastColors(line);
-                        line = color + word;
+                        line = indent + color + word;
                     } else line += (line.isEmpty() ? "" : " ") + word;
                 }
                 result.add(line);

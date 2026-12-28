@@ -584,9 +584,14 @@ Slimefun.Messages.UseReclaim: Modifikátory si vrať přes volbu Získej modifik
 # Reorder, add or remove tooltip lines here; empty strings add blank lines.
 # Override one modifier with Modifier.<ID>.Tooltip. Set WrapWidth to 0 to disable wrapping.
 Slimefun.Tooltip.Layout:
-- '&7%sfe_short_description%'
-- '&8%sfe_tools%'
-- '&eÚr. %sfe_required_tool_level% | Sloty %sfe_slots% | Max %sfe_max_level%'
+- '&7(Modifikátory)'
+- ''
+- '&a&l| &f%sfe_short_description%'
+- ''
+- '&8⇨ &7Funguje na: &b%sfe_tools%'
+- '&8⇨ &7Úroveň nástroje: &b%sfe_required_tool_level%'
+- '&8⇨ &7Sloty: &b%sfe_slots%'
+- '&8⇨ &7Maximální úroveň: &b%sfe_max_level%'
 Slimefun.Tooltip.WrapWidth: 46
 Slimefun.Messages.DispenserFull: Nejdřív udělej v dávkovači místo na výsledek. Žádné suroviny se nespotřebovaly.
 

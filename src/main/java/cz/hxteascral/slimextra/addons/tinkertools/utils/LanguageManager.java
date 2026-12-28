@@ -188,7 +188,7 @@ public class LanguageManager {
 			InputStreamReader fileReader = new InputStreamReader(new FileInputStream(file), StandardCharsets.UTF_8);
 			YamlConfiguration langConfig = cz.hxteascral.slimextra.presentation.CustomizationTokens.load(fileReader);
             if (def != null) {
-                for (String revision : (lang.equals("cs_CZ") ? java.util.List.of("v1", "v2", "v3", "v4", "v5") : java.util.List.of("v3", "v5"))) {
+                for (String revision : (lang.equals("cs_CZ") ? java.util.List.of("v1", "v2", "v3", "v4", "v5", "v6") : java.util.List.of("v3", "v5", "v6"))) {
                 try (InputStream previous = LanguageManager.class.getResourceAsStream("/addons/Tinker Tools/lang-migrations/" + lang + "-" + revision + ".yml")) {
                     if (previous != null) {
                         try (InputStreamReader reader = new InputStreamReader(previous, StandardCharsets.UTF_8)) {
