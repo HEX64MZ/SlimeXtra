@@ -24,6 +24,7 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.persistence.PersistentDataType;
 import me.mrCookieSlime.CSCoreLibPlugin.general.Inventory.ChestMenu.AdvancedMenuClickHandler;
 import me.mrCookieSlime.CSCoreLibPlugin.general.Inventory.ClickAction;
+import cz.hxteascral.slimextra.addons.tinkertools.slimefun.ModifierText;
 import cz.hxteascral.slimextra.core.ItemTooltips;
 import cz.hxteascral.slimextra.presentation.Presentation;
 import org.bukkit.GameMode;
@@ -288,8 +289,8 @@ public final class Barrel extends SlimefunItem implements WitherProof {
         ItemStack template = template(menu);
         boolean newTemplate = !empty(template) && refreshedTemplates.get(menu) != template;
         if (newTemplate) {
-            ItemStack updated = template.clone();
-            if (ItemTooltips.refresh(updated)) storeTemplate(menu, updated);
+            ItemStack updated = upToDate(template);
+            if (!template.equals(updated)) storeTemplate(menu, updated);
             refreshedTemplates.put(menu, template(menu));
         }
         // An idle barrel has nothing to compare, so it skips the metadata lookups.
@@ -301,8 +302,15 @@ public final class Barrel extends SlimefunItem implements WitherProof {
     private static void refreshSlot(BlockMenu menu, int slot) {
         ItemStack item = menu.getItemInSlot(slot);
         if (empty(item)) return;
+        ItemStack updated = upToDate(item);
+        if (!item.equals(updated)) replace(menu, slot, updated);
+    }
+    /** A copy with its current text. Modifiers are stored in the server's language, as every player sees them in their own. */
+    static ItemStack upToDate(ItemStack item) {
+        if (empty(item) || !item.hasItemMeta()) return item;
         ItemStack updated = item.clone();
-        if (ItemTooltips.refresh(updated)) replace(menu, slot, updated);
+        ItemTooltips.refresh(updated);
+        return ModifierText.inServerLanguage(updated);
     }
     private static void replace(BlockMenu menu, int slot, ItemStack item) {
         menu.replaceExistingItem(slot, item, false);
@@ -454,6 +462,7 @@ public final class Barrel extends SlimefunItem implements WitherProof {
     void syphon(BlockMenu menu, Player player, boolean deposit) {
         Block block = menu.getBlock();
         update(block);
+        refreshSlot(menu, OUTPUT);
         int reserve = stored(block);
         ItemStack output = menu.getItemInSlot(OUTPUT);
         ItemStack sample = reserve > 0 ? template(menu) : output;
@@ -472,7 +481,7 @@ public final class Barrel extends SlimefunItem implements WitherProof {
             int moved = 0;
             for (int slot = 0; slot < contents.length && moved < space; slot++) {
                 ItemStack item = contents[slot];
-                if (empty(item) || !item.isSimilar(sample)) continue;
+                if (empty(item) || !upToDate(item).isSimilar(sample)) continue;
                 int amount = Math.min(space - moved, item.getAmount());
                 contents[slot] = withAmount(item, item.getAmount() - amount);
                 moved += amount;
@@ -497,7 +506,7 @@ public final class Barrel extends SlimefunItem implements WitherProof {
             // Fill matching stacks before using empty inventory slots.
             for (int slot = 0; slot < contents.length && moved < stock; slot++) {
                 ItemStack item = contents[slot];
-                if (empty(item) || !item.isSimilar(sample)) continue;
+                if (empty(item) || !upToDate(item).isSimilar(sample)) continue;
                 int amount = Math.min(stock - moved, Math.max(0, item.getMaxStackSize() - item.getAmount()));
                 if (amount == 0) continue;
                 contents[slot] = withAmount(item, item.getAmount() + amount);
@@ -539,11 +548,11 @@ public final class Barrel extends SlimefunItem implements WitherProof {
         ItemStack pending = menu.getItemInSlot(INPUT);
         Block block = menu.getBlock();
         boolean hasReserve = stored(block) > 0;
-        ItemStack reference = hasReserve ? template(menu) : menu.getItemInSlot(OUTPUT);
+        ItemStack reference = hasReserve ? template(menu) : upToDate(menu.getItemInSlot(OUTPUT));
         if (empty(pending) && empty(reference)) return !hasReserve;
 
-        ItemStack candidate = transportStack(item);
-        if (candidate != item) ItemTooltips.refresh(candidate);
+        ItemStack candidate = upToDate(transportStack(item));
+        pending = upToDate(pending);
         if (!empty(pending) && (!candidate.isSimilar(pending) || pending.getAmount() >= pending.getMaxStackSize())) {
             return false;
         }

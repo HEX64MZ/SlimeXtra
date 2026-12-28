@@ -1,5 +1,6 @@
 package cz.hxteascral.slimextra.addons.tinkertools.slimefun;
 
+import cz.hxteascral.slimextra.addons.tinkertools.modifiers.ModManager;
 import cz.hxteascral.slimextra.addons.tinkertools.modifiers.Modifier;
 import cz.hxteascral.slimextra.addons.tinkertools.MineTinker;
 import org.bukkit.persistence.PersistentDataType;
@@ -40,6 +41,13 @@ public final class ModifierText {
             result.setItemMeta(meta);
         }
         return result;
+    }
+
+    /** Stored modifiers only stack in one language. Other items are returned as they are. */
+    public static ItemStack inServerLanguage(ItemStack item) {
+        if (MineTinker.getPlugin() == null || !MineTinker.getPlugin().isEnabled() || !ModManager.instance().isModifierItem(item)) return item;
+        Modifier modifier = ModManager.instance().getModifierFromItem(item);
+        return modifier == null ? item : renderOwned(item, modifier, null);
     }
 
     public static String summary(Modifier modifier,Player player) {

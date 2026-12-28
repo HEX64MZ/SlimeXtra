@@ -67,7 +67,7 @@ public final class BarrelInventoryListener implements Listener {
             ItemStack source = event.getCurrentItem();
             if (Barrel.empty(source)) return;
             ItemStack input = menu.getItemInSlot(Barrel.INPUT);
-            if (!Barrel.empty(input) && !input.isSimilar(source)) return;
+            if (!Barrel.empty(input) && !Barrel.upToDate(input).isSimilar(Barrel.upToDate(source))) return;
             int existing = Barrel.empty(input) ? 0 : input.getAmount();
             int moved = Math.min(source.getAmount(), Math.max(0, source.getMaxStackSize() - existing));
             if (moved <= 0) return;

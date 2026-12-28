@@ -34,7 +34,11 @@ final class GuideLocalization implements Listener {
         if (!(event.getPlayer() instanceof Player player)) return;
         refreshOwnedLater(player);
         Inventory inventory = event.getInventory();
-        if (!(inventory.getHolder() instanceof ChestMenu menu)) return;
+        if (!(inventory.getHolder(false) instanceof ChestMenu menu)) {
+            // Only real containers have a location. Stored modifiers have to stack with the player's own ones.
+            if (inventory.getLocation() != null) refreshModifiers(inventory, player);
+            return;
+        }
         String title = ChatColor.stripColor(menu.getTitle());
         String guide = ChatColor.stripColor(Slimefun.getLocalization().getMessage(player, "guide.title.main"));
         String search = ChatColor.stripColor(Slimefun.getLocalization().getMessage(player, "guide.search.inventory"));
@@ -164,6 +168,17 @@ final class GuideLocalization implements Listener {
         output.setItemMeta(outputMeta);
         recipe.addItem(16, output);
         recipe.open(player);
+    }
+
+    private static void refreshModifiers(Inventory inventory, Player player) {
+        var manager = ModManager.instance();
+        for (int slot = 0; slot < inventory.getSize(); slot++) {
+            var item = inventory.getItem(slot);
+            var modifier = manager.getModifierFromItem(item);
+            if (modifier == null) continue;
+            var translated = ModifierText.renderOwned(item, modifier, player);
+            if (!item.equals(translated)) inventory.setItem(slot, translated);
+        }
     }
 
     private void refreshOwnedLater(Player player) {
