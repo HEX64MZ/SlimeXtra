@@ -60,6 +60,8 @@ public final class CargoCloner extends SimpleSlimefunItem<ItemUseHandler> implem
         group.setCrossAddonItemGroup(true);
         CargoCloner cloner = new CargoCloner(plugin, group, plugin.getConfig().getStringList("cargo-cloner.tooltip"));
         cloner.register(plugin);
+        // Its text changes with the copied settings, so Slimefun has to arrange whatever it says
+        ItemTooltips.arrange(cloner.getId(), cloner.getItem().getItemMeta());
         plugin.getServer().getPluginManager().registerEvents(cloner, plugin);
     }
 

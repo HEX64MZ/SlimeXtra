@@ -159,7 +159,7 @@ public final class Barrels extends cz.hxteascral.slimextra.core.AddonModule impl
             String capacity = "&8⇨ &7Capacity: " + (capacities[i] / 64) + " Stacks";
             ItemStack appearance = i == 4
                 ? named(materials[i], names[i], "", "&4End-Game Storage Solution", "", capacity)
-                : named(materials[i], names[i], "", "&fStores a lot of a single item", "", capacity);
+                : named(materials[i], names[i], "", capacity);
             barrels[i] = new SlimefunItemStack(ids[i], host().presentation().decorateText("storage", "items." + ids[i], appearance));
             ItemStack[] recipe;
             if (i < 4) {

@@ -30,12 +30,12 @@ public final class ItemTooltips {
 
     private ItemTooltips() { }
 
-    /** Arranges a lore which was just rewritten. */
+    /** Marks an item whose text changes. Newer Slimefun builds arrange it once it is shown, older ones right here. */
     public static void arrange(String id, ItemMeta meta) {
         call(ARRANGE, id, meta);
     }
 
-    /** Updates an item with an outdated tooltip in place, so it stacks with new ones. Returns whether it changed. */
+    /** Makes an item from an earlier build stack with new ones, it is changed in place. Returns whether it changed. */
     public static boolean refresh(ItemStack item) {
         return Boolean.TRUE.equals(call(REFRESH, item));
     }
