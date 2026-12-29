@@ -44,6 +44,8 @@ public final class CargoCloner extends SimpleSlimefunItem<ItemUseHandler> implem
     private static final String ADVANCED_OUTPUT = SlimefunItems.CARGO_OUTPUT_NODE_2.getItemId();
     private static final String FREQUENCY = "frequency";
     private static final List<String> FILTER_SETTINGS = List.of("filter-type", "filter-lore", "filter-durability");
+    /** Only input nodes have these, and they are off unless a node says otherwise. */
+    private static final List<String> INPUT_SETTINGS = List.of("round-robin", "smart-fill");
     private static final String NAME = "&6Cargo Cloner";
     private static final String COPIED_NODE = "%copied_node%";
 
@@ -138,7 +140,7 @@ public final class CargoCloner extends SimpleSlimefunItem<ItemUseHandler> implem
                 return true;
             }
             if (!consumeEnergy(tool, player)) return true;
-            save(tool, null, null, List.of());
+            save(tool, null, null, List.of(), List.of());
             tell(player, "cleared", "§eCleared copied cargo settings.");
             return true;
         }
@@ -167,7 +169,9 @@ public final class CargoCloner extends SimpleSlimefunItem<ItemUseHandler> implem
             if (!consumeEnergy(tool, player)) return true;
             List<String> filters = id.equals(OUTPUT) ? List.of() : FILTER_SETTINGS.stream()
                 .map(data::getData).toList();
-            save(tool, id, data.getData(FREQUENCY), filters);
+            List<String> modes = !id.equals(INPUT) ? List.of() : INPUT_SETTINGS.stream()
+                .map(setting -> String.valueOf(Boolean.parseBoolean(data.getData(setting)))).toList();
+            save(tool, id, data.getData(FREQUENCY), filters, modes);
             tell(player, "copied", "§aCopied cargo node settings.");
             return true;
         }
@@ -183,12 +187,19 @@ public final class CargoCloner extends SimpleSlimefunItem<ItemUseHandler> implem
         data.setData(FREQUENCY, stored.getOrDefault(frequency, PersistentDataType.STRING, "0"));
         if (!id.equals(OUTPUT)) {
             for (String setting : FILTER_SETTINGS) {
-                String value = stored.get(filterKey(setting), PersistentDataType.STRING);
+                String value = stored.get(settingKey(setting), PersistentDataType.STRING);
                 if (value == null) {
                     data.removeData(setting);
                 } else {
                     data.setData(setting, value);
                 }
+            }
+        }
+        if (id.equals(INPUT)) {
+            for (String setting : INPUT_SETTINGS) {
+                // Copies made before these settings were supported leave them alone
+                String value = stored.get(settingKey(setting), PersistentDataType.STRING);
+                if (value != null) data.setData(setting, value);
             }
         }
         var menu = data.getBlockMenu();
@@ -201,18 +212,22 @@ public final class CargoCloner extends SimpleSlimefunItem<ItemUseHandler> implem
         return true;
     }
 
-    private void save(ItemStack tool, String type, String channel, List<String> filters) {
+    private void save(ItemStack tool, String type, String channel, List<String> filters, List<String> modes) {
         var meta = tool.getItemMeta();
         var stored = meta.getPersistentDataContainer();
         stored.remove(nodeType);
         stored.remove(frequency);
-        FILTER_SETTINGS.forEach(setting -> stored.remove(filterKey(setting)));
+        FILTER_SETTINGS.forEach(setting -> stored.remove(settingKey(setting)));
+        INPUT_SETTINGS.forEach(setting -> stored.remove(settingKey(setting)));
         if (type != null) {
             stored.set(nodeType, PersistentDataType.STRING, type);
             if (channel != null) stored.set(frequency, PersistentDataType.STRING, channel);
             for (int index = 0; index < filters.size(); index++) {
                 String value = filters.get(index);
-                if (value != null) stored.set(filterKey(FILTER_SETTINGS.get(index)), PersistentDataType.STRING, value);
+                if (value != null) stored.set(settingKey(FILTER_SETTINGS.get(index)), PersistentDataType.STRING, value);
+            }
+            for (int index = 0; index < modes.size(); index++) {
+                stored.set(settingKey(INPUT_SETTINGS.get(index)), PersistentDataType.STRING, modes.get(index));
             }
         }
         String copiedName = type == null ? null : ChatColor.stripColor(SlimefunItem.getById(type).getItemName());
@@ -230,7 +245,7 @@ public final class CargoCloner extends SimpleSlimefunItem<ItemUseHandler> implem
             .toList();
     }
 
-    private NamespacedKey filterKey(String setting) {
+    private NamespacedKey settingKey(String setting) {
         return new NamespacedKey(frequency.namespace(), "cargo_cloner_" + setting);
     }
 }
