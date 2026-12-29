@@ -1,5 +1,5 @@
 name: SlimeXtra
-version: 1.0.25-barrel-protection
+version: '1.0-a1'
 main: cz.hxteascral.slimextra.SlimeXtra
 api-version: 1.21.8
 authors:

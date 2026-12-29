@@ -31,7 +31,7 @@ final class StartupBanner {
         }
         var rows=new ArrayList<String>();
         if(plugin.getConfig().getBoolean("console.startup-logo",true))for(String row:LOGO)rows.add("   "+row);
-        rows.add(ACCENT+"╭─ ◆  <bold><gradient:#4a8fdc:#b8f4ff>HxSlime</gradient></bold>  <gray>v"+plugin.getPluginMeta().getVersion()+LINE+"  ──  "+LABEL+"SLIMEXTRA");
+        rows.add(ACCENT+"╭─ ◆  <bold><gradient:#4a8fdc:#b8f4ff>HxSlimeXtra</gradient></bold>  <gray>"+plugin.getPluginMeta().getVersion());
         rows.add(row("Server",Bukkit.getName()+" "+Bukkit.getMinecraftVersion()+"  •  Java "+Runtime.version().feature()));
         rows.add(row("Addons",addons.size()+" of "+SlimeXtra.ADDONS.size()+" enabled  •  "+String.join(", ",addons)));
         rows.add(row("Items",items+" Slimefun items"));

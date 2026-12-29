@@ -27,7 +27,7 @@ public final class Presentation {
     public Presentation(SlimeXtra plugin){this.plugin=plugin;}
     public void load(){
         iconWarnings.clear();
-        revision++;messages.clear();menus.clear();messages.put("core",messages("messages.yml"));for(var addon:SlimeXtra.ADDONS){File folder=new File(plugin.getDataFolder(),"addons/"+addon.folder());messages.put(addon.id(),messages("addons/"+addon.folder()+"/messages.yml"));menus.put(addon.id(),cz.hxteascral.slimextra.presentation.CustomizationTokens.load(new File(folder,"appearance.yml")));}
+        revision++;messages.clear();menus.clear();var core=messages("messages.yml");if(OLD_HEADER.equals(core.getString("chat.header")))core.set("chat.header",HEADER);messages.put("core",core);for(var addon:SlimeXtra.ADDONS){File folder=new File(plugin.getDataFolder(),"addons/"+addon.folder());messages.put(addon.id(),messages("addons/"+addon.folder()+"/messages.yml"));menus.put(addon.id(),cz.hxteascral.slimextra.presentation.CustomizationTokens.load(new File(folder,"appearance.yml")));}
     }
     /** Saved messages; lines missing from the file fall back to the bundled ones. */
     private YamlConfiguration messages(String path){
@@ -71,6 +71,9 @@ public final class Presentation {
         if(instance!=null && instance.presentation()!=null){var yaml=instance.presentation().messages.get(addon);if(yaml!=null){String text=yaml.getString(key);if(text!=null)return text.replace("{prefix}",prefix(instance.presentation(),addon));}}
         return fallback.replace("{prefix}",PREFIX);
     }
+    private static final String HEADER="\n&#4fc3f7&lHxSlimeXtra &r&#aebaca› &#ffffff&l{arg_0} &r&#c0cad8{arg_1}";
+    /** The header saved by versions before the rename. */
+    private static final String OLD_HEADER=HEADER.replace("HxSlimeXtra","SlimeXtra");
     private static final String PREFIX="&#4fc3f7SlimeXtra &#aebaca› &#d0d8e3";
     /** An addon may define its own prefix; otherwise the one in the main messages.yml is used. */
     private static String prefix(Presentation presentation,String addon){
@@ -80,7 +83,7 @@ public final class Presentation {
     }
     /** Title line above a longer command reply. */
     public static void header(CommandSender receiver,String title,String detail){
-        chat(receiver,"core","chat.header","\n&#4fc3f7&lSlimeXtra &r&#aebaca› &#ffffff&l{arg_0} &r&#c0cad8{arg_1}",Component.text(title),Component.text(detail));
+        chat(receiver,"core","chat.header",HEADER,Component.text(title),Component.text(detail));
     }
     /** One help line. Clicking puts the command, up to its first argument, into the chat box. */
     public static void command(CommandSender receiver,String usage,String description){

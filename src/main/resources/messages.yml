@@ -3,7 +3,7 @@
 # Keep {arg_N} where a runtime value should appear. An empty line hides the message.
 prefix: "&#4fc3f7SlimeXtra &#aebaca› &#d0d8e3"
 chat:
-  header: "\n&#4fc3f7&lSlimeXtra &r&#aebaca› &#ffffff&l{arg_0} &r&#c0cad8{arg_1}"
+  header: "\n&#4fc3f7&lHxSlimeXtra &r&#aebaca› &#ffffff&l{arg_0} &r&#c0cad8{arg_1}"
   help-line: "&#9be7ff› &#ffffff{arg_0} &#aebaca· &#c0cad8{arg_1}"
   help-hover: "&#d0d8e3Click to prepare this command"
   status-on: "&#85ebb1[ON]  &#ffffff{arg_0}"
