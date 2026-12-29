@@ -33,6 +33,8 @@ public final class SlimeXtra extends JavaPlugin implements TabExecutor, Slimefun
     public static SlimeXtra instance(){return instance;}
     @Override public JavaPlugin getJavaPlugin(){return this;}
     @Override public String getBugTrackerURL(){return null;}
+    /** Shown by /sf versions of HxSlimefun. The plugin itself stays "SlimeXtra", which its folder and item keys depend on. */
+    public String getPluginDisplayName(){return "HxSlimeXtra";}
     public RecordStore store(){return store;}
     public PlayerRecords records(){return records;}
     public Presentation presentation(){return presentation;}
@@ -124,7 +126,7 @@ public final class SlimeXtra extends JavaPlugin implements TabExecutor, Slimefun
     public static boolean allowed(CommandSender sender,String permission){return !(sender instanceof org.bukkit.entity.Player) || sender.hasPermission(permission);}
     public boolean commandVisible(CommandSender sender,Definition addon){return allowed(sender,"slimextra.admin") || allowed(sender,addon.permission());}
     private void help(CommandSender sender){
-        Presentation.header(sender,"Commands","v"+getPluginMeta().getVersion());
+        Presentation.header(sender,"Commands",getPluginMeta().getVersion());
         for(var addon:ADDONS)if(!addon.id().equals("tinkertools") && commandVisible(sender,addon))Presentation.command(sender,"/sfe "+addon.id(),Presentation.resolve("core","help."+addon.id(),addon.folder()));
         if(allowed(sender,"slimextra.tinkertools.use"))Presentation.command(sender,"/tt",Presentation.resolve("core","help.tinkertools","Tinker Tools"));
         if(!allowed(sender,"slimextra.admin"))return;
@@ -132,7 +134,7 @@ public final class SlimeXtra extends JavaPlugin implements TabExecutor, Slimefun
         Presentation.command(sender,"/sfe reload",Presentation.resolve("core","help.reload","Reload settings and messages"));
     }
     private void status(CommandSender sender){
-        Presentation.header(sender,"Status","v"+getPluginMeta().getVersion());
+        Presentation.header(sender,"Status",getPluginMeta().getVersion());
         for(var addon:ADDONS)Presentation.chat(sender,"core",modules.containsKey(addon.id())?"chat.status-on":"chat.status-off","{arg_0}",addon.folder());
         Presentation.chat(sender,"core","chat.status-storage","{arg_0} {arg_1}",getConfig().getString("storage.type","local"),store.size());
         Presentation.chat(sender,"core",store.failure()==null?"chat.status-saving":"chat.status-retrying","");
