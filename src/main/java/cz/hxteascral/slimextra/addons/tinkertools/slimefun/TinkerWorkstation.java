@@ -260,6 +260,8 @@ final class TinkerWorkstation extends MenuBlock {
         var target = integration.registered(id);
         if (!player.hasPermission("slimextra.tinkertools.use") || target == null || !target.canUse(player, true)) return;
         ItemStack result = grid[0].clone();
+        // Kit and anvil names belong to the old item. Only its enchantments and attributes carry over.
+        result.editMeta(meta -> meta.displayName(null));
         if (!manager.convertItemStack(result, player)) return;
         SlimefunIntegration.tag(result, id);
         grid[0] = null;
